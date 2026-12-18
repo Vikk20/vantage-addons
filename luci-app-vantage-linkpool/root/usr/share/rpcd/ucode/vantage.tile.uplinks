@@ -1,0 +1,20 @@
+// Provider tile `vantage.tile.uplinks`: asks `linkpool status` over ubus
+// and maps it with vantage.addons.linkpool_tile.
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+'use strict';
+
+import { connect } from 'ubus';
+import { tile } from 'vantage.addons.linkpool_tile';
+
+function status() {
+	let bus = connect();
+	let st = bus ? bus.call('linkpool', 'status') : null;
+	return tile(st);
+}
+
+return {
+	'vantage.tile.uplinks': {
+		status: { call: status }
+	}
+};

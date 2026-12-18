@@ -1,0 +1,823 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8"
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "%d %% name a client other than the router"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "%d B"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "%d MB RAM"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "%d device looks up nothing through the router (may use encrypted DNS)."
+msgid_plural "%d devices look up nothing through the router (may use encrypted DNS)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/panel/flows.js
+msgid "%d flow"
+msgid_plural "%d flows"
+msgstr[0] ""
+msgstr[1] ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "%d new"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "%d open"
+msgid_plural "%d open"
+msgstr[0] ""
+msgstr[1] ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "%s %% CPU"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "%s / %s entries · every %d s · last read %d ms"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "%s addresses"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/panel/flows.js
+msgid "%s call"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "%s received"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "%s sent"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "%s sent · %s received"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/panel/flows.js
+msgid "%s video call"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "%s · %s"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "%s · This router"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "2.4 GHz"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "5 GHz"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "6 GHz"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "A password is saved"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/panel/flows.js
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Active on the local network"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/panel/flows.js
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Active right now"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "AdGuard Home"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "AdGuard Home URL"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "AdGuard Home answer was larger than 2 MiB"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "AdGuard Home answer was not valid JSON"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "AdGuard Home said 401 (wrong user or password)"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "AdGuard Home said 403 (forbidden)"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "AdGuard Home timed out"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Age"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "Alias"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "All devices"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "All networks"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "All protocols"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/panel/flows.js
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "App"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "Average packet size"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Byte accounting"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "Byte counting is off on this router (nf_conntrack_acct). Rates cannot be shown."
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Call"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/panel/flows.js
+msgid "Call ended %s, lasted %s"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/panel/flows.js
+msgid "Call sent and received rates over the last 2 minutes"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/panel/flows.js
+msgid "Call, app not recognised"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Connection table"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/panel/flows.js
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+#: luci-app-vantage-flows/root/usr/share/luci/menu.d/luci-app-vantage-flows.json
+msgid "Connections"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Connections service is not running."
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Connections views"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Content network: %s"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "Could be: %s"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/panel/flows.js
+msgid "Count"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "DHCP"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Daemon cost"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/panel/flows.js
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Destination"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Device"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "Direct to the other person's network: %s (%s)"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "Direction"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "Downloading"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "Downloading from %s"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "Egress"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Event stream"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Every %d s (3 s while viewing)"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "First seen"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Flow offload"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "GeoIP"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "GeoIP database"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "Hardware offload is on: traffic it carries is not counted."
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "Inbound (port forward)"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Internet connections only (connection tracking)"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/panel/flows.js
+msgid "Last"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "Last seen"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "Listening to %s"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "Listening to music"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Live"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "Local endpoint"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/panel/flows.js
+msgid "Loss and delay cannot be measured from the router."
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/panel/flows.js
+msgid "Name"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Name cache"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Name source"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "Name source not answering since %s: %s."
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/panel/flows.js
+msgid "Names looked up without a connection"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Network"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/panel/flows.js
+msgid "No active apps right now."
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "No device is busy right now."
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "No device is using the internet right now."
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/panel/flows.js
+msgid "No internet connections right now."
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "No internet connections yet."
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "No name source: apps are recognised by network owner and port only. Set one up under Settings."
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "None"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Nothing matches the search."
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Nothing matches."
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "On a %s call"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "On a %s video call"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "On a call (app not recognised)"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Only open"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/panel/flows.js
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Other"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "Outbound"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/panel/flows.js
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Owner · Country"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "Packets"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Password"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Pause"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "Playing %s"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "Playing a game"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Poll interval"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Port"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "Private address"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "Private address %s"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Proto"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/panel/flows.js
+msgid "Proto / Port"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Protocol"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Query logging turns on dnsmasq logqueries, which restarts DNS for a moment and fills the router in-memory system log faster (older log lines are pushed out sooner)."
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "Quiet right now"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/panel/flows.js
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Rate"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Read %d lookup"
+msgid_plural "Read %d lookups"
+msgstr[0] ""
+msgstr[1] ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/panel/flows.js
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Received"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/panel/flows.js
+msgid "Recent lookups (last 30 min)"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "Remote endpoint"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Replace"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Resume"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "Router"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Router's DNS log (dnsmasq)"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Save"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Saved."
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Search device, destination, app or port"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Search name, IP, MAC or app"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/panel/flows.js
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Sent"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Settings"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "Sharing files peer to peer"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Show quiet devices"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "State"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "Static lease"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Status"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "Streaming video"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Test"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "The call is relayed in %s; a far relay adds delay."
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "The connection table is large; readings every %d s."
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "This call goes out through %s, which adds distance and can lower quality."
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "This device's Wi-Fi link is weak (%s). Weak links lower call quality both ways."
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "This router"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "Through %s's relay in %s"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "Through a server of %s"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/panel/flows.js
+msgid "Traffic now"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Turn dnsmasq query logging off"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Turn dnsmasq query logging on"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "Uploading"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "Uploading to %s"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "User"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "Using %s"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/panel/flows.js
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Using now"
+msgstr ""
+
+#: luci-app-vantage-flows/root/usr/share/rpcd/acl.d/luci-app-vantage-flows.json
+msgid "Vantage add-ons: configure the Connections DNS name source, test it and toggle dnsmasq query logging"
+msgstr ""
+
+#: luci-app-vantage-flows/root/usr/share/rpcd/acl.d/luci-app-vantage-flows.json
+msgid "Vantage add-ons: read live internet connections, app activity, call status and recent DNS lookups per device (reveals per-device destinations)"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "Vendor"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "Watching %s"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Whole device, as its access point counts it"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Whole device, from its port on an access point"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Whole device, from its port on this router"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "Whole device, from this router's Wi-Fi counters"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "Wi-Fi"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "Wired"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/panel/flows.js
+msgid "You receive %s"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "You receive much less than you send. The other side's upload, or their phone's data-saving setting, is likely limiting the video you see. Your own connection is carrying your video fine."
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/panel/flows.js
+msgid "You send %s"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "You send much less than you receive. Your upload or this device's link may be limiting the video the other side sees."
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "assured"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "could not connect to AdGuard Home"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "from the name %s"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "from the network owner %s"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "from the port %d/%s"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "from traffic shape"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "hardware"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "https:// URLs are not supported; use http:// on your LAN"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/panel/flows.js
+msgid "internet connections only"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "internet connections: %s"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "invalid settings"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/panel/flows.js
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "likely"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "mDNS"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "name source is turned off"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "newest %s ago"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "none"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "not installed (install conntrack for exact totals of short connections)"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "not on the router"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "off"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "off (nf_conntrack_acct=0)"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "old (rebuild or sync)"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "on"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "paused after high event rate"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "provider"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "ready"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "software"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "source unavailable"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "start"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "unknown"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "unknown error"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "unreadable"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "unrecognised"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
+msgid "weak"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/panel/flows.js
+msgid "whole device, as its access point counts it"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/panel/flows.js
+msgid "whole device, its port on an access point"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/panel/flows.js
+msgid "whole device, its port on this router"
+msgstr ""
+
+#: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/panel/flows.js
+msgid "whole device, this router's Wi-Fi counters"
+msgstr ""

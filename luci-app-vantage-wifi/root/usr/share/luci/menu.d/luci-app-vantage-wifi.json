@@ -1,0 +1,26 @@
+{
+	"admin/insights/wifi": {
+		"title": "Wi-Fi health",
+		"order": 40,
+		"action": {
+			"type": "view",
+			"path": "vantage/wifi"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-vantage-wifi"
+			]
+		}
+	},
+	"admin/network/vantage_wifi": {
+		"action": {
+			"type": "alias",
+			"path": "admin/insights/wifi"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-vantage-wifi"
+			]
+		}
+	}
+}

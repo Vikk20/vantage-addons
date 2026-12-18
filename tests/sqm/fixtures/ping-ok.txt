@@ -1,0 +1,15 @@
+PING 198.51.100.1 (198.51.100.1): 56 data bytes
+64 bytes from 198.51.100.1: seq=0 ttl=64 time=8.12 ms
+64 bytes from 198.51.100.1: seq=1 ttl=64 time=7.90 ms
+64 bytes from 198.51.100.1: seq=2 ttl=64 time=8.05 ms
+64 bytes from 198.51.100.1: seq=3 ttl=64 time=8.40 ms
+64 bytes from 198.51.100.1: seq=4 ttl=64 time=7.85 ms
+64 bytes from 198.51.100.1: seq=5 ttl=64 time=8.22 ms
+64 bytes from 198.51.100.1: seq=6 ttl=64 time=8.10 ms
+64 bytes from 198.51.100.1: seq=7 ttl=64 time=9.15 ms
+64 bytes from 198.51.100.1: seq=8 ttl=64 time=8.00 ms
+64 bytes from 198.51.100.1: seq=9 ttl=64 time=9.40 ms
+
+--- 198.51.100.1 ping statistics ---
+10 packets transmitted, 10 packets received, 0% packet loss
+round-trip min/avg/max = 7.85/8.31/9.40 ms

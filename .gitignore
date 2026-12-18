@@ -1,0 +1,7 @@
+.tmp/
+dev/.tools/
+dist/
+build/
+node_modules/
+__pycache__/
+*.pyc

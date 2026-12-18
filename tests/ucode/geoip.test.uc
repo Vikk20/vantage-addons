@@ -1,0 +1,23 @@
+'use strict';
+import * as t from 't';
+import * as geo from 'vantage.addons.geoip';
+
+let g = geo.open('tests/fixtures/geo.vgeo');
+t.ok(!g.error, 'opens');
+t.eq(geo.info(g).month, '2026-12', 'month');
+t.ok(length(g.idx4) > 3 && length(g.idx6) > 3, 'several index blocks per family');
+t.eq(geo.lookup(g, '198.51.100.7'), { cc: 'IN', asn: 64500, asn_name: 'Example Mobile ISP', owner: 'example', owner_name: 'Example Owner', flags: 3 }, 'v4 owner');
+t.eq(geo.lookup(g, '203.0.113.255'), { cc: 'SG', asn: 64501, asn_name: 'Example Cloud', owner: null, owner_name: null, flags: 4 }, 'v4 range end');
+t.eq(geo.lookup(g, '203.0.114.0').cc, null, 'after the range');
+t.eq(geo.lookup(g, '198.51.99.255').asn, null, 'before the range');
+t.eq(geo.lookup(g, '0.0.0.1').cc, null, 'first block');
+t.eq(geo.lookup(g, '255.255.255.255').cc, null, 'last entry');
+t.eq(geo.lookup(g, '2001:db8:1234::1').cc, 'DE', 'v6');
+t.eq(geo.lookup(g, '2001:' + 'db9::1').cc, null, 'v6 after');
+t.eq(geo.lookup(g, 'ffff::1').cc, null, 'v6 top (sign bit)');
+t.eq(geo.lookup(g, '198.51.100.7').cc, 'IN', 'cached');
+t.eq(geo.lookup(g, 'nope'), null, 'not an address');
+geo.close(g);
+t.eq(geo.open('tests/fixtures/dhcp.leases').error, 'bad', 'not a VGEO file');
+t.eq(geo.open('tests/fixtures/none').error, 'missing', 'missing');
+t.done();

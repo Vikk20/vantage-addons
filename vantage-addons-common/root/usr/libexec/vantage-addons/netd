@@ -1,0 +1,33 @@
+#!/usr/bin/ucode -S
+// vantage-addons-common: the vantage-netd service, run by
+// /etc/init.d/vantage-netd (procd) as root. All of it is in
+// vantage.addons.netd; this file only hands it the real modules.
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+'use strict';
+
+import * as uloop from 'uloop';
+import * as ubusmod from 'ubus';
+import * as uci from 'uci';
+import * as rtnl from 'rtnl';
+import * as socket from 'socket';
+import { start } from 'vantage.addons.netd';
+
+uloop.init();
+
+// 5 s, not 30: a service that hangs must not hang every page with it
+let conn = ubusmod.connect(null, 5);
+if (!conn)
+	exit(1);
+
+let netd = start({
+	ubus: conn,
+	uloop,
+	uci: () => uci.cursor(),
+	rtnl,
+	socket
+});
+
+netd?.kill_orphans?.();
+uloop.run();
+netd?.shutdown?.();

@@ -1,0 +1,26 @@
+{
+	"admin/insights/performance": {
+		"title": "Performance",
+		"order": 30,
+		"action": {
+			"type": "view",
+			"path": "vantage/perf"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-vantage-perf"
+			]
+		}
+	},
+	"admin/status/vantage_perf": {
+		"action": {
+			"type": "alias",
+			"path": "admin/insights/performance"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-vantage-perf"
+			]
+		}
+	}
+}

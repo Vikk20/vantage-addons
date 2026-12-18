@@ -1,0 +1,115 @@
+/* luci-app-vantage-perf styles: uses --vt-* custom properties with fallbacks,
+   classes prefixed vx- and scoped under .vx-app. Lengths in rem. */
+
+.vx-app .vx-perf-head-end { margin-left: auto; }
+.vx-app .vx-perf-head-hint { margin-right: auto; }
+.vx-app .vx-perf-stats {
+	display: grid; gap: var(--vt-sp-4, 1rem); grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+}
+.vx-app .vx-perf-big {
+	font-size: var(--vt-fs-2xl, 1.5rem); font-weight: var(--vt-fw-bold, 700);
+	letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums;
+}
+.vx-app .vx-perf-sub { color: var(--vt-text-3, #666); font-size: var(--vt-fs-sm, .75rem); margin-top: var(--vt-sp-1, .25rem); }
+.vx-app .vx-perf-exp { margin-top: var(--vt-sp-3, .75rem); }
+.vx-app .vx-perf-exp summary {
+	cursor: pointer; color: var(--vt-accent-text, var(--vt-text-2, #555));
+	font-size: var(--vt-fs-sm, .75rem); font-weight: var(--vt-fw-medium, 500); user-select: none;
+}
+.vx-app .vx-perf-exp[open] summary { margin-bottom: var(--vt-sp-2, .5rem); }
+
+/* 10 group colours: --vt-chart-1..5 then 5 neutral greys */
+.vx-app .vx-pchart-c1 { --vx-gc: var(--vt-chart-1, #6f9c00); }
+.vx-app .vx-pchart-c2 { --vx-gc: var(--vt-chart-2, #2a78d6); }
+.vx-app .vx-pchart-c3 { --vx-gc: var(--vt-chart-3, #e0632f); }
+.vx-app .vx-pchart-c4 { --vx-gc: var(--vt-chart-4, #0f9fb0); }
+.vx-app .vx-pchart-c5 { --vx-gc: var(--vt-chart-5, #8b5cf6); }
+.vx-app .vx-pchart-c6 { --vx-gc: var(--vt-text, #18181b); }
+.vx-app .vx-pchart-c7 { --vx-gc: var(--vt-text-2, #52525b); }
+.vx-app .vx-pchart-c8 { --vx-gc: color-mix(in oklab, var(--vt-text-2, #52525b) 60%, var(--vt-text-3, #71717a)); }
+.vx-app .vx-pchart-c9 { --vx-gc: var(--vt-text-3, #71717a); }
+.vx-app .vx-pchart-c10 { --vx-gc: color-mix(in oklab, var(--vt-text-3, #71717a) 65%, var(--vt-line-2, #a1a1aa)); }
+
+.vx-app path[class*="vx-pchart-c"] { stroke: var(--vx-gc); fill: var(--vx-gc); }
+.vx-app .vx-chart-line[class*="vx-pchart-c"] { fill: none; }
+.vx-app .vx-perf-hatch { stroke: var(--vt-text-3, #999); stroke-width: 1.5; opacity: .45; }
+.vx-app .vx-perf-gap { opacity: .65; }
+.vx-app .vx-perf-refline {
+	stroke: var(--vt-text-3, #888); stroke-width: 1.5; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke;
+}
+.vx-app .vx-chart-svg:focus-visible { outline: 2px solid var(--vt-focus, #48f); outline-offset: 2px; }
+
+.vx-app .vx-perf-legend {
+	display: flex; flex-wrap: wrap; gap: var(--vt-sp-1-5, .375rem) var(--vt-sp-3, .75rem);
+	font-size: var(--vt-fs-sm, .75rem);
+}
+.vx-app .vx-perf-leg-item { display: inline-flex; align-items: center; gap: var(--vt-sp-1-5, .375rem); }
+.vx-app .vx-perf-leg-dash {
+	display: inline-block; width: .875rem; height: 0;
+	border-top: 1.5px dashed var(--vt-text-3, #888); flex: none;
+}
+.vx-app .vx-perf-legend .vx-dot,
+.vx-app .vx-table .vx-dot,
+.vx-app .vx-perf-mem-lbl .vx-dot {
+	display: inline-block; width: .5rem; height: .5rem; border-radius: 50%; flex: 0 0 auto;
+	background: var(--vx-gc, var(--vt-text-3, #888));
+}
+
+/* services list + bars */
+.vx-app .vx-perf-metric {
+	display: inline-flex; align-items: center; justify-content: flex-end; gap: var(--vt-sp-2, .5rem); white-space: nowrap;
+}
+.vx-app .vx-perf-bar-bg {
+	display: inline-block; width: 4rem; height: .4375rem; border-radius: 999px;
+	background: var(--vt-surface-3, #eceef1); overflow: hidden; flex: none;
+}
+.vx-app .vx-perf-bar-fill {
+	display: block; height: 100%; background: var(--vx-gc, var(--vt-accent, #3563e9)); border-radius: 999px;
+}
+.vx-app .vx-perf-svc-row { cursor: pointer; }
+.vx-app .vx-perf-svc-row:hover td { background: var(--vt-hover, #f6f7f9); }
+.vx-app .vx-perf-svc-row[aria-expanded="true"] td { background: var(--vt-surface-2, #f6f7f9); }
+.vx-app .vx-perf-svc-desc { display: block; color: var(--vt-text-3, #666); font-size: var(--vt-fs-sm, .75rem); }
+.vx-app .vx-perf-subrow td { background: var(--vt-surface-2, #f6f7f9); padding: var(--vt-sp-2, .5rem) var(--vt-sp-3, .75rem); }
+.vx-app .vx-perf-progs { width: 100%; border-collapse: collapse; font-size: var(--vt-fs-sm, .75rem); }
+.vx-app .vx-perf-progs th, .vx-app .vx-perf-progs td { padding: var(--vt-sp-1, .25rem) var(--vt-sp-2, .5rem); border-bottom: 1px solid var(--vt-line, #e2e5e9); }
+.vx-app .vx-perf-progs th { text-align: left; color: var(--vt-text-3, #666); font-size: var(--vt-fs-micro, .65625rem); font-weight: var(--vt-fw-semibold, 600); text-transform: uppercase; letter-spacing: .08em; }
+.vx-app .vx-perf-progs tr:last-child td { border-bottom: 0; }
+
+/* memory stacked breakdown */
+.vx-app .vx-perf-membar {
+	display: flex; height: .875rem; border-radius: 999px; overflow: hidden;
+	background: var(--vt-surface-3, #eceef1);
+}
+.vx-app .vx-perf-memseg { height: 100%; min-width: 1px; }
+.vx-app .vx-mem-services { background: var(--vt-chart-1, #6f9c00); --vx-gc: var(--vt-chart-1, #6f9c00); }
+.vx-app .vx-mem-shmem { background: var(--vt-chart-3, #e0632f); --vx-gc: var(--vt-chart-3, #e0632f); }
+.vx-app .vx-mem-kernel { background: var(--vt-chart-4, #0f9fb0); --vx-gc: var(--vt-chart-4, #0f9fb0); }
+.vx-app .vx-mem-cache { background: var(--vt-chart-2, #2a78d6); --vx-gc: var(--vt-chart-2, #2a78d6); }
+.vx-app .vx-mem-free { background: var(--vt-line-2, #cbd0d6); --vx-gc: var(--vt-line-2, #cbd0d6); }
+.vx-app .vx-perf-mem-lbl { display: inline-flex; align-items: center; gap: var(--vt-sp-2, .5rem); }
+
+/* per-core grid */
+.vx-app .vx-perf-cores {
+	display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: var(--vt-sp-2, .5rem);
+}
+.vx-app .vx-perf-core {
+	padding: var(--vt-sp-2, .5rem) var(--vt-sp-3, .75rem); border: 1px solid var(--vt-line, #e2e5e9);
+	border-radius: var(--vt-r, .625rem); background: var(--vt-surface-2, #f6f7f9);
+	font-variant-numeric: tabular-nums;
+}
+
+/* peaks and restarts */
+.vx-app .vx-perf-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--vt-sp-1-5, .375rem); }
+.vx-app .vx-perf-peak-btn {
+	all: unset; display: block; box-sizing: border-box; width: calc(100% + 1rem); margin: 0 -.5rem;
+	padding: var(--vt-sp-1-5, .375rem) var(--vt-sp-2, .5rem); border-radius: var(--vt-r-sm, .375rem);
+	cursor: pointer; font-size: var(--vt-fs-base, .8125rem); color: inherit;
+}
+.vx-app .vx-perf-peak-btn:hover { background: var(--vt-hover, #f6f7f9); }
+.vx-app .vx-perf-peak-btn:focus-visible { outline: 2px solid var(--vt-focus, #48f); }
+
+.vx-app .vx-perf-warn-act {
+	margin-left: var(--vt-sp-2, .5rem); background: transparent; border: 0; color: inherit;
+	text-decoration: underline; cursor: pointer; font: inherit; font-weight: var(--vt-fw-semibold, 600);
+}

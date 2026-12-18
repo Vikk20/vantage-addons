@@ -1,0 +1,52 @@
+/* Vantage actions: styles scoped under .vx-app using --vt-* theme tokens. */
+
+.vx-app .vx-dialog {
+	padding: var(--vt-sp-4, 1rem);
+	border: 1px solid var(--vt-line, #ddd);
+	border-radius: var(--vt-r, .625rem);
+	background: var(--vt-surface-2, #f8f8f8);
+	display: flex;
+	flex-direction: column;
+	gap: var(--vt-sp-3, .75rem);
+}
+.vx-app .vx-icon-grid {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--vt-sp-1-5, .375rem);
+}
+.vx-app .vx-icon-pick[aria-pressed="true"] {
+	background: var(--vt-accent-soft, #e6f0ff);
+	border-color: var(--vt-accent-line, #2563eb);
+	color: var(--vt-accent-text, inherit);
+	font-weight: var(--vt-fw-semibold, 600);
+}
+.vx-app .vx-progress {
+	width: 100%;
+	height: .5rem;
+	border-radius: var(--vt-r-xs, .125rem);
+	background: var(--vt-surface-3, #e5e5e5);
+	overflow: hidden;
+}
+.vx-app .vx-progress-fill {
+	height: 100%;
+	background: var(--vt-meter, var(--vt-info, #2563eb));
+}
+.vx-app .vx-field-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--vt-sp-2, .5rem);
+	align-items: center;
+}
+.vx-app .vx-status-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--vt-sp-3, .75rem);
+}
+.vx-app .vx-blocked-head-actions {
+	margin-left: auto;
+	display: flex;
+	align-items: center;
+	gap: var(--vt-sp-2, .5rem);
+}

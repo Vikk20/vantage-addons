@@ -1,0 +1,10 @@
+[Unit]
+Description=Periodic Vantage favicon cache refresh
+
+[Timer]
+OnCalendar=*-*-* 00/6:15:00
+RandomizedDelaySec=15m
+Persistent=true
+
+[Install]
+WantedBy=timers.target

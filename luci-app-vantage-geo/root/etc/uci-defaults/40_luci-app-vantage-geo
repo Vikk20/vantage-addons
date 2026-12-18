@@ -1,0 +1,15 @@
+#!/bin/sh
+uci -q get vantage_addons.geo >/dev/null || {
+	uci set vantage_addons.geo='geo'
+	uci set vantage_addons.geo.enabled='1'
+	uci set vantage_addons.geo.db_path=''
+	uci set vantage_addons.geo.home_cc=''
+	uci set vantage_addons.geo.home_asn=''
+	uci set vantage_addons.geo.home_lat=''
+	uci set vantage_addons.geo.home_lon=''
+	uci set vantage_addons.geo.days='30'
+	uci commit vantage_addons
+}
+
+[ -x /etc/init.d/vantage-netd ] && /etc/init.d/vantage-netd enable >/dev/null 2>&1
+exit 0

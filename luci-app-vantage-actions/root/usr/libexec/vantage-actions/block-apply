@@ -1,0 +1,23 @@
+#!/usr/bin/ucode -S
+// luci-app-vantage-actions: apply or stop the inet vantage_block nftables table.
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+'use strict';
+
+import * as ubusmod from 'ubus';
+import * as uci from 'uci';
+import { block_apply } from 'vantage.actions';
+
+let action = ARGV[0] ?? 'start';
+if (action != 'start' && action != 'stop')
+	exit(1);
+
+let conn = ubusmod.connect();
+let ok = block_apply(action, {
+	ubus: conn,
+	uci: () => uci.cursor()
+});
+if (conn)
+	conn.disconnect();
+
+exit(ok ? 0 : 1);

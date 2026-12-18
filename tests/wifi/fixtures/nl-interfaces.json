@@ -1,0 +1,30 @@
+[
+	{
+		"ifname": "phy0-ap0",
+		"iftype": 3,
+		"wiphy": 0,
+		"mac": "02:00:5e:00:01:00",
+		"ssid": "Harbor-2G",
+		"wiphy_freq": 2437,
+		"channel_width": 1,
+		"center_freq1": 2437,
+		"wiphy_tx_power_level": 2000
+	},
+	{
+		"ifname": "phy1-ap0",
+		"iftype": 3,
+		"wiphy": 1,
+		"mac": "02:00:5e:00:01:01",
+		"ssid": "Harbor",
+		"wiphy_freq": 5180,
+		"channel_width": 3,
+		"center_freq1": 5210,
+		"wiphy_tx_power_level": 2300
+	},
+	{
+		"ifname": "phy1-sta0",
+		"iftype": 2,
+		"wiphy": 1,
+		"mac": "02:00:5e:00:01:09"
+	}
+]

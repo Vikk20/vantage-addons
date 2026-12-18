@@ -1,0 +1,13 @@
+{
+	"ControlURL": "https://controlplane.example.com",
+	"RouteAll": false,
+	"ExitNodeID": "",
+	"ExitNodeIP": "",
+	"ExitNodeAllowLANAccess": false,
+	"CorpDNS": true,
+	"WantRunning": true,
+	"ShieldsUp": false,
+	"AdvertiseRoutes": [ "192.0.2.0/24", "0.0.0.0/0", "::/0" ],
+	"Hostname": "router",
+	"NetfilterMode": 0
+}

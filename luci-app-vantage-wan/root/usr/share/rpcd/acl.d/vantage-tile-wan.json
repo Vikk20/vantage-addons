@@ -1,0 +1,10 @@
+{
+	"vantage-tile-wan": {
+		"description": "Vantage dashboard: the Router WAN tile (vantage.tile.wan status: the router's WAN IPv4 and IPv6 addresses, read-only)",
+		"read": {
+			"ubus": {
+				"vantage.tile.wan": [ "status" ]
+			}
+		}
+	}
+}

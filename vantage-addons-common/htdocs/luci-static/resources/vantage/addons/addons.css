@@ -1,0 +1,359 @@
+/* Vantage add-ons: shared styles.
+   Adopted after the dashboard's own app.css (kit.css), on a root that is
+   both .vt-app and .vx-app: every size, colour, radius and space here is
+   one of the dashboard's --vt-* tokens, so the add-on pages read as more
+   pages of the dashboard. Classes vx-*. Where the dashboard has a
+   component (tile, segmented control, button, label, status dot) the
+   add-on one is drawn the same way. */
+
+.vx-app {
+	--vx-gap: var(--vt-sp-4, 1rem);
+	color: var(--vt-text, inherit);
+	font-size: var(--vt-fs-base, .8125rem);
+	display: flex; flex-direction: column; gap: var(--vx-gap);
+}
+.vx-app h2 { margin: 0; font-size: var(--vt-fs-xl, 1.25rem); font-weight: var(--vt-fw-semibold, 600); }
+.vx-app h3, .vx-app h4 { margin: 0; }
+.vx-app .vx-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vt-sp-2, .5rem) var(--vt-sp-4, 1rem); }
+.vx-app .vx-head-sub { color: var(--vt-text-3, #666); font-size: var(--vt-fs-sm, .75rem); }
+.vx-app .vx-grid { display: grid; gap: var(--vx-gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); align-items: start; }
+
+/* a card is the dashboard's tile */
+.vx-app .vx-card {
+	position: relative; min-width: 0;
+	background: var(--vt-surface, #fff); border: 1px solid var(--vt-line, #ddd);
+	border-radius: var(--vt-r-lg, .875rem); box-shadow: var(--vt-shadow, none);
+	padding: var(--vt-card-py, 1rem) var(--vt-card-px, 1.125rem);
+}
+.vx-app .vx-card-title {
+	margin: 0 0 var(--vt-sp-3, .75rem); font-size: var(--vt-fs-base, .8125rem);
+	font-weight: var(--vt-fw-semibold, 600); letter-spacing: .005em; color: var(--vt-text, #111);
+}
+.vx-app .vx-card-head {
+	display: flex; flex-wrap: wrap; align-items: center; gap: var(--vt-sp-2, .5rem) var(--vt-sp-3, .75rem);
+	min-height: 1.75rem; margin: 0 0 var(--vt-sp-3, .75rem);
+}
+.vx-app .vx-card-head .vx-card-title { margin: 0; }
+.vx-app .vx-card-sub { color: var(--vt-text-3, #666); font-weight: var(--vt-fw-medium, 500); margin-left: var(--vt-sp-1-5, .375rem); }
+
+/* key / value: the dashboard's label over value */
+.vx-app .vx-kvs { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--vt-sp-2, .5rem) var(--vt-sp-4, 1rem); margin: 0; }
+.vx-app .vx-kvs dt { color: var(--vt-text-3, #666); }
+.vx-app .vx-kvs dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.vx-app .vx-kvgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: var(--vt-sp-3, .75rem) var(--vt-sp-5, 1.25rem); margin: 0; }
+.vx-app .vx-kvgrid > div { min-width: 0; }
+.vx-app .vx-kvgrid dt, .vx-app .vx-stat-label {
+	color: var(--vt-text-3, #666); font-size: var(--vt-fs-micro, .65625rem);
+	font-weight: var(--vt-fw-semibold, 600); text-transform: uppercase; letter-spacing: .08em;
+}
+.vx-app .vx-kvgrid dd { margin: 1px 0 0; font-weight: var(--vt-fw-semibold, 600); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.vx-app .vx-kvgrid-ts { grid-template-columns: max-content minmax(0, 1fr); }
+.vx-app .vx-mono { font-family: var(--vt-mono, monospace); font-size: .92em; letter-spacing: -.01em; }
+.vx-app .vx-num { text-align: right; font-variant-numeric: tabular-nums; }
+.vx-app .vx-muted, .vx-app .vx-hint { color: var(--vt-text-3, #666); }
+.vx-app .vx-hint { font-size: var(--vt-fs-sm, .75rem); }
+.vx-app .vx-empty { color: var(--vt-text-3, #666); margin: 0; }
+.vx-app .vx-emptybox { padding: var(--vt-sp-4, 1rem) 0; display: flex; flex-direction: column; gap: var(--vt-sp-1, .25rem); }
+
+/* stat blocks, as the dashboard's health strip values */
+.vx-app .vx-stats { display: grid; gap: var(--vt-sp-3, .75rem); grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); }
+.vx-app .vx-stat { padding: var(--vt-sp-2, .5rem) var(--vt-sp-3, .75rem); border-radius: var(--vt-r, .625rem); background: var(--vt-surface-2, #f6f6f6); min-width: 0; }
+.vx-app .vx-stat-value { font-size: var(--vt-fs-md, .875rem); font-weight: var(--vt-fw-semibold, 600); margin-top: 1px; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+
+/* tags and pills */
+.vx-app .vx-tag {
+	display: inline-flex; align-items: center; margin-left: var(--vt-sp-1-5, .375rem); padding: 0 var(--vt-sp-1-5, .375rem);
+	border-radius: var(--vt-r-sm, .375rem); font-size: var(--vt-fs-micro, .65625rem); font-weight: var(--vt-fw-semibold, 600);
+	line-height: 1.125rem; background: var(--vt-surface-3, #eee); color: var(--vt-text-3, #666);
+}
+.vx-app .vx-tag-alias { background: var(--vt-accent-soft, #e6f0ff); color: var(--vt-accent-text, var(--vt-text, #222)); }
+.vx-app .vx-pill {
+	display: inline-flex; align-items: center; gap: var(--vt-sp-1-5, .375rem); padding: 0 var(--vt-sp-2, .5rem);
+	height: 1.375rem; border-radius: 999px; font-size: var(--vt-fs-sm, .75rem); font-weight: var(--vt-fw-medium, 500);
+	background: var(--vt-surface-2, #eee); color: var(--vt-text-2, #555); white-space: nowrap;
+}
+.vx-app .vx-pill.is-ok { background: var(--vt-ok-soft, #eaf8ee); color: var(--vt-ok-text, #050); }
+.vx-app .vx-pill.is-info { background: var(--vt-info-soft, #eef5ff); color: var(--vt-info-text, #123); }
+.vx-app .vx-pill.is-warn { background: var(--vt-warn-soft, #fff6e0); color: var(--vt-warn-text, #530); }
+.vx-app .vx-pill.is-err { background: var(--vt-err-soft, #ffecec); color: var(--vt-err-text, #600); }
+.vx-app .vx-dot { display: inline-block; width: .4375rem; height: .4375rem; border-radius: 50%; background: var(--vt-text-3, #999); flex: none; }
+.vx-app .vx-dot.is-ok { background: var(--vt-ok, #2a2); }
+.vx-app .vx-dot.is-info { background: var(--vt-info, #3b82f6); }
+.vx-app .vx-dot.is-warn { background: var(--vt-warn, #e90); }
+.vx-app .vx-dot.is-err { background: var(--vt-err, #d33); }
+.vx-app .vx-statusline { display: flex; align-items: center; gap: var(--vt-sp-2, .5rem); flex-wrap: wrap; color: var(--vt-text-2, #555); }
+
+/* names */
+.vx-app .vx-dev { color: inherit; text-decoration: none; }
+.vx-app a.vx-dev:hover { color: var(--vt-accent-text, inherit); }
+.vx-app .vx-devname { display: inline-flex; align-items: center; min-width: 0; }
+
+/* banners, as the dashboard's notes */
+.vx-app .vx-banner {
+	padding: var(--vt-sp-2, .5rem) var(--vt-sp-3, .75rem); border-radius: var(--vt-r, .625rem);
+	background: var(--vt-info-soft, #eef5ff); color: var(--vt-info-text, var(--vt-text, #123)); font-size: var(--vt-fs-base, .8125rem);
+}
+.vx-app .vx-banner-warn { background: var(--vt-warn-soft, #fff6e0); color: var(--vt-warn-text, #530); }
+.vx-app .vx-banner-err { background: var(--vt-err-soft, #ffecec); color: var(--vt-err-text, #600); }
+.vx-app .vx-banner-ok { background: var(--vt-ok-soft, #eaf8ee); color: var(--vt-ok-text, #050); }
+
+.vx-app .vx-actions { display: flex; flex-wrap: wrap; gap: var(--vt-sp-2, .5rem); align-items: center; }
+.vx-app .vx-form { display: grid; grid-template-columns: max-content minmax(0, 20rem); gap: var(--vt-sp-2, .5rem) var(--vt-sp-4, 1rem); align-items: center; }
+.vx-app .vx-form input[type="text"], .vx-app .vx-form input[type="number"] { width: 100%; }
+.vx-app .vx-code {
+	display: block; padding: var(--vt-sp-2, .5rem) var(--vt-sp-3, .75rem); border-radius: var(--vt-r-sm, .375rem);
+	background: var(--vt-surface-2, #f6f6f6); font-family: var(--vt-mono, monospace); font-size: var(--vt-fs-sm, .75rem);
+	overflow-wrap: anywhere; white-space: pre-wrap; user-select: all;
+}
+
+/* ---- segmented controls: every add-on's tabs and ranges are the
+   dashboard's Wi-Fi / Wired switch (accent as text on the raised
+   segment, never a fill) ---- */
+.vt-app.vx-app :is(.vx-seg, .vx-tabs, .vx-geo-seg, .vx-wifi-tabs, .vx-sqm-tabs) {
+	display: inline-flex; flex-wrap: wrap; align-self: flex-start; padding: 0; gap: 0; border: 0; width: auto;
+	border-radius: var(--vt-r-lg, .875rem); background: var(--vt-seg-bg, #eee); box-shadow: inset 0 0 0 1px var(--vt-line, #ddd);
+}
+.vt-app.vx-app :is(.vx-seg, .vx-tabs, .vx-geo-seg, .vx-wifi-tabs, .vx-sqm-tabs):empty { display: none; }
+.vt-app.vx-app :is(.vx-seg, .vx-tabs, .vx-geo-seg, .vx-wifi-tabs, .vx-sqm-tabs) > button {
+	display: inline-flex; align-items: center; justify-content: center; gap: var(--vt-sp-1-5, .375rem);
+	min-height: var(--vt-ctl, 2.25rem); height: auto; padding: 0 var(--vt-sp-3, .75rem); margin: 0; min-width: 0;
+	border: .1875rem solid transparent; background-clip: padding-box; border-radius: calc(var(--vt-r-ctl, .375rem) + .1875rem);
+	background-color: transparent; background-image: none; box-shadow: none; text-transform: none; outline-offset: -1px;
+	color: var(--vt-text-2, #555); font-size: var(--vt-fs-base, .8125rem); font-weight: var(--vt-fw-medium, 500); line-height: 1; cursor: pointer;
+}
+.vt-app.vx-app :is(.vx-seg, .vx-tabs, .vx-geo-seg, .vx-wifi-tabs, .vx-sqm-tabs) > button:hover { color: var(--vt-text, #111); background-color: transparent; }
+.vt-app.vx-app :is(.vx-seg, .vx-tabs, .vx-geo-seg, .vx-wifi-tabs, .vx-sqm-tabs) > :is(button[aria-pressed="true"], button[aria-selected="true"], .is-on, .vx-tab-on, .vx-sqm-tab-on, .vx-on, .active) {
+	background-color: var(--vt-seg-on, #fff); color: var(--vt-accent-text, #111);
+	font-weight: var(--vt-fw-semibold, 600); box-shadow: var(--vt-seg-on-ring, inset 0 0 0 1px #888);
+}
+
+/* a switch, as the theme's toggles */
+.vx-app .vx-switch, .vx-pick .vx-switch {
+	appearance: none; -webkit-appearance: none; margin: 0; cursor: pointer; flex: none; position: relative;
+	width: 2.25rem; height: 1.25rem; border-radius: 999px; border: 0;
+	background: var(--vt-surface-3, #ccc); box-shadow: inset 0 0 0 1px var(--vt-line-2, #bbb); transition: background .15s;
+}
+.vx-app .vx-switch::after {
+	content: ""; position: absolute; top: .1875rem; left: .1875rem; width: .875rem; height: .875rem; border-radius: 50%;
+	background: var(--vt-text-2, #fff); transition: transform .15s, background .15s;
+}
+.vx-app .vx-switch:checked { background: var(--vt-accent-fill, #9c0); box-shadow: none; }
+.vx-app .vx-switch:checked::after { transform: translateX(1rem); background: var(--vt-accent-fill-ink, #111); }
+.vx-app .vx-switch:disabled { opacity: .5; cursor: progress; }
+
+/* ---- page family: header, coloured icon, nav strip (nav.js) ---- */
+.vx-app .vx-badge {
+	--vx-hue: var(--vt-accent, #888);
+	display: inline-flex; align-items: center; justify-content: center; flex: none;
+	color: color-mix(in oklab, var(--vx-hue) 85%, var(--vt-text, #fff));
+	background: color-mix(in srgb, var(--vx-hue) 14%, transparent);
+	border-radius: var(--vt-r, .625rem);
+}
+.vx-app .vx-badge svg { width: 60%; height: 60%; }
+.vx-app .vx-badge-sm { width: 1.25rem; height: 1.25rem; border-radius: var(--vt-r-sm, .375rem); }
+.vx-app .vx-badge-md { width: 2rem; height: 2rem; }
+.vx-app .vx-badge-lg { width: 2.5rem; height: 2.5rem; border-radius: var(--vt-r-lg, .875rem); }
+.vx-app .vx-pagehead { display: flex; flex-direction: column; gap: var(--vt-sp-3, .75rem); }
+.vx-app .vx-pagehead-row { display: flex; align-items: center; gap: var(--vt-sp-3, .75rem); flex-wrap: wrap; }
+.vx-app .vx-pagehead-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
+.vx-app .vx-pagehead-title { font-size: var(--vt-fs-lg, 1rem); font-weight: var(--vt-fw-semibold, 600); line-height: 1.25; color: var(--vt-text, #111); }
+.vx-app .vx-pagehead-sub { color: var(--vt-text-3, #666); font-size: var(--vt-fs-sm, .75rem); }
+.vx-app .vx-pagehead-act { display: flex; flex-wrap: wrap; gap: var(--vt-sp-2, .5rem); align-items: center; }
+.vx-app .vx-nav { display: flex; gap: var(--vt-sp-1-5, .375rem); overflow-x: auto; scrollbar-width: none; padding: 1px; }
+.vx-app .vx-nav::-webkit-scrollbar { display: none; }
+.vx-app .vx-nav-item {
+	display: inline-flex; align-items: center; gap: var(--vt-sp-2, .5rem); flex: none;
+	height: 2rem; padding: 0 var(--vt-sp-3, .75rem) 0 var(--vt-sp-1-5, .375rem); border-radius: var(--vt-r-ctl, .375rem);
+	border: 1px solid var(--vt-line, #ddd); background: var(--vt-surface, #fff);
+	color: var(--vt-text-2, #555); font-size: var(--vt-fs-base, .8125rem); font-weight: var(--vt-fw-medium, 500);
+	text-decoration: none; white-space: nowrap; transition: background .15s, color .15s, border-color .15s;
+}
+.vx-app .vx-nav-item:hover { color: var(--vt-text, #111); background: var(--vt-hover, #f6f6f6); text-decoration: none; }
+.vx-app .vx-nav-item.is-on { color: var(--vt-text, #111); background: var(--vt-surface-2, #f6f6f6); box-shadow: inset 0 0 0 1px var(--vt-line-2, #ccc); font-weight: var(--vt-fw-semibold, 600); }
+
+/* device rows with a coloured initial */
+.vx-app .vx-rows { display: flex; flex-direction: column; }
+.vx-app .vx-row { display: flex; align-items: center; gap: var(--vt-sp-3, .75rem); padding: var(--vt-sp-2, .5rem) 0; min-width: 0; }
+.vx-app .vx-row + .vx-row { box-shadow: inset 0 1px 0 var(--vt-line, #eee); }
+.vx-app .vx-row-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.vx-app .vx-row-name { font-weight: var(--vt-fw-medium, 500); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vx-app .vx-row-sub { color: var(--vt-text-3, #666); font-size: var(--vt-fs-sm, .75rem); font-family: var(--vt-mono, monospace); }
+.vx-app .vx-avatar, .vx-pick .vx-avatar {
+	--vx-hue: #94a3b8; width: 1.75rem; height: 1.75rem; border-radius: var(--vt-r-sm, .375rem); flex: none;
+	display: inline-flex; align-items: center; justify-content: center; font-size: var(--vt-fs-micro, .65625rem); font-weight: var(--vt-fw-bold, 700);
+	color: color-mix(in oklab, var(--vx-hue) 85%, var(--vt-text, #fff)); background: color-mix(in srgb, var(--vx-hue) 16%, transparent);
+}
+.vx-app .vx-linkbtn {
+	all: unset; cursor: pointer; color: var(--vt-text-2, #555); font-size: var(--vt-fs-sm, .75rem); font-weight: var(--vt-fw-medium, 500);
+	padding: var(--vt-sp-1, .25rem) var(--vt-sp-2, .5rem); border-radius: var(--vt-r-sm, .375rem);
+}
+.vx-app .vx-linkbtn:hover { color: var(--vt-err-text, #d33); background: var(--vt-err-soft, #fee); }
+.vx-app .vx-linkbtn:focus-visible { outline: .125rem solid var(--vt-focus, #48f); }
+
+/* two columns, main and a side list (VPN) */
+.vx-app .vx-split { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--vt-sp-6, 1.5rem); }
+.vx-app .vx-split-main { display: flex; flex-direction: column; gap: var(--vt-sp-4, 1rem); min-width: 0; }
+.vx-app .vx-split-side { min-width: 0; padding-left: var(--vt-sp-6, 1.5rem); box-shadow: inset 1px 0 0 var(--vt-line, #eee); }
+@media (max-width: 56rem) {
+	.vx-app .vx-split { grid-template-columns: 1fr; }
+	.vx-app .vx-split-side { padding: var(--vt-sp-4, 1rem) 0 0; box-shadow: inset 0 1px 0 var(--vt-line, #eee); }
+}
+.vx-app .vx-side-head { margin-bottom: var(--vt-sp-2, .5rem); }
+.vx-app .vx-more > summary { cursor: pointer; color: var(--vt-text-3, #666); font-size: var(--vt-fs-sm, .75rem); font-weight: var(--vt-fw-medium, 500); }
+.vx-app .vx-more[open] > summary { margin-bottom: var(--vt-sp-3, .75rem); color: var(--vt-text-2, #555); }
+.vx-app .vx-vpn-card > .vx-card-head { padding-bottom: var(--vt-sp-3, .75rem); box-shadow: inset 0 -1px 0 var(--vt-line, #eee); margin-bottom: var(--vt-sp-4, 1rem); }
+
+/* hub cards (addons-hub.js) */
+.vx-app .vx-hub { display: grid; gap: var(--vx-gap); grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
+.vx-app a.vx-hubcard { display: flex; flex-direction: column; gap: var(--vt-sp-3, .75rem); color: inherit; text-decoration: none; transition: border-color .15s, box-shadow .15s; }
+.vx-app a.vx-hubcard:hover { border-color: color-mix(in srgb, var(--vx-hue, #888) 45%, var(--vt-line, #ddd)); box-shadow: var(--vt-shadow-raise, none); }
+.vx-app .vx-hubcard-top { display: flex; align-items: center; gap: var(--vt-sp-3, .75rem); }
+.vx-app .vx-hubcard-title { font-weight: var(--vt-fw-semibold, 600); }
+.vx-app .vx-hubcard-big { font-size: var(--vt-fs-xl, 1.25rem); font-weight: var(--vt-fw-bold, 700); letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.vx-app .vx-hubcard-unit { font-size: var(--vt-fs-sm, .75rem); font-weight: var(--vt-fw-medium, 500); letter-spacing: 0; color: var(--vt-text-3, #666); }
+.vx-app .vx-hubcard-note { color: var(--vt-text-3, #666); font-size: var(--vt-fs-sm, .75rem); }
+
+/* modal pickers (in LuCI's modal, outside the page root) */
+.vx-pick { display: flex; flex-direction: column; gap: var(--v-sp-3, .75rem); }
+.vx-pick-list { display: flex; flex-direction: column; max-height: 55vh; overflow: auto; border: 1px solid var(--v-line, #ddd); border-radius: var(--v-r, .625rem); }
+.vx-pick-item { display: flex; align-items: center; gap: var(--v-sp-3, .75rem); padding: var(--v-sp-2, .5rem) var(--v-sp-3, .75rem); cursor: pointer; }
+.vx-pick-item + .vx-pick-item { box-shadow: inset 0 1px 0 var(--v-line, #eee); }
+.vx-pick-item:hover { background: var(--v-hover, rgba(127, 127, 127, .08)); }
+.vx-pick-item input { margin: 0; flex: none; }
+.vx-pick-name { flex: 1; min-width: 0; font-weight: var(--v-fw-medium, 500); }
+.vx-pick-sub { color: var(--v-text-3, #777); font-size: var(--v-fs-sm, .75rem); font-family: var(--v-mono, monospace); }
+.vx-pick .vx-avatar { color: var(--vx-hue); background: color-mix(in srgb, var(--vx-hue) 16%, transparent); }
+
+/* tables (table.js), as the dashboard's clients table */
+.vx-app .vx-tablebox { display: flex; flex-direction: column; gap: var(--vt-sp-2, .5rem); }
+.vx-app .vx-search { max-width: 20rem; }
+.vx-app .vx-table-wrap { max-height: 37.5rem; overflow: auto; border: 1px solid var(--vt-line, #ddd); border-radius: var(--vt-r, .625rem); }
+.vx-app .vx-table { width: 100%; border-collapse: collapse; font-size: var(--vt-fs-base, .8125rem); }
+.vx-app .vx-table th {
+	position: sticky; top: 0; z-index: 1; text-align: left; padding: 0;
+	background: var(--vt-surface-2, #f6f6f6); box-shadow: inset 0 -1px 0 var(--vt-line, #ddd);
+	color: var(--vt-text-3, #666); font-size: var(--vt-fs-micro, .65625rem); font-weight: var(--vt-fw-semibold, 600); text-transform: uppercase; letter-spacing: .08em;
+}
+.vx-app .vx-table th:not(:has(.vx-th-btn)) { padding: var(--vt-sp-2, .5rem) var(--vt-sp-3, .75rem); }
+.vx-app .vx-th-btn { all: unset; display: block; cursor: pointer; padding: var(--vt-sp-2, .5rem) var(--vt-sp-3, .75rem); }
+.vx-app .vx-th-btn:focus-visible { outline: 2px solid var(--vt-focus, #48f); outline-offset: -2px; }
+.vx-app .vx-table th[aria-sort="ascending"] .vx-th-btn::after { content: " \2191"; }
+.vx-app .vx-table th[aria-sort="descending"] .vx-th-btn::after { content: " \2193"; }
+.vx-app .vx-table td { padding: var(--vt-sp-2, .5rem) var(--vt-sp-3, .75rem); border-bottom: 1px solid var(--vt-line, #eee); height: 2.25rem; box-sizing: border-box; }
+.vx-app .vx-table tr:last-child td { border-bottom: 0; }
+.vx-app .vx-table tbody tr:hover td, .vx-app .vx-table tr.tr:not(.table-titles):hover td { background: var(--vt-hover, #f6f6f6); }
+.vx-app .vx-spacer td { padding: 0; border: 0; }
+
+/* charts (chart.js), in the dashboard's chart palette */
+.vx-app .vx-chart { display: grid; grid-template-columns: max-content 1fr; gap: var(--vt-sp-2, .5rem); }
+.vx-app .vx-chart-axis { display: flex; flex-direction: column; justify-content: space-between; font-size: var(--vt-fs-micro, .65625rem); color: var(--vt-chart-axis, #777); text-align: right; }
+.vx-app .vx-chart-plot { position: relative; min-width: 0; }
+.vx-app .vx-chart-svg { display: block; width: 100%; height: 10rem; overflow: visible; }
+.vx-app .vx-chart-grid { stroke: var(--vt-chart-grid, #e5e5e5); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.vx-app .vx-chart-gap { fill: var(--vt-surface-3, #eee); opacity: .6; }
+.vx-app .vx-chart-cross { stroke: var(--vt-text-3, #999); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.vx-app .vx-chart-line { fill: none; stroke-width: 1.75; vector-effect: non-scaling-stroke; }
+.vx-app .vx-chart-area, .vx-app .vx-chart-stack, .vx-app .vx-chart-bar { stroke: none; opacity: .85; }
+.vx-app .vx-chart-1 { stroke: var(--vt-chart-1, #3b82f6); fill: var(--vt-chart-1, #3b82f6); }
+.vx-app .vx-chart-2 { stroke: var(--vt-chart-2, #10b981); fill: var(--vt-chart-2, #10b981); }
+.vx-app .vx-chart-3 { stroke: var(--vt-chart-3, #f59e0b); fill: var(--vt-chart-3, #f59e0b); }
+.vx-app .vx-chart-4 { stroke: var(--vt-chart-4, #8b5cf6); fill: var(--vt-chart-4, #8b5cf6); }
+.vx-app .vx-chart-5 { stroke: var(--vt-chart-5, #ef4444); fill: var(--vt-chart-5, #ef4444); }
+.vx-app .vx-chart-line:is(.vx-chart-1, .vx-chart-2, .vx-chart-3, .vx-chart-4, .vx-chart-5) { fill: none; }
+.vx-app .vx-chart-tip {
+	position: absolute; top: 0; transform: translateX(-50%); pointer-events: none; z-index: var(--vt-z-over, 4);
+	padding: var(--vt-sp-1, .25rem) var(--vt-sp-2, .5rem); border-radius: var(--vt-r-sm, .375rem); font-size: var(--vt-fs-sm, .75rem);
+	background: var(--vt-pop, #333); color: var(--vt-text, #fff); box-shadow: var(--vt-shadow-pop, none); white-space: nowrap;
+}
+
+/* Hide details for screenshots, as the dashboard covers its own */
+.vx-app.vx-private .vx-sens {
+	background: var(--vt-text-3, #999); border-radius: var(--vt-r-xs, .125rem);
+	color: transparent !important; -webkit-text-fill-color: transparent; user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.vx-app * { transition: none !important; animation: none !important; }
+}
+.vx-app > .vx-pagehead ~ h2 { display: none; }
+.vx-app > .vx-pagehead ~ .vx-head > h2:first-child { display: none; }
+.vx-app > .vx-pagehead ~ .vx-head:not(:has(> :not(h2):not(:empty))) { display: none; }
+/* controls in a bar keep their own width (the theme's fields are full width) */
+.vx-app :is(.vx-geo-controls, .vx-flows-bar, .vx-actions, .vx-head, .vx-card-head, .vx-pagehead-act) :is(select, input[type="text"], input[type="search"]) { width: auto; max-width: 18rem; flex: 0 1 auto; }
+.vx-app .vx-flows-bar input[type="search"], .vx-app .vx-flows-bar input[type="text"] { min-width: 16rem; }
+.vx-app .vx-head { display: flex; align-items: center; flex-wrap: wrap; gap: var(--vt-sp-2, .5rem); }
+.vx-app .vx-head > :is(h2, h3):first-child { margin: 0 auto 0 0; }
+
+/* ---- audit pass 12-18: one rhythm, no holes ---- */
+/* an empty slot (banner, message, picker) takes no gap */
+:is(.vx-app, .vx-app .vx-card) > :empty:not(svg, canvas, input, textarea, select, .vx-avatar, [class*="bar"], [class*="dot"]) { display: none; }
+/* cards in a row are one height */
+.vx-app .vx-grid { align-items: stretch; }
+.vx-app .vx-perf-list > li { min-width: 0; }
+
+/* LuCI's buttons inside the add-ons are drawn as the dashboard's */
+.vt-app.vx-app :is(.btn, .cbi-button) {
+	display: inline-flex; align-items: center; justify-content: center; gap: .375rem;
+	height: var(--vt-ctl, 2rem); padding: 0 .75rem; margin: 0;
+	border: 1px solid var(--vt-line-2); border-radius: var(--vt-r-ctl, .375rem);
+	background: var(--vt-surface); color: var(--vt-text);
+	font-size: var(--vt-fs-base); font-weight: var(--vt-fw-medium, 500); line-height: 1;
+	box-shadow: none; text-transform: none; text-shadow: none; background-image: none; white-space: nowrap;
+	cursor: pointer; transition: background .15s, border-color .15s;
+}
+.vt-app.vx-app :is(.btn, .cbi-button):hover { background: var(--vt-surface-2); border-color: var(--vt-text-3); }
+.vt-app.vx-app :is(.btn, .cbi-button)[disabled] { opacity: .55; cursor: not-allowed; }
+.vt-app.vx-app :is(.cbi-button-action, .cbi-button-apply, .cbi-button-positive, .cbi-button-save, .vx-primary) {
+	background: var(--vt-accent-fill); border-color: var(--vt-accent-line); color: var(--vt-accent-fill-ink); font-weight: var(--vt-fw-semibold, 600);
+}
+.vt-app.vx-app :is(.cbi-button-action, .cbi-button-apply, .cbi-button-positive, .cbi-button-save, .vx-primary):hover { background: var(--vt-accent-fill-hover); }
+.vt-app.vx-app :is(.cbi-button-negative, .cbi-button-remove, .cbi-button-reset, .vx-danger) {
+	color: var(--vt-err-text, #e5484d); border-color: color-mix(in srgb, var(--vt-err, #e5484d) 35%, transparent); background: transparent;
+}
+.vt-app.vx-app :is(.cbi-button-negative, .cbi-button-remove, .cbi-button-reset, .vx-danger):hover { background: var(--vt-err-soft, rgba(229,72,77,.1)); }
+.vt-app.vx-app table :is(.btn, .cbi-button) { height: 1.75rem; padding: 0 .625rem; font-size: var(--vt-fs-sm); }
+.vt-app.vx-app table :is(th, td).vx-num { text-align: right; }
+/* a slot wrapping a card in a grid lets the card fill the row */
+.vx-app .vx-grid > div:not(.vx-card):has(> .vx-card) { display: flex; flex-direction: column; min-width: 0; }
+.vx-app .vx-grid > div:not(.vx-card) > .vx-card { flex: 1 1 auto; }
+/* tables: numeric headers line up with their figures; one frame only */
+.vt-app.vx-app th.vx-num .vx-th-btn { text-align: right; }
+.vx-app .vx-table-wrap { max-height: max(20rem, calc(100vh - 16rem)); }
+.vx-app .vx-card .vx-table-wrap { border: 0; border-radius: 0; margin: 0 calc(-1 * var(--vt-card-px, 1.125rem)); padding: 0 var(--vt-card-px, 1.125rem); }
+/* inside a card: one rhythm between blocks */
+.vx-app .vx-card p { margin: 0; }
+.vx-app .vx-card > :not(.vx-card-title, .vx-card-head, :empty) + :not(:empty, .vx-tablebox ~ *) { margin-top: var(--vt-sp-3, .75rem); }
+.vx-app .vx-card > .vx-actions:not(:first-child) { margin-top: var(--vt-sp-4, 1rem); }
+/* a maker's logo in the dashboard's avatar */
+.vt-app .vt-av.vx-av-brand { border-color: transparent; }
+.vt-app .vt-av.vx-av-brand > svg { width: 55%; height: 55%; }
+/* table header buttons span full cell so right-aligned numeric headers match their column */
+.vx-app .vx-th-btn { width: 100%; box-sizing: border-box; white-space: nowrap; }
+/* device avatar spacing inside .vx-devname and non-wrapping tags */
+.vx-app .vx-devname > .vt-av { margin-right: var(--vt-sp-2, .5rem); }
+.vx-app .vx-tag { white-space: nowrap; }
+/* device page: keep panel blocks in rhythm and give wide flow tables full row width */
+.vx-app .vx-panel > :not(:empty) + :not(:empty) { margin-top: var(--vt-sp-3, .75rem); }
+.vx-app.vx-device .vx-panel > div:not(.vx-flows-panel) > :not(:empty) + :not(:empty),
+.vx-app.vx-device .vx-wifi-panel-charts > :not(:empty) + :not(:empty) { margin-top: var(--vt-sp-3, .75rem); }
+.vx-app .vx-panel > .vx-actions:not(:first-child),
+.vx-app.vx-device .vx-panel > div > .vx-actions:not(:first-child) { margin-top: var(--vt-sp-4, 1rem); }
+.vx-app.vx-device .vx-device-title { display: flex; align-items: center; gap: var(--vt-sp-3, .75rem); margin: 0 auto 0 0; min-width: 0; }
+.vx-app.vx-device .vx-panel-flows { grid-column: 1 / -1; }
+/* sortable numeric headers span their cell so text-align: right lines up with figures */
+.vt-app.vx-app .vx-th-btn { width: 100%; box-sizing: border-box; }
+/* overview hub notes sit at the bottom only when a headline figure is shown */
+.vx-app .vx-hubcard-note { margin-top: 0; }
+.vx-app .vx-hubcard-big:not([hidden]) + .vx-hubcard-note { margin-top: auto; }
+/* device avatar + link row in tables */
+.vx-app .vx-devcell { display: inline-flex; align-items: center; gap: var(--vt-sp-2, .5rem); min-width: 0; }
+/* compact switch inside form grids */
+.vx-app .vx-form .vx-switch { justify-self: start; }
+.vx-app .vx-form > label:has(+ div > .vx-hint) { align-self: start; padding-top: .5rem; }
+.vx-app .vx-form > label:has(+ div > .vx-switch + .vx-hint) { padding-top: 0; }
+.vx-app .vx-pick > input[type="search"] { width: 100%; max-width: none; }
+/* device page: keep Wi-Fi charts side-by-side and pair remaining panels cleanly */
+.vx-app.vx-device .vx-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr)); }
+.vx-app.vx-device .vx-panel-wifi { grid-column: 1 / -1; }
+.vx-app.vx-device .vx-wifi-panel-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: var(--vt-gap, 1rem); }
+.vx-app.vx-device .vx-wifi-panel-charts > :not(:empty) + :not(:empty) { margin-top: 0; }

@@ -1,0 +1,8 @@
+ipv4     2 udp      17 175 src=192.0.2.23 dst=198.51.100.40 sport=40001 dport=3478 packets=1210 bytes=1512000 src=198.51.100.40 dst=203.0.113.2 sport=3478 dport=40001 packets=1103 bytes=221000 [ASSURED] mark=0 zone=0 use=2
+ipv4     2 tcp      6 7440 ESTABLISHED src=192.0.2.21 dst=198.51.100.7 sport=51000 dport=443 packets=20 bytes=4000 src=198.51.100.7 dst=203.0.113.2 sport=443 dport=51000 packets=30 bytes=90000 [ASSURED] mark=0 zone=0 use=2
+ipv4     2 udp      17 25 src=192.0.2.21 dst=192.0.2.1 sport=5353 dport=53 packets=1 bytes=60 src=192.0.2.1 dst=192.0.2.21 sport=53 dport=5353 packets=1 bytes=120 mark=0 zone=0 use=2
+ipv4     2 tcp      6 100 ESTABLISHED src=192.0.2.21 dst=192.0.2.22 sport=40000 dport=631 packets=5 bytes=500 src=192.0.2.22 dst=192.0.2.21 sport=631 dport=40000 packets=5 bytes=500 [ASSURED] mark=0 zone=0 use=2
+ipv4     2 tcp      6 7000 ESTABLISHED src=203.0.113.50 dst=203.0.113.2 sport=60000 dport=8443 packets=10 bytes=1000 src=192.0.2.22 dst=203.0.113.50 sport=443 dport=60000 packets=12 bytes=24000 [ASSURED] mark=0 zone=0 use=2
+ipv4     2 icmp     1 29 src=192.0.2.21 dst=198.51.100.9 type=8 code=0 id=77 packets=1 bytes=84 src=198.51.100.9 dst=203.0.113.2 type=0 code=0 id=77 packets=1 bytes=84 mark=0 zone=0 use=2
+ipv4     2 tcp      6 60 SYN_SENT src=203.0.113.2 dst=198.51.100.80 sport=40404 dport=443 packets=1 bytes=60 [UNREPLIED] src=198.51.100.80 dst=203.0.113.2 sport=443 dport=40404 packets=0 bytes=0 mark=0 zone=0 use=2
+ipv6     10 udp      17 170 src=2001:db8::23 dst=2001:db8:ffff::1 sport=50000 dport=443 packets=100 bytes=10000 src=2001:db8:ffff::1 dst=2001:db8::23 sport=443 dport=50000 packets=300 bytes=400000 [ASSURED] [OFFLOAD] mark=0 zone=0 use=2

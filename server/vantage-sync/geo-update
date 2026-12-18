@@ -1,0 +1,20 @@
+#!/bin/sh
+# Build the GeoIP database with tools/geo-build/build.py --fetch (installed
+# by install.sh --geo to /usr/local/lib/vantage-sync/geo-build) and publish
+# it for the routers: _shared/geo-db.gz and its manifest geo-db.json,
+# each replaced by a rename, the manifest last.
+set -eu
+LIB=${VANTAGE_SYNC_LIB:-/usr/local/lib/vantage-sync}
+SHARED=${VANTAGE_SYNC_ROOT:-/var/lib/vantage-sync}/_shared
+WORK=$(mktemp -d)
+trap 'rm -rf "$WORK"' EXIT
+
+python3 "$LIB/geo-build/build.py" --fetch --out "$WORK/geo.vgeo"
+
+install -d "$SHARED"
+cp "$WORK/geo.vgeo.gz" "$SHARED/.geo-db.gz.tmp"
+cp "$WORK/geo.vgeo.json" "$SHARED/.geo-db.json.tmp"
+sync
+mv -f "$SHARED/.geo-db.gz.tmp" "$SHARED/geo-db.gz"
+mv -f "$SHARED/.geo-db.json.tmp" "$SHARED/geo-db.json"
+echo "geo-update: published $(wc -c < "$SHARED/geo-db.gz") bytes"

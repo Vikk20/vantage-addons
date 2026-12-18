@@ -1,0 +1,10 @@
+{
+	"vantage-tile-roam": {
+		"description": "Vantage dashboard: the Roaming tile (vantage.tile.roam status: today's moves, nudges, and ping-pong alerts). Read-only",
+		"read": {
+			"ubus": {
+				"vantage.tile.roam": [ "status" ]
+			}
+		}
+	}
+}

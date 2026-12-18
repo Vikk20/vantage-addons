@@ -1,0 +1,18 @@
+{
+	"luci-app-vantage-flows": {
+		"description": "Vantage add-ons: read live internet connections, app activity, call status and recent DNS lookups per device (reveals per-device destinations)",
+		"read": {
+			"ubus": {
+				"luci.vantage.flows": [ "status", "devices", "device", "live", "lookups" ]
+			}
+		}
+	},
+	"luci-app-vantage-flows-admin": {
+		"description": "Vantage add-ons: configure the Connections DNS name source, test it and toggle dnsmasq query logging",
+		"write": {
+			"ubus": {
+				"luci.vantage.flows": [ "set_dns", "test_dns", "set_dnsmasq_log" ]
+			}
+		}
+	}
+}

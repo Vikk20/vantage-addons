@@ -1,0 +1,19 @@
+{
+	"luci-app-vantage-wan": {
+		"description": "Vantage add-ons: read the router WAN IPv4 and IPv6 addresses and sync state (luci.vantage.wan status, luci.vantage.sync status)",
+		"read": {
+			"ubus": {
+				"luci.vantage.wan": [ "status" ],
+				"luci.vantage.sync": [ "status" ]
+			}
+		}
+	},
+	"luci-app-vantage-wan-admin": {
+		"description": "Vantage add-ons: configure the router WAN mode and interfaces, and refresh now",
+		"write": {
+			"ubus": {
+				"luci.vantage.wan": [ "set", "refresh" ]
+			}
+		}
+	}
+}

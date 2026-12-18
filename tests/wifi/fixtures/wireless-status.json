@@ -1,0 +1,46 @@
+{
+	"radio0": {
+		"up": true,
+		"config": {
+			"band": "2g",
+			"channel": "6",
+			"htmode": "HT20",
+			"txpower": 20,
+			"country": "US"
+		},
+		"interfaces": [
+			{
+				"section": "default_radio0",
+				"ifname": "phy0-ap0",
+				"config": {
+					"mode": "ap",
+					"ssid": "Harbor-2G",
+					"encryption": "sae-mixed",
+					"key": "SUPER_SECRET_PASSPHRASE_2G",
+					"sae_password": "ANOTHER_SECRET_VALUE"
+				}
+			}
+		]
+	},
+	"radio1": {
+		"up": true,
+		"config": {
+			"band": "5g",
+			"channel": "36",
+			"htmode": "HE80",
+			"txpower": 23
+		},
+		"interfaces": [
+			{
+				"section": "default_radio1",
+				"ifname": "phy1-ap0",
+				"config": {
+					"mode": "ap",
+					"ssid": "Harbor",
+					"encryption": "sae",
+					"key": "SUPER_SECRET_PASSPHRASE_5G"
+				}
+			}
+		]
+	}
+}

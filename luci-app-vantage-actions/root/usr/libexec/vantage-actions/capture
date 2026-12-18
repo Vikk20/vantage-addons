@@ -1,0 +1,18 @@
+#!/usr/bin/ucode -S
+// luci-app-vantage-actions: detached packet capture worker.
+// Started only by /sbin/start-stop-daemon -b -S -x /usr/libexec/vantage-actions/capture -- <id>.
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+'use strict';
+
+import * as uloop from 'uloop';
+import * as uci from 'uci';
+import { capture_worker } from 'vantage.actions';
+
+if (length(ARGV) != 1)
+	exit(1);
+
+exit(capture_worker(ARGV[0], {
+	uloop,
+	uci: () => uci.cursor()
+}));

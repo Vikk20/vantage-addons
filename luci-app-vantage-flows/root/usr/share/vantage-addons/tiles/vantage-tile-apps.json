@@ -1,0 +1,10 @@
+{
+	"vantage-tile-apps": {
+		"description": "Vantage dashboard: the Using now tile (vantage.tile.apps status: active calls, internet rate and top devices, read-only)",
+		"read": {
+			"ubus": {
+				"vantage.tile.apps": [ "status" ]
+			}
+		}
+	}
+}

@@ -1,0 +1,53 @@
+#!/usr/bin/ucode -S
+// luci-app-vantage-roam: forced-command SSH receiver on the router
+// (spec 09-roam.md §3.2). Validates every event line from stdin (max 2 KiB,
+// 50/s), overrides `unit` from ARGV[0], and forwards to vantage.roamd ingest.
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+'use strict';
+
+import * as fs from 'fs';
+import * as ubus from 'ubus';
+import * as uloop from 'uloop';
+import * as roam from 'vantage.addons.roam';
+
+let unit = roam.valid_unit(ARGV[0]);
+if (!unit) {
+	warn('roam-ingest: missing or invalid unit name\n');
+	exit(1);
+}
+
+let conn = ubus.connect();
+if (!conn) {
+	warn('roam-ingest: cannot connect to ubus\n');
+	exit(1);
+}
+
+conn.call('vantage.roamd', 'ingest', { _state: 'connected', unit });
+
+// requests for the AP go out through a child: this loop blocks on stdin
+uloop.init();
+let self_pid = fs.readlink('/proc/self');
+let down = self_pid ? uloop.process('/usr/libexec/vantage-addons/roam-down', [ self_pid ], {}, () => null) : null;
+
+let rl = { sec: 0, count: 0 };
+while (true) {
+	let line = fs.stdin.read('line');
+	if (line == null || line == '')
+		break;
+	let res = roam.ingest_process_line(line, unit, rl, time());
+	if (res.beacon)
+		conn.call('vantage.roamd', 'beacon', res.beacon);
+	else if (res.ok) {
+		// ubus (ucode) takes no 64-bit integers: the ms time goes as a string
+		let ev = { ...res.event, ts: '' + res.event.t };
+		delete ev.t;
+		delete ev.id;   // roamd makes its own; the ubus policy has no id
+		conn.call('vantage.roamd', 'ingest', ev);
+	}
+}
+
+if (down)
+	system([ '/bin/kill', '' + down.pid() ]);
+conn.call('vantage.roamd', 'ingest', { _state: 'disconnected', unit });
+exit(0);

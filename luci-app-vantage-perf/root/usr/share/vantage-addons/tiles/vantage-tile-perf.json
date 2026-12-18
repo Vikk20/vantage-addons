@@ -1,0 +1,10 @@
+{
+	"vantage-tile-perf": {
+		"description": "Vantage dashboard: the Performance tile (vantage.tile.perf status: processor %, available memory and top service groups). Read-only. Not part of the dashboard's own group",
+		"read": {
+			"ubus": {
+				"vantage.tile.perf": [ "status" ]
+			}
+		}
+	}
+}

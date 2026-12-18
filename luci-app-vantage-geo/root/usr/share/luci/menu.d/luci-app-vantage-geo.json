@@ -1,0 +1,26 @@
+{
+	"admin/insights/map": {
+		"title": "Data map",
+		"order": 20,
+		"action": {
+			"type": "view",
+			"path": "vantage/geo"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-vantage-geo"
+			]
+		}
+	},
+	"admin/status/vantage_geo": {
+		"action": {
+			"type": "alias",
+			"path": "admin/insights/map"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-vantage-geo"
+			]
+		}
+	}
+}

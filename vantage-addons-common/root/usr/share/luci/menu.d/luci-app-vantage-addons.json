@@ -1,0 +1,62 @@
+{
+	"admin/insights": {
+		"title": "Insights",
+		"order": 2,
+		"action": {
+			"type": "firstchild"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-vantage-addons"
+			]
+		}
+	},
+	"admin/insights/overview": {
+		"title": "Overview",
+		"order": 1,
+		"action": {
+			"type": "view",
+			"path": "vantage/addons-hub"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-vantage-addons"
+			]
+		}
+	},
+	"admin/insights/storage": {
+		"title": "Off-router storage",
+		"order": 99,
+		"action": {
+			"type": "view",
+			"path": "vantage/addons-sync"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-vantage-addons-sync"
+			]
+		}
+	},
+	"admin/system/vantage_sync": {
+		"action": {
+			"type": "alias",
+			"path": "admin/insights/storage"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-vantage-addons-sync"
+			]
+		}
+	},
+	"admin/status/vantage_device": {
+		"action": {
+			"type": "view",
+			"path": "vantage/addons-device"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-vantage-addons"
+			]
+		}
+	}
+}

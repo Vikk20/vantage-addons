@@ -1,0 +1,43 @@
+/* luci-app-vantage-sqm: page styles, using --vt-* tokens under .vx-app. */
+
+.vx-app .vx-sqm-meter { display: flex; flex-direction: column; gap: var(--vt-sp-1-5, .375rem); }
+.vx-app .vx-sqm-meter-top { display: flex; justify-content: space-between; align-items: baseline; gap: var(--vt-sp-2, .5rem); }
+.vx-app .vx-sqm-rate { font-size: var(--vt-fs-lg, 1rem); font-weight: var(--vt-fw-semibold, 600); font-variant-numeric: tabular-nums; }
+.vx-app .vx-sqm-bar { height: .5rem; border-radius: 999px; background: var(--vt-surface-3, #eee); overflow: hidden; }
+.vx-app .vx-sqm-fill { height: 100%; border-radius: 999px; background: var(--vt-meter, var(--vt-info, #3b82f6)); transition: width .2s ease; }
+.vx-app .vx-sqm-fill-warn { background: var(--vt-warn, #f59e0b); }
+
+.vx-app .vx-sqm-tins .vx-table :is(th, td) { padding: var(--vt-sp-1-5, .375rem) var(--vt-sp-1, .25rem); }
+.vx-app .vx-sqm-tins .vx-table :is(th, td):first-child { padding-left: 0; }
+.vx-app .vx-sqm-tins .vx-table :is(th, td):last-child { padding-right: 0; }
+.vx-app .vx-sqm-tins .vx-table td { white-space: nowrap; }
+
+.vx-app .vx-card-head .vx-sqm-tabs { margin-left: auto; }
+.vx-app .vx-sqm-charts { display: grid; gap: var(--vt-sp-4, 1rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+.vx-app .vx-sqm-chart-sub { margin: 0 0 var(--vt-sp-1-5, .375rem); font-size: var(--vt-fs-sm, .75rem); color: var(--vt-text-2, #555); font-weight: var(--vt-fw-semibold, 600); }
+.vx-app .vx-sqm-legend { display: flex; flex-wrap: wrap; gap: var(--vt-sp-3, .75rem); margin-top: var(--vt-sp-1-5, .375rem); font-size: var(--vt-fs-sm, .75rem); color: var(--vt-text-2, #555); }
+.vx-app .vx-sqm-dot { display: inline-block; width: .5rem; height: .5rem; border-radius: 50%; margin-right: var(--vt-sp-1, .25rem); vertical-align: middle; }
+.vx-app .vx-sqm-dot-1 { background: var(--vt-chart-1, #3b82f6); }
+.vx-app .vx-sqm-dot-2 { background: var(--vt-chart-2, #10b981); }
+.vx-app .vx-sqm-dot-3 { background: var(--vt-chart-3, #f59e0b); }
+.vx-app .vx-sqm-dot-4 { background: var(--vt-chart-4, #8b5cf6); }
+
+.vx-app .vx-sqm-grade {
+	display: inline-flex; align-items: center; justify-content: center;
+	min-width: 1.625rem; height: 1.375rem; padding: 0 var(--vt-sp-2, .5rem); border-radius: 999px;
+	font-weight: var(--vt-fw-bold, 700); font-size: var(--vt-fs-sm, .75rem);
+	background: var(--vt-surface-3, #eee); color: var(--vt-text, #222);
+}
+.vx-app .vx-sqm-grade-ok { background: var(--vt-ok-soft, #eaf8ee); color: var(--vt-ok-text, #050); }
+.vx-app .vx-sqm-grade-warn { background: var(--vt-warn-soft, #fff6e0); color: var(--vt-warn-text, #530); }
+.vx-app .vx-sqm-grade-err { background: var(--vt-err-soft, #ffecec); color: var(--vt-err-text, #600); }
+
+.vx-app .vx-sqm-confirm {
+	padding: var(--vt-sp-3, .75rem); border-radius: var(--vt-r, .625rem);
+	border: 1px solid var(--vt-line, #ddd); background: var(--vt-surface-2, #f6f6f6);
+	display: flex; flex-direction: column; gap: var(--vt-sp-2, .5rem);
+}
+.vx-app.vx-sqm > .vx-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); }
+.vx-app .vx-sqm-nowrap { white-space: nowrap; }
+.vx-app .vx-sqm-diff-better { color: var(--vt-ok-text, #050); }
+.vx-app .vx-sqm-diff-worse { color: var(--vt-err-text, #600); }

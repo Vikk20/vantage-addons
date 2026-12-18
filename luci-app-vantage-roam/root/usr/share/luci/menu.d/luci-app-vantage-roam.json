@@ -1,0 +1,26 @@
+{
+	"admin/insights/roaming": {
+		"title": "Roaming",
+		"order": 50,
+		"action": {
+			"type": "view",
+			"path": "vantage/roam"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-vantage-roam"
+			]
+		}
+	},
+	"admin/network/vantage_roam": {
+		"action": {
+			"type": "alias",
+			"path": "admin/insights/roaming"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-vantage-roam"
+			]
+		}
+	}
+}

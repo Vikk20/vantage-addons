@@ -1,0 +1,394 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8"
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "%s (%d s)"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "%s (%s)"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "%s / %s"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "%s / %s kbit/s"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "%s ms"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "%s packet drops spiked (%s/s, limit %s/s)."
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "%s queue backlog exceeded half of memory limit."
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "%s queue delay spiked on %s (%s ms, limit %s ms)."
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "%s/s"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "10 min"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "24 h"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Another test is running or the WAN already carries over 20% of the shaper rate."
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Avg delay"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Backlog"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Base delay"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Best effort"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Bulk"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Cancel"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Capacity estimate"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Check the test target and URLs (http:// or https://, up to 300 characters)."
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Collecting samples..."
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Delay"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Download"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Download %s (%s)"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Download (ingress)"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Download URL"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Download avg"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Download peak"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Drops"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "ECN marks"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Empty = current traffic only"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Empty = upload test disabled"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Failed"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Finished"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Flows"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Grade"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "History"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "History from before the restart is not loaded yet (storage server not reachable)."
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Idle"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Idle %s"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Last test"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Latency test failed (%s)."
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Latency under load"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Marks"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Measuring idle latency..."
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Memory"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "No latency tests recorded yet."
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "No test target is configured and no WAN gateway was found."
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "No tin counters yet."
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Off-router storage error: %s"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Off-router storage is off: saved test history stays in RAM until restart."
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Past test results"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Peak delay"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Per-tin detail needs cake."
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Ping target"
+msgstr ""
+
+#: luci-app-vantage-sqm/root/usr/share/luci/menu.d/luci-app-vantage-sqm.json
+msgid "Queue (SQM)"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Rate"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Running..."
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "SQM is not installed"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "SQM is not installed."
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "SQM is off"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "SQM is off."
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "SQM queue delay history"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "SQM settings"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "SQM traffic rate history"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Save test settings"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Saved test settings."
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Shaper settings"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Shaper: %s (%d%%)"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Start test"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Target"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Test latency under load"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Testing download under load..."
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Testing upload under load..."
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "The shaper is full: the line may be faster than configured, or simply busy."
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "The test target did not reply to ping."
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "The test timed out before finishing."
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Threshold"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Tin"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Upload"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Upload %s (%s)"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Upload (egress)"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Upload URL"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Upload avg"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Upload peak"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Uses the full line for about 30 seconds."
+msgstr ""
+
+#: luci-app-vantage-sqm/root/usr/share/rpcd/acl.d/luci-app-vantage-sqm.json
+msgid "Vantage Queue (SQM) admin: run latency-under-load tests (saturates the WAN for ~30 s) and configure test target and URLs"
+msgstr ""
+
+#: luci-app-vantage-sqm/root/usr/share/rpcd/acl.d/luci-app-vantage-sqm.json
+msgid "Vantage Queue (SQM): view configured shaper rates, live rates, drops, ECN marks, per-tin delays, history and saved latency tests"
+msgstr ""
+
+#: luci-app-vantage-sqm/root/usr/share/rpcd/acl.d/vantage-tile-sqm.json
+msgid "Vantage dashboard: the Queue (SQM) tile (vantage.tile.sqm status: download and upload rate against shaper limit, delay, drops, ECN marks and last test). Read-only"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Video"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Voice"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "WAN gateway (auto)"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "Wait 10 minutes between latency tests."
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "When"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "current traffic"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "overhead %d"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "vs previous"
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "with current traffic only"
+msgstr ""

@@ -1,0 +1,29 @@
+{
+	"aps": [
+		{
+			"id": "0123456789abcdef",
+			"name": "ap-hall",
+			"addr": "192.0.2.10",
+			"state": "ok",
+			"age": 4,
+			"report": {
+				"ssids": [
+					{ "ifname": "phy0-ap0", "ssid": "Harbor-2G", "freq": 2437, "channel": 6, "band": "2g" },
+					{ "ifname": "phy1-ap0", "ssid": "Harbor-5G", "freq": 5745, "channel": 149, "band": "5g" }
+				],
+				"stations": [
+					{ "mac": "02:00:5e:20:00:01", "ifname": "phy1-ap0", "signal": -52, "rxRate": 1200950, "txRate": 1080600, "rx": 2400000, "tx": 38000000, "connected": 1200 },
+					{ "mac": "02:00:5e:20:00:05", "ifname": "phy0-ap0", "signal": -58, "rxRate": 72200, "txRate": 86700, "rx": 2000, "tx": 6000, "connected": 600 }
+				]
+			}
+		},
+		{
+			"id": "fedcba9876543210",
+			"name": "ap-loft",
+			"addr": "198.51.100.12",
+			"state": "offline",
+			"age": 360,
+			"report": null
+		}
+	]
+}

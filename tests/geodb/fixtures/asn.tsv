@@ -1,0 +1,6 @@
+192.0.2.0	192.0.2.127	64500	US	EXAMPLE-AS Example Broadband Corp
+192.0.2.128	192.0.2.255	0	None	Not routed
+198.51.100.0	198.51.100.255	64501	IN	CLOUD-1 Example Cloud Broadband Hosting
+203.0.113.0	203.0.113.255	64502	SG	OWNER-AS - Example CDN Network
+2001:db8::	2001:db8:0:1:ffff:ffff:ffff:ffff	64502	DE	OWNER-AS - Example CDN Network
+2001:db8:0:5::	2001:db8:0:5:ffff:ffff:ffff:ffff	64503	CA	UTF8-AS Example Very Long Telecom Network Description Boundary Test Café!

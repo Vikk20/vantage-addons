@@ -1,0 +1,10 @@
+#!/bin/sh
+[ -f /etc/config/vantage_addons ] || touch /etc/config/vantage_addons
+uci -q get vantage_addons.perf >/dev/null || uci set vantage_addons.perf=perf
+for kv in enabled=1 idle_every=30 view_every=10 smaps_every=60 low_mem_pct=10 low_mem_min_mb=48 tile=1; do
+	k=${kv%%=*}
+	v=${kv#*=}
+	uci -q get "vantage_addons.perf.$k" >/dev/null || uci set "vantage_addons.perf.$k=$v"
+done
+uci -q commit vantage_addons
+exit 0

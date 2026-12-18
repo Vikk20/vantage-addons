@@ -1,0 +1,19 @@
+{
+	"luci-app-vantage-geo": {
+		"description": "Vantage add-ons: read traffic totals by country, network and owner and busiest destinations (reveals per-device destinations)",
+		"read": {
+			"ubus": {
+				"luci.vantage.geo": [ "status", "summary", "destinations", "device" ],
+				"luci.vantage.sync": [ "status" ]
+			}
+		}
+	},
+	"luci-app-vantage-geo-admin": {
+		"description": "Vantage add-ons: set home country/network for the Data map and fetch the GeoIP database",
+		"write": {
+			"ubus": {
+				"luci.vantage.geo": [ "set_home", "db_fetch" ]
+			}
+		}
+	}
+}

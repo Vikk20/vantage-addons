@@ -1,0 +1,80 @@
+{
+	"phy0-ap0": [
+		{
+			"mac": "00:00:5e:00:53:03",
+			"sta_info": {
+				"signal": -63,
+				"signal_avg": -64,
+				"inactive_time": 400,
+				"connected_time": 3600,
+				"rx_bytes64": 100000,
+				"tx_bytes64": 200000,
+				"rx_packets": 500,
+				"tx_packets": 1000,
+				"tx_retries": 10,
+				"tx_failed": 0,
+				"tx_bitrate": { "bitrate32": 1444, "mcs": 15 },
+				"rx_bitrate": { "bitrate32": 1300, "mcs": 14 },
+				"tx_duration": 100000,
+				"rx_duration": 100000
+			}
+		}
+	],
+	"phy1-ap0": [
+		{
+			"mac": "02:00:5e:00:53:0a",
+			"sta_info": {
+				"signal": -64,
+				"signal_avg": -65,
+				"inactive_time": 200,
+				"connected_time": 1200,
+				"rx_bytes64": 500000,
+				"tx_bytes64": 1000000,
+				"rx_packets": 1000,
+				"tx_packets": 2000,
+				"tx_retries": 20,
+				"tx_failed": 2,
+				"tx_bitrate": { "bitrate32": 12009, "he_mcs": 11, "he_nss": 2, "80_mhz_width": true },
+				"rx_bitrate": { "bitrate32": 10806, "he_mcs": 10, "he_nss": 2, "80_mhz_width": true },
+				"tx_duration": 500000,
+				"rx_duration": 500000
+			}
+		},
+		{
+			"mac": "00:00:5e:00:53:01",
+			"sta_info": {
+				"signal": -55,
+				"signal_avg": -56,
+				"inactive_time": 500,
+				"connected_time": 7200,
+				"rx_bytes64": 200000,
+				"tx_bytes64": 300000,
+				"rx_packets": 200,
+				"tx_packets": 500,
+				"tx_retries": 5,
+				"tx_failed": 0,
+				"tx_bitrate": { "bitrate32": 8667, "vht_mcs": 9, "vht_nss": 2, "80_mhz_width": true },
+				"rx_bitrate": { "bitrate32": 7020, "vht_mcs": 8, "vht_nss": 2, "80_mhz_width": true },
+				"tx_duration": 200000,
+				"rx_duration": 100000
+			}
+		},
+		{
+			"mac": "02:00:5e:00:53:0c",
+			"sta_info": {
+				"signal": -78,
+				"signal_avg": -79,
+				"inactive_time": 100,
+				"connected_time": 300,
+				"rx_bytes64": 10000,
+				"tx_bytes64": 20000,
+				"rx_packets": 50,
+				"tx_packets": 100,
+				"tx_retries": 1,
+				"tx_failed": 0,
+				"tx_bitrate": { "bitrate32": 24020, "eht_mcs": 13, "eht_nss": 2, "160_mhz_width": true },
+				"rx_bitrate": { "bitrate32": 21618, "eht_mcs": 12, "eht_nss": 2, "160_mhz_width": true }
+			}
+		}
+	]
+}

@@ -1,0 +1,554 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8"
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/vantage/addons/panel/roam.js
+msgid " (after nudges)"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "%d accepted · %d declined"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/vantage/addons/panel/roam.js
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "%d dBm"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "%d events shown"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "%d moves"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/vantage/addons/panel/roam.js
+msgid "%d moves in 2 min across %s%s"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "%d ms"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/vantage/addons/panel/roam.js
+msgid "%d ms gap"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "%s (%d moves)"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "%s (%d)"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/vantage/addons/panel/roam.js
+msgid "%s (reason %d)"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/vantage/addons/panel/roam.js
+msgid "%s u00b7 %s"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "%s u00b7 since %s"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/vantage/addons/panel/roam.js
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "%s u2192 %s"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "%s u21c4 %s"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "1 hour"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/vantage/addons/panel/roam.js
+msgid "12 h ago"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/vantage/addons/panel/roam.js
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "2.4 GHz"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/vantage/addons/panel/roam.js
+msgid "24 h ago"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/vantage/addons/panel/roam.js
+msgid "24-hour roaming lane chart"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/vantage/addons/panel/roam.js
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "4-way handshake timeout"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/vantage/addons/panel/roam.js
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "5 GHz"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/vantage/addons/panel/roam.js
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "6 GHz"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "7 days"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/vantage/addons/panel/roam.js
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "802.1X authentication failed"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/vantage/addons/panel/roam.js
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "AP unable to handle all stations"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Access point pairing code"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Action"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Add AP"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Added %s. Paste the reply code back on that AP."
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Agents and pairing"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Alias"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "All events"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "All units"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "BTM answer"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Copy this code to the router Roaming page."
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Could not add AP (%s)."
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Could not finish pairing (%s)."
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Could not generate pairing code (%s)."
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "DHCP"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Device"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Event"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Event kind"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Events"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "FT"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "FT / Gap"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Filter MAC"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Filter by MAC address"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Finish AP pairing"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "From u2192 To"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "History from before the restart is not loaded yet (storage server not reachable)."
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "In"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Join"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Joins"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Leave"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Leaves"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Load older"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Most moves"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Move"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Moves"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "No moves recorded for this period yet."
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "No roam events match the current filters."
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/vantage/addons/panel/roam.js
+msgid "No roaming activity in the last 24 hours."
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "No unit activity recorded for this period yet."
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Not paired"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Not saved off-router since %s."
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/vantage/addons/panel/roam.js
+msgid "Now"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Nudge"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Nudges"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Off-router storage is off: roam history is kept in RAM only and is lost at restart."
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Out"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Pair an access point"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Pair this unit with a router"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Paired with router %s:%d."
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Paste AP code (vantage-roam 1 ...)"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Paste router reply (vantage-roam-router 1 ...)"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Period"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Ping-pong"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Ping-pong alerts"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Ping-pong now"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Ping-pong only"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Private address"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Private address %s"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Reason"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Reconnecting"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Remove"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/vantage/addons/panel/roam.js
+msgid "Roam history is not available right now."
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/vantage/addons/panel/roam.js
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+#: luci-app-vantage-roam/root/usr/share/luci/menu.d/luci-app-vantage-roam.json
+msgid "Roaming"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Roaming monitor is not available (is vantage-netd running?)."
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Router"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Router pairing reply"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Search device, unit, reason"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Show this unit's pairing code"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Signal from both is within 3 dB (%d / %d dBm); likely to keep moving between them"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Source"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "State"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Static lease"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Streaming"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Summary"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "This router"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "This unit"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Time"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Today"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Types seen"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Unit"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Unit %s (%s)"
+msgstr ""
+
+#: luci-app-vantage-roam/root/usr/share/rpcd/acl.d/luci-app-vantage-roam.json
+msgid "Vantage add-ons: pair and unpair access points for roam event streaming"
+msgstr ""
+
+#: luci-app-vantage-roam/root/usr/share/rpcd/acl.d/luci-app-vantage-roam.json
+msgid "Vantage add-ons: read Wi-Fi roam timelines, ping-pong alerts, and sync status"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Vendor"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/vantage/addons/panel/roam.js
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "accepted"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/vantage/addons/panel/roam.js
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "after nudge"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/vantage/addons/panel/roam.js
+msgid "after nudge, accepted"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/vantage/addons/panel/roam.js
+msgid "after nudge, status %d"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "after nudges"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/vantage/addons/panel/roam.js
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "ch %d"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "declined (%d)"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/vantage/addons/panel/roam.js
+msgid "fast transition"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/vantage/addons/panel/roam.js
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "inactivity"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/vantage/addons/panel/roam.js
+msgid "joined %s"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/vantage/addons/panel/roam.js
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "leaving (deauth)"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/vantage/addons/panel/roam.js
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "leaving (disassoc)"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/vantage/addons/panel/roam.js
+msgid "left %s"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/vantage/addons/panel/roam.js
+msgid "left %s: %s"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "mDNS"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/vantage/addons/panel/roam.js
+msgid "nudge from %s at %d dBm, %s"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/vantage/addons/panel/roam.js
+msgid "nudge from %s, %s"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/vantage/addons/panel/roam.js
+msgid "ping-pong: %d moves across %s"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/vantage/addons/panel/roam.js
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "previous authentication no longer valid"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/vantage/addons/panel/roam.js
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "reason %d"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/vantage/addons/panel/roam.js
+msgid "sent"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/vantage/addons/panel/roam.js
+msgid "status %d"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/vantage/addons/panel/roam.js
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "too many unacknowledged frames"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/vantage/addons/panel/roam.js
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "unspecified"
+msgstr ""

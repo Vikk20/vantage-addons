@@ -1,0 +1,33 @@
+Registry,Assignment,Organization Name,Organization Address
+MA-L,000050,Aardvark Systems Inc.,1 Example Way
+MA-L,000051,"Beacon Electronics Co., Ltd.",2 Example Way
+MA-L,000052,Cedar Networks GmbH,3 Example Way
+MA-L,000053,Delta Telemetry Corp.,4 Example Way
+MA-L,000054,"Echo Communications, S.L.",5 Example Way
+MA-L,000055,Falcon Photonics Pvt. Ltd.,6 Example Way
+MA-L,000056,Granite Systems Corporation,7 Example Way
+MA-L,000057,Horizon Networks S.A.,8 Example Way
+MA-L,000058,"Ivory Microdevices, a Holding Company",9 Example Way
+MA-L,000059,Juniper Lab Co..Ltd.,10 Example Way
+MA-L,00005A,Kestrel Systems Pty. Ltd.,11 Example Way
+MA-L,00005B,Lantern Electronics B.V.,12 Example Way
+MA-L,00005C,Meridian Networks AG,13 Example Way
+MA-L,00005D,Northwind Precision Telemetry Instruments Manufacturing,14 Example Way
+MA-L,00005E,Example Core Inc.,15 Example Way
+MA-S,00005E005,Example Micro LLC,16 Example Way
+MA-L,01005E,Ignored Multicast Ltd.,17 Example Way
+MA-L,02005E,Ignored Local Corp.,18 Example Way
+MA-L,04005E,IEEE Registration Authority,19 Example Way
+MA-M,04005E0,"Wren Wireless, Inc.",20 Example Way
+MA-L,06005E,Ignored Local Two LLC,21 Example Way
+MA-L,08005E,"ACME NETWORKS CO., LTD.",22 Example Way
+MA-L,0A0050,Private,23 Example Way
+MA-L,0A0051,ACME NETWORKS LLC,24 Example Way
+MA-L,0A0052,Opal Technologies Limited,25 Example Way
+MA-L,0A0053,Pebble Technologies SARL,26 Example Way
+MA-L,0A0054,Quartz Systems SAS,27 Example Way
+MA-L,0A0055,Redwood Technologies K.K.,28 Example Way
+MA-L,0A0056,Summit Technologies Oy,29 Example Way
+MA-L,0A0057,Timber Systems AB,30 Example Way
+MA-L,0A0058,VEX,31 Example Way
+MA-L,0E005F,Zenith Technologies Ltd.,32 Example Way

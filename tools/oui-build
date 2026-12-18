@@ -1,0 +1,417 @@
+#!/usr/bin/env python3
+"""Build the compact binary OUI vendor table (VOUI v1) for vantage-addons-common.
+
+Downloads the IEEE MA-L, MA-M and MA-S CSV registries (or reads offline --csv
+files), normalises and deduplicates vendor names, and writes a sorted binary
+table suitable for seek-based binary search in identity.uc.
+
+Binary format VOUI v1 (big-endian):
+  Header (36 bytes):
+    4s  magic       "VOUI"
+    H   version     1
+    H   flags       0
+    I   n_mal       24-bit MA-L record count (5 bytes each: 3B prefix + u16 str_id)
+    I   n_mam       28-bit MA-M record count (6 bytes each: 4B prefix + u16 str_id)
+    I   n_mas       36-bit MA-S record count (7 bytes each: 4B hi32 + 1B lo4 + u16 str_id)
+    H   n_blk       number of 16-string front-coded blocks
+    B   n_tok       number of 1-byte word tokens (0..31 -> bytes 0x01..n_tok)
+    B   reserved    0
+    I   off_tok     offset of token table (<len:u8><utf8> * n_tok)
+    I   off_blk     offset of block offset table ((n_blk + 1) * 3B uint24, rel to off_str)
+    I   off_str     offset of front-coded string blocks
+
+Python 3 standard library only. Output is deterministic.
+"""
+
+import argparse
+import collections
+import csv
+import os
+import re
+import struct
+import sys
+import urllib.error
+import urllib.request
+
+URLS = {
+	'MA-L': 'https://standards-oui.ieee.org/oui/oui.csv',
+	'MA-M': 'https://standards-oui.ieee.org/oui28/mam.csv',
+	'MA-S': 'https://standards-oui.ieee.org/oui36/oui36.csv',
+}
+
+DEFAULT_OUT = os.path.join(
+	os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+	'vantage-addons-common/root/usr/share/vantage-addons/oui.bin')
+
+# Keep installed vantage-addons-common (~149 KB without OUI) within <= 600 KB.
+DEFAULT_BUDGET = 450 * 1000
+MAX_VENDOR_BYTES = 32
+HDR_FMT = '>4sHHIIIHBBIII'
+HDR_SIZE = struct.calcsize(HDR_FMT)
+
+SKIP_VENDORS = {'', 'private', 'ieee registration authority'}
+
+# Trailing corporate forms stripped iteratively from vendor names.
+SUFFIX_RE = re.compile(
+	r'(?:,\s*|\s+)(?:'
+	r'a\s+[A-Za-z0-9.&-]+\s+company'
+	r'|co\.?,?\s*\.?\s*ltd\.?'
+	r'|joint\s+stock\s+company|jsc'
+	r'|sp\.?\s*z\.?\s*o\.?\s*o\.?'
+	r'|sdn\.?\s*bhd\.?|sd\.?\s*bhd\.?'
+	r'|\(p\)\s*ltd\.?|\(pvt\)\s*ltd\.?|\(pty\)\s*ltd\.?|\(pte\)\s*ltd\.?'
+	r'|(?:pvt|pty|pte)\.?\s*ltd\.?'
+	r'|private|pvt\.?|pte\.?'
+	r'|inc\.?|incorporated|corp\.?|corporation|corporate'
+	r'|ltd\.?|limited|llc|l\.l\.c\.?|plc|p\.l\.c\.?'
+	r'|co\.?|company|gmbh|g\.m\.b\.h\.?|mbh'
+	r'|sarl|s\.a\.r\.l\.?|sas|s\.a\.s\.?|s\.a\.|s\.l\.u?\.?'
+	r'|s\.p\.a\.?|spa|s\.r\.l\.?|srl|b\.v\.?|n\.v\.?|a\.b\.?'
+	r'|a/s|oyj?|aps|k\.k\.?|o\.o\.o\.?|ooo|s\.r\.o\.?|ltda\.?'
+	r'|l\.p\.?|llp|l\.l\.p\.?|pllc|d\.o\.o\.?'
+	r')\.?$',
+	re.IGNORECASE,
+)
+
+# Short uppercase legal forms (matched case-sensitively so regular words stay intact).
+UPPER_SUFFIX_RE = re.compile(
+	r'(?:,\s*|\s+)(?:AG|KG|SA|SL|BV|NV|AB|AS|KK|LP)$'
+)
+
+PAREN_LEGAL_RE = re.compile(r'\s*\((?:P|Pvt|Pty|Pte)\)\s*$', re.IGNORECASE)
+# Trailing place or legal-form note in brackets: "Servercom (India)", "Acme (Shenzhen)".
+PAREN_TAIL_RE = re.compile(r'(?<=\S)\s*\([^()]*\)$')
+HEX_RE = re.compile(r'^[0-9A-F]+$')
+
+
+def die(msg):
+	sys.stderr.write('oui-build: %s\n' % msg)
+	sys.exit(1)
+
+
+def is_forbidden_cp(cp):
+	return (cp <= 0x1F or (0x7F <= cp <= 0x9F) or cp in (0xAD, 0x34F, 0x61C, 0x115F, 0x1160,
+		0x17B4, 0x17B5, 0x180E, 0x3164, 0xFEFF, 0xFFA0) or
+		(0x200B <= cp <= 0x200F) or (0x2028 <= cp <= 0x202E) or
+		(0x2060 <= cp <= 0x206F) or (0xFE00 <= cp <= 0xFE0F) or
+		(0xFFF9 <= cp <= 0xFFFB) or (0xE0000 <= cp <= 0xE007F))
+
+
+def clean_text(raw):
+	if not raw:
+		return ''
+	chars = []
+	for ch in raw:
+		cp = ord(ch)
+		if ch.isspace():
+			chars.append(' ')
+		elif not is_forbidden_cp(cp):
+			chars.append(ch)
+	return ' '.join(''.join(chars).split())
+
+
+def tidy_case(s):
+	if s.isupper() and any(len(w) >= 5 for w in s.split()):
+		out = []
+		for w in s.split():
+			if len(w) <= 3 and w.isalpha():
+				out.append(w)
+			elif '-' in w:
+				out.append('-'.join(p.capitalize() if len(p) > 3 and p.isalpha() else p for p in w.split('-')))
+			elif w.isalpha():
+				out.append(w.capitalize())
+			else:
+				out.append(w)
+		return ' '.join(out)
+	return s
+
+
+def truncate_utf8_words(s, limit):
+	raw = s.encode('utf-8')
+	if len(raw) <= limit:
+		return s
+	cut = raw[:limit].decode('utf-8', 'ignore').strip(' ,.-')
+	if ' ' in cut:
+		head = cut.rsplit(' ', 1)[0].strip(' ,.-')
+		if len(head) >= 6:
+			return head
+	return cut
+
+
+def normalize_vendor(raw):
+	s = clean_text(raw)
+	if s.lower() in SKIP_VENDORS:
+		return ''
+	s = PAREN_LEGAL_RE.sub('', s).strip(' ,.-')
+	for _ in range(5):
+		s2 = SUFFIX_RE.sub('', s)
+		if s2 == s:
+			s2 = UPPER_SUFFIX_RE.sub('', s)
+		s2 = PAREN_LEGAL_RE.sub('', s2).strip(' ,.-')
+		if s2 == s:
+			s3 = PAREN_TAIL_RE.sub('', s).strip(' ,.-')
+			if len(s3) >= 3:
+				s2 = s3
+		if s2 == s or not s2:
+			break
+		s = s2
+	if s.lower() in SKIP_VENDORS:
+		return ''
+	s = tidy_case(s)
+	s = truncate_utf8_words(s, MAX_VENDOR_BYTES)
+	return s.strip(' ,.-')
+
+
+def fetch_csv_text(url):
+	req = urllib.request.Request(url, headers={'User-Agent': 'oui-build/1.0'})
+	try:
+		with urllib.request.urlopen(req, timeout=60) as r:
+			return r.read().decode('utf-8', errors='replace')
+	except urllib.error.URLError as e:
+		die('cannot download %s: %s' % (url, e))
+
+
+def read_csv_text(path):
+	try:
+		with open(path, 'r', encoding='utf-8', errors='replace', newline='') as f:
+			return f.read()
+	except OSError as e:
+		die('cannot read %s: %s' % (path, e))
+
+
+def parse_csv_text(text, label):
+	reader = csv.DictReader(text.splitlines())
+	if not reader.fieldnames or 'Assignment' not in reader.fieldnames or 'Organization Name' not in reader.fieldnames:
+		die('%s: missing Assignment or Organization Name column' % label)
+	by_reg = {'MA-L': {}, 'MA-M': {}, 'MA-S': {}}
+	len_to_reg = {6: 'MA-L', 7: 'MA-M', 9: 'MA-S'}
+	for row in reader:
+		assign = re.sub(r'[:\-\s]', '', (row.get('Assignment') or '')).upper()
+		if not HEX_RE.match(assign):
+			continue
+		reg = (row.get('Registry') or '').strip().upper()
+		if reg not in by_reg:
+			reg = len_to_reg.get(len(assign))
+		elif len_to_reg.get(len(assign)) != reg:
+			continue
+		if not reg:
+			continue
+		name = normalize_vendor(row.get('Organization Name') or '')
+		if not name:
+			continue
+		key = int(assign, 16)
+		if key not in by_reg[reg]:
+			by_reg[reg][key] = name
+	return by_reg
+
+
+def merge_registries(parts):
+	out = {'MA-L': {}, 'MA-M': {}, 'MA-S': {}}
+	for part in parts:
+		for reg in ('MA-L', 'MA-M', 'MA-S'):
+			for k, v in part[reg].items():
+				if k not in out[reg]:
+					out[reg][k] = v
+	return out
+
+
+def canonicalize_names(regs, active):
+	best = {}
+	for reg in active:
+		for name in regs[reg].values():
+			low = name.lower()
+			prev = best.get(low)
+			if prev is None:
+				best[low] = name
+			else:
+				prev_plain = prev.islower() or prev.isupper()
+				cur_plain = name.islower() or name.isupper()
+				if (prev_plain and not cur_plain) or (prev_plain == cur_plain and name < prev):
+					best[low] = name
+	resolved = {reg: {k: best[v.lower()] for k, v in regs[reg].items()} for reg in active}
+	uniq = sorted({v for d in resolved.values() for v in d.values()}, key=lambda s: s.encode('utf-8'))
+	if len(uniq) > 65535:
+		die('too many unique vendors (%d > 65535)' % len(uniq))
+	str_ids = {name: i for i, name in enumerate(uniq)}
+	return resolved, uniq, str_ids
+
+
+def build_tokens(uniq):
+	cands = collections.Counter()
+	for name in uniq:
+		parts = name.split(' ')
+		for idx, w in enumerate(parts):
+			tok = (' ' + w) if idx > 0 else w
+			if len(tok) >= 4:
+				cands[tok] += len(tok.encode('utf-8')) - 1
+	# Only keep tokens that yield positive net savings after storing their length-prefixed entry.
+	top = []
+	for tok, gross in sorted(cands.items(), key=lambda kv: (-kv[1], -len(kv[0]), kv[0])):
+		if gross > len(tok.encode('utf-8')) + 2:
+			top.append(tok)
+		if len(top) == 31:
+			break
+	return top
+
+
+def encode_name(name, tok_map):
+	parts = name.split(' ')
+	buf = bytearray()
+	for idx, w in enumerate(parts):
+		tok = (' ' + w) if idx > 0 else w
+		if tok in tok_map:
+			buf.append(tok_map[tok])
+		else:
+			if idx > 0:
+				buf.extend(b' ')
+			buf.extend(w.encode('utf-8'))
+	return bytes(buf)
+
+
+def build_blob(regs, active):
+	resolved, uniq, str_ids = canonicalize_names(regs, active)
+	toks = build_tokens(uniq)
+	tok_map = {t: i + 1 for i, t in enumerate(toks)}
+
+	tok_bytes = bytearray()
+	for t in toks:
+		tb = t.encode('utf-8')
+		if len(tb) > 255:
+			die('token too long')
+		tok_bytes.append(len(tb))
+		tok_bytes.extend(tb)
+
+	enc_uniq = [encode_name(s, tok_map) for s in uniq]
+	blk_offsets = [0]
+	str_bytes = bytearray()
+	for i in range(0, len(enc_uniq), 16):
+		prev = b''
+		for b in enc_uniq[i:i + 16]:
+			lcp = 0
+			limit = min(len(prev), len(b), 255)
+			while lcp < limit and prev[lcp] == b[lcp]:
+				lcp += 1
+			str_bytes.append(lcp)
+			str_bytes.extend(b[lcp:])
+			str_bytes.append(0)
+			prev = b
+		blk_offsets.append(len(str_bytes))
+
+	if len(str_bytes) > 0xFFFFFF:
+		die('string pool exceeds 16 MiB')
+
+	n_blk = (len(enc_uniq) + 15) // 16
+	blk_table = bytearray()
+	for off in blk_offsets:
+		blk_table.extend(struct.pack('>HB', off >> 8, off & 0xFF))
+
+	mal_bytes = bytearray()
+	for k in sorted(resolved.get('MA-L', {})):
+		sid = str_ids[resolved['MA-L'][k]]
+		mal_bytes.extend(struct.pack('>HBH', k >> 8, k & 0xFF, sid))
+
+	mam_bytes = bytearray()
+	for k in sorted(resolved.get('MA-M', {})):
+		sid = str_ids[resolved['MA-M'][k]]
+		mam_bytes.extend(struct.pack('>IH', k, sid))
+
+	mas_bytes = bytearray()
+	for k in sorted(resolved.get('MA-S', {})):
+		sid = str_ids[resolved['MA-S'][k]]
+		mas_bytes.extend(struct.pack('>IBH', k >> 4, k & 0xF, sid))
+
+	n_mal = len(resolved.get('MA-L', {}))
+	n_mam = len(resolved.get('MA-M', {}))
+	n_mas = len(resolved.get('MA-S', {}))
+
+	off_tok = HDR_SIZE + len(mal_bytes) + len(mam_bytes) + len(mas_bytes)
+	off_blk = off_tok + len(tok_bytes)
+	off_str = off_blk + len(blk_table)
+
+	hdr = struct.pack(
+		HDR_FMT,
+		b'VOUI', 1, 0,
+		n_mal, n_mam, n_mas,
+		n_blk, len(toks), 0,
+		off_tok, off_blk, off_str,
+	)
+	blob = hdr + mal_bytes + mam_bytes + mas_bytes + tok_bytes + blk_table + str_bytes
+	meta = {
+		'n_mal': n_mal, 'n_mam': n_mam, 'n_mas': n_mas,
+		'n_uniq': len(uniq), 'n_tok': len(toks), 'size': len(blob),
+	}
+	return blob, meta
+
+
+def write_atomic(path, data):
+	parent = os.path.dirname(os.path.abspath(path))
+	os.makedirs(parent, exist_ok=True)
+	tmp = os.path.join(parent, '.%s.tmp.%d' % (os.path.basename(path), os.getpid()))
+	with open(tmp, 'wb') as f:
+		f.write(data)
+	os.replace(tmp, path)
+
+
+def main(argv=None):
+	ap = argparse.ArgumentParser(description='Build compact VOUI v1 binary vendor table from IEEE CSVs.')
+	ap.add_argument('--csv', action='append', default=[], help='Offline IEEE CSV path (repeatable; registry auto-detected)')
+	ap.add_argument('--oui-csv', help='Offline MA-L CSV path')
+	ap.add_argument('--mam-csv', help='Offline MA-M CSV path')
+	ap.add_argument('--oui36-csv', help='Offline MA-S CSV path')
+	ap.add_argument('--no-mam', action='store_true', help='Skip downloading MA-M')
+	ap.add_argument('--no-oui36', action='store_true', help='Skip downloading MA-S')
+	ap.add_argument('--out', default=DEFAULT_OUT, help='Output binary path')
+	ap.add_argument('--budget', type=int, default=DEFAULT_BUDGET, help='Max output size in bytes (0 to disable)')
+	ap.add_argument('-q', '--quiet', action='store_true', help='Suppress progress output')
+	args = ap.parse_args(argv)
+
+	offline = bool(args.csv or args.oui_csv or args.mam_csv or args.oui36_csv)
+	parts = []
+	if offline:
+		for p in args.csv:
+			parts.append(parse_csv_text(read_csv_text(p), p))
+		for reg, p in (('MA-L', args.oui_csv), ('MA-M', args.mam_csv), ('MA-S', args.oui36_csv)):
+			if p:
+				parsed = parse_csv_text(read_csv_text(p), p)
+				if not parsed[reg]:
+					die('%s: no %s rows found' % (p, reg))
+				parts.append({reg: parsed[reg], **{k: {} for k in URLS if k != reg}})
+	else:
+		parts.append(parse_csv_text(fetch_csv_text(URLS['MA-L']), URLS['MA-L']))
+		if not args.no_mam:
+			parts.append(parse_csv_text(fetch_csv_text(URLS['MA-M']), URLS['MA-M']))
+		if not args.no_oui36:
+			parts.append(parse_csv_text(fetch_csv_text(URLS['MA-S']), URLS['MA-S']))
+
+	regs = merge_registries(parts)
+	active = [r for r in ('MA-L', 'MA-M', 'MA-S') if regs[r]]
+	if not active:
+		die('no valid OUI entries found')
+
+	dropped = []
+	while True:
+		blob, meta = build_blob(regs, active)
+		if args.budget <= 0 or meta['size'] <= args.budget:
+			break
+		if 'MA-S' in active and len(active) > 1:
+			active.remove('MA-S')
+			dropped.append(('MA-S', meta['size']))
+		elif 'MA-M' in active and len(active) > 1:
+			active.remove('MA-M')
+			dropped.append(('MA-M', meta['size']))
+		else:
+			die('output %d bytes exceeds budget %d bytes even with %s only' % (
+				meta['size'], args.budget, '+'.join(active)))
+
+	write_atomic(args.out, blob)
+	if not args.quiet:
+		if dropped:
+			for reg, sz in dropped:
+				print('oui-build: dropped %s (%d bytes > %d byte budget)' % (reg, sz, args.budget))
+		print('oui-build: wrote %s: %d bytes (%.1f KiB) — MA-L=%d MA-M=%d MA-S=%d, %d vendors, %d tokens' % (
+			args.out, meta['size'], meta['size'] / 1024.0,
+			meta['n_mal'], meta['n_mam'], meta['n_mas'], meta['n_uniq'], meta['n_tok']))
+
+
+if __name__ == '__main__':
+	main()

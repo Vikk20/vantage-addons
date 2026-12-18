@@ -1,0 +1,423 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8"
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "%.1f °C"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "%d MB"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "%d cores · load %.2f / %.2f / %.2f · peak minute %s"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "%s %%"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "%s available"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "%s in %s"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "%s of %s"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "%s · %s · %s %% of the processor"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "+%d more"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Addresses and names"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Available"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Brings links up, keeps the internet connection, applies firewall changes"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Buffers"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Clean restart"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Click a service group to see its programs."
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Core %d"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Crash causes are not kept on this router (no pstore)."
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Crash: %s"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Everything else installed on the router"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Files in RAM"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Free"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Hands out addresses and answers name lookups"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "History"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "History from before the restart is not loaded yet (storage server not reachable)."
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Kernel"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Kernel bug"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Kernel oops"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Kernel panic"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Kernel slab"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Kernel slab, stacks, page tables and driver allocations"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Last 24 hours"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Last hour"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Loading programs..."
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "LuCI pages and the calls they make"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Memory"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Memory breakdown"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Memory held by running services and programs"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Memory is nearly full: %s available. %s holds the most (%s)."
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Memory used"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Memory used over time"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Monitoring is off (service is not running)."
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Monitoring is off."
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Monitoring is on"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "More memory figures"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Network control"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "No active programs in this group."
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "No history yet."
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "No peak moments recorded in this range."
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "No reading"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "No readings %s to %s"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "No readings %s to %s (router restarted)"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "No restarts recorded yet."
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Not saved off-router since %s."
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Now"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Off-router storage is off: history is lost at restart."
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Other services"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Overview"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Packet work"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Page cache"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Page cache and buffers the kernel can give back"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Peak moments"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Per core"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+#: luci-app-vantage-perf/root/usr/share/luci/menu.d/luci-app-vantage-perf.json
+msgid "Performance"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Power cut or hard reset"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Processes"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Processor"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Processor use by group"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Processor use by service group"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Program"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Programs that started and ended between readings"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Radios, joining, encryption and roaming"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Range avg"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Range avg %s %%"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Reclaimable cache"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Restart"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Restarts"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Router system"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Sampling every %d s"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Service group"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Service manager, messaging, logs, time, SSH"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Services"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Short-lived programs"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Short-lived programs exited between readings."
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Show by memory"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Sort services by"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Swap"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Temperature"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Temporary files in /tmp and shared memory"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "The kernel moving packets and handling interrupts"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "These add-ons and the access point collector"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Time range"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Tunnels such as WireGuard and Tailscale"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Turn monitoring off"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Turn monitoring on"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Unused memory"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "VPN and remote access"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Vantage add-ons"
+msgstr ""
+
+#: luci-app-vantage-perf/root/usr/share/rpcd/acl.d/luci-app-vantage-perf.json
+msgid "Vantage add-ons: performance monitor (read-only CPU and memory by service group, 1 h and 24 h history, programs and restarts)"
+msgstr ""
+
+#: luci-app-vantage-perf/root/usr/share/rpcd/acl.d/luci-app-vantage-perf.json
+msgid "Vantage add-ons: switch performance monitoring on or off"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Waiting for the first reading."
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Watchdog"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Web interface"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "Wi-Fi"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "downtime unknown"
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "off for %s"
+msgstr ""

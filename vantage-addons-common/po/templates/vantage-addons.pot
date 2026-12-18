@@ -1,0 +1,497 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8"
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "%d min"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-device.js
+msgid "2.4 GHz"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-device.js
+msgid "5 GHz"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-device.js
+msgid "6 GHz"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "A host key is trusted; every connection checks it."
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-device.js
+msgid "Alias"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Append this line to /var/lib/vantage-sync/.ssh/authorized_keys on the server (after running install.sh there, see server/vantage-sync/README.md):"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Apply"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-device.js
+msgid "Attached"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/vantage/addons/nav.js
+msgid "Blocked devices"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/vantage/addons/nav.js
+msgid "Bufferbloat control and latency under load"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Check the values entered."
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Connect"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Connect once to read the server's host key, compare it, then trust it."
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Connected: %d blobs stored, %s."
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/vantage/addons/nav.js
+msgid "Connections"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Create the key and trust the server first."
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-device.js
+msgid "DHCP"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Data"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/vantage/addons/nav.js
+msgid "Data map"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Data map, daily totals"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-device.js
+msgid "Device"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/vantage/addons/nav.js
+msgid "Devices kept off the internet"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/vantage/addons/nav.js
+msgid "Devices moving between access points"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Every"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/vantage/addons/nav.js
+msgid "Everything the add-ons see, at a glance"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "History from before the restart is not loaded yet (storage server not reachable)."
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/vantage/addons/nav.js
+msgid "History kept on your server, not on flash"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-device.js
+msgid "IPv4"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-device.js
+msgid "IPv6"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/vantage/addons/nav.js
+#: vantage-addons-common/root/usr/share/luci/menu.d/luci-app-vantage-addons.json
+msgid "Insights"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/vantage/addons/nav.js
+msgid "Internet lines, health and load balancing"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Keep history on the server"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-device.js
+msgid "Last seen"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Loaded at start"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-device.js
+msgid "MAC address"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-device.js
+msgid "Network"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-hub.js
+msgid "No add-on pages are installed."
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-device.js
+msgid "No add-on shows anything about this device to this login."
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-device.js
+msgid "No device given. Open this page from a device name on an add-on page."
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "No history blobs stored yet."
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Not saved off-router since %s."
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Not trusted"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Nothing stored on the server yet."
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Off"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/vantage/addons/nav.js
+#: vantage-addons-common/root/usr/share/luci/menu.d/luci-app-vantage-addons.json
+msgid "Off-router storage"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Off-router storage is off: history is lost at restart."
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "On"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-device.js
+msgid "Open on the dashboard"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/vantage/addons/nav.js
+#: vantage-addons-common/root/usr/share/luci/menu.d/luci-app-vantage-addons.json
+msgid "Overview"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/vantage/addons/nav.js
+msgid "Performance"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Performance, 24 hours"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Performance, restarts"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Port"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-device.js
+msgid "Private address"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-device.js
+msgid "Private address %s"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/vantage/addons/nav.js
+msgid "Private tunnels and the devices that use them"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Problem"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/vantage/addons/nav.js
+msgid "Processor, memory and the services using them"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Pull now"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Push now"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/vantage/addons/nav.js
+msgid "Queue (SQM)"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/vantage/addons/nav.js
+msgid "Radios, signal and channels on every unit"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Replace key"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Replace the key? The server must get the new line before storage works again."
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Roam log"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/vantage/addons/nav.js
+msgid "Roaming"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-device.js
+msgid "Router"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/vantage/addons/nav.js
+msgid "Router WAN"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Router id"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "SQM latency tests"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Save"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Save and create key"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Save every"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Saved"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Saved off-router, last at %s."
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Saved."
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Server"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Server's host key"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Show key line"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-device.js
+msgid "Signal"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Size"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Something went wrong (%s)."
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-device.js
+msgid "Static lease"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Storage"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Test"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "The data did not arrive intact."
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-device.js
+msgid "The device list is not available (is vantage-netd running?)."
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/vantage/addons/nav.js
+msgid "The main router's internet addresses"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "The server does not understand this router (old receiver?)."
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "The server refused this router's key or id. Check the line in authorized_keys."
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "The server shows this key. Compare it with the output of \"ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub\" on the server:"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "The server's quota for this router is full."
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "The storage server did not answer in time."
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "The storage server is not reachable."
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "The storage server's key changed. Check it and trust it again."
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "The storage service is not running (vantage-netd)."
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-device.js
+msgid "This device is not known to the router right now."
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-device.js
+msgid "This router"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Too large to store."
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Trust this server"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Trusted"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Trusted."
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/vantage/addons/nav.js
+msgid "Uplinks"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "User"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/vantage/addons/nav.js
+msgid "VPN"
+msgstr ""
+
+#: vantage-addons-common/root/usr/share/rpcd/acl.d/luci-app-vantage-addons.json
+msgid "Vantage add-ons: set up off-router storage (key, server, host key) and push or pull now"
+msgstr ""
+
+#: vantage-addons-common/root/usr/share/rpcd/acl.d/luci-app-vantage-addons.json
+msgid "Vantage add-ons: the device page and the Insights overview (each add-on's tile headline; a wildcard, which the dashboard does not take as a tile of its own)"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-device.js
+msgid "Vendor"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Waiting for the first transfer."
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "What is stored"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/vantage/addons/nav.js
+msgid "Where your traffic goes in the world"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/vantage/addons/nav.js
+msgid "Who is talking to what, right now"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-device.js
+msgid "Wi-Fi %s on %s"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-device.js
+msgid "Wi-Fi %s on %s (%s)"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/vantage/addons/nav.js
+msgid "Wi-Fi health"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-device.js
+msgid "Wi-Fi on this router"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-device.js
+msgid "Wi-Fi on this router (%s)"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Wi-Fi walk test rooms"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-device.js
+msgid "Wired"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/vantage/addons/overlay-banner.js
+msgid "Your local Vantage patches were replaced by Vantage %s. Re-apply them with the overlay script."
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-device.js
+msgid "mDNS"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "waiting"
+msgstr ""

@@ -1,0 +1,26 @@
+{
+	"admin/insights/blocked": {
+		"title": "Blocked devices",
+		"order": 90,
+		"action": {
+			"type": "view",
+			"path": "vantage/blocked"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-vantage-actions-block"
+			]
+		}
+	},
+	"admin/network/vantage_blocked": {
+		"action": {
+			"type": "alias",
+			"path": "admin/insights/blocked"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-vantage-actions-block"
+			]
+		}
+	}
+}

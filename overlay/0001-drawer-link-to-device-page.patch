@@ -1,0 +1,53 @@
+Drawer: link to the add-ons' device page
+
+A wireless, wired or offline device's drawer gets "More about this device",
+to admin/status/vantage_device#mac=<mac>, when that page is in this
+login's menu (vantage-addons-common installed, its ACL granted).
+
+Base: luci-app-vantage 1.3.9 (vantage 4dca7bc).
+---
+--- a/luci-app-vantage/htdocs/luci-static/resources/vantage/drawer.js
++++ b/luci-app-vantage/htdocs/luci-static/resources/vantage/drawer.js
+@@ -280,7 +280,7 @@
+ 			c.gone ? E('div', { 'class': 'vt-banner vt-banner-muted' }, [ icon('info'), E('span', {}, [ _('Disconnected %s; shown from the last sample.').format(fmt.ago(Date.now() - c.goneAt)) ]) ]) : ''
+ 		].concat(c.ap && !c.gone ? [ E('div', { 'class': 'vt-banner vt-banner-muted' }, [ icon('info'), E('span', {}, [].concat(sensFmt(_('Connected to %s, a paired access point: signal, link rates and traffic as it reports them.'), [ sens(c.ap.name) ]))) ]) ] : [], [
+ 			/* no link to the access point's own LuCI: its address is text only */
+-			E('div', { 'class': 'vt-dactions' }, [ rename, c.ap ? '' : this.pageLink(insight.PAGES.wireless, _('Wireless settings')) ]),
++			E('div', { 'class': 'vt-dactions' }, [ rename, c.ap ? '' : this.pageLink(insight.PAGES.wireless, _('Wireless settings')), this.moreLink(c) ]),
+ 			this.el.renameSlot = E('div', { 'class': 'vt-rename-slot' }),
+ 			quietRow,
+ 			c.gone ? '' : E('div', { 'class': 'vt-expcard vt-expcard-' + exp.level }, [
+@@ -358,7 +358,7 @@
+ 			/* a paired access point's host: no LuCI page of this device is
+ 			   about it, and none of the access point's is linked (its
+ 			   address is text only) */
+-			E('div', { 'class': 'vt-dactions' }, [ rename, c.ap ? '' : this.pageLink(insight.PAGES.network, _('Interfaces')) ]),
++			E('div', { 'class': 'vt-dactions' }, [ rename, c.ap ? '' : this.pageLink(insight.PAGES.network, _('Interfaces')), this.moreLink(c) ]),
+ 			this.el.renameSlot = E('div', { 'class': 'vt-rename-slot' }),
+ 			c.ap ? this.section(_('Connection'), [ E('dl', { 'class': 'vt-kvs' }, [
+ 				kv(_('Access point'), [ sens(c.ap.name), c.ap.addr ? E('small', { 'class': 'vt-sens' }, [ c.ap.addr ]) : '', alsoLine(c.ap) ]),
+@@ -400,6 +400,15 @@
+ 		return { title: title, body: body };
+ 	},
+ 
++	/* the Vantage add-ons' device page (vantage-addons-common), when it is
++	   installed and this login's menu has it: everything the add-ons know
++	   of this device, by its MAC address */
++	moreLink: function(c) {
++		var page = [ 'admin', 'status', 'vantage_device' ];
++		if (!c.mac || !this.pageLink(page, '')) return '';
++		return E('a', { 'class': 'vt-link', 'href': L.url.apply(L, page) + '#mac=' + encodeURIComponent(c.mac) }, [ E('span', {}, [ _('More about this device') ]), icon('chevron') ]);
++	},
++
+ 	/* a named device that is not connected: what is known of it, and its
+ 	   name to change or remove as for one that is */
+ 	drawerOffline: function(c) {
+@@ -409,7 +418,7 @@
+ 		if (!c.isPrivate) this.loadOui();
+ 		return { title: this.drawerWho(c), body: [
+ 			E('div', { 'class': 'vt-banner vt-banner-muted' }, [ icon('info'), E('span', {}, [ _('Not connected right now. A wired device that stays quiet is forgotten after about five minutes.') ]) ]),
+-			E('div', { 'class': 'vt-dactions' }, [ rename ]),
++			E('div', { 'class': 'vt-dactions' }, [ rename, this.moreLink(c) ]),
+ 			this.el.renameSlot = E('div', { 'class': 'vt-rename-slot' }),
+ 			this.section(_('Identity'), [ E('dl', { 'class': 'vt-kvs' }, [
+ 				kv(_('MAC address'), sens(c.macLabel), true),

@@ -1,0 +1,500 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8"
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "%d s"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "%s down, %s up"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "+%d more"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Accept DNS"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Accept routes"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Add"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Add devices"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Address"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Advertised routes"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Alias"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Allowed IPs"
+msgstr ""
+
+#: luci-app-vantage-vpn/root/usr/share/ucode/vantage/addons/vpn/model.uc
+msgid "Applying routing"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/vantage/addons/panel/vpn.js
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Applying…"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Cancel"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+#: luci-app-vantage-vpn/root/usr/share/ucode/vantage/addons/vpn/model.uc
+msgid "Connected"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Connection"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/vantage/addons/panel/vpn.js
+msgid "Could not change the routing."
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "DHCP"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Details"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Devices"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Devices sent through it lose that route until it is on again."
+msgstr ""
+
+#: luci-app-vantage-vpn/root/usr/share/ucode/vantage/addons/vpn/model.uc
+msgid "Devices via VPN"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Direct %s"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Down"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Empty: the system host name"
+msgstr ""
+
+#: luci-app-vantage-vpn/root/usr/share/ucode/vantage/addons/vpn/model.uc
+msgid "Exit"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Exit in %s"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Exit node"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Failed."
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Field: %s"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Firewall rules (netfilter)"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Home DERP region"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Hostname"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "IPv4"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "IPv6"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Keepalive"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "LAN access through the exit node"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Last contact %s"
+msgstr ""
+
+#: luci-app-vantage-vpn/root/usr/share/ucode/vantage/addons/vpn/model.uc
+msgid "Last handshake"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Listen port"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Log in to finish: "
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "MTU"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "MagicDNS name"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Name"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "No contact yet"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "No device uses the tunnel yet."
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "No devices online."
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "No divert"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+#: luci-app-vantage-vpn/root/usr/share/ucode/vantage/addons/vpn/model.uc
+msgid "No handshake for over 3 minutes"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "No peers."
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "None"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "OS"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/vantage/addons/panel/vpn.js
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Off"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Offer as exit node"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Offered"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Offline"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "On"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Online"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Only devices added here go through it (by MAC, IPv4 and IPv6). Everything else uses the normal connection."
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Peers"
+msgstr ""
+
+#: luci-app-vantage-vpn/root/usr/share/ucode/vantage/addons/vpn/model.uc
+msgid "Policy routing (pbr) is off"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Policy routing (pbr) is off: these devices use the normal connection."
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Prefixes, separated by commas"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+#: luci-app-vantage-vpn/root/usr/share/ucode/vantage/addons/vpn/model.uc
+msgid "Received"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Refuse incoming connections from the tailnet."
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Relay %s"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Remove"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Routing"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Routing is being applied. Try again in a few seconds."
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Save"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Saved."
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/vantage/addons/panel/vpn.js
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Saved. Routing is being applied (a few seconds)."
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Search name, IP or MAC"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Send devices through the tunnel"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/vantage/addons/panel/vpn.js
+msgid "Send through VPN"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Sends this router's own internet traffic through that peer."
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+#: luci-app-vantage-vpn/root/usr/share/ucode/vantage/addons/vpn/model.uc
+msgid "Sent"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Server"
+msgstr ""
+
+#: luci-app-vantage-vpn/root/usr/share/ucode/vantage/addons/vpn/model.uc
+msgid "Server country"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Settings"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Shields up"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Static lease"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Stop sending %s through the tunnel"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Tailnet"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Tailscale"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Tailscale needs a login."
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/vantage/addons/panel/vpn.js
+msgid "The VPN service does not answer."
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "The pbr policy or the interface named in /etc/config/vantage-wgvpn does not exist."
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "The service did not answer."
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+#: luci-app-vantage-vpn/root/usr/share/ucode/vantage/addons/vpn/model.uc
+msgid "The tunnel's interface is missing"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "The value was refused."
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "The vantage-vpnd service does not answer."
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Too many entries."
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Tunnel IPv4"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Tunnel IPv6"
+msgstr ""
+
+#: luci-app-vantage-vpn/root/usr/share/ucode/vantage/addons/vpn/model.uc
+msgid "Tunnel is down"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Turn Tailscale off"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Turn Tailscale on"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Turn off"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Turn on"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Turn the tunnel off?"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Unknown"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Up"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Uptime"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Use exit node"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Using %s"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/vantage/addons/panel/vpn.js
+#: luci-app-vantage-vpn/root/usr/share/luci/menu.d/luci-app-vantage-vpn.json
+msgid "VPN"
+msgstr ""
+
+#: luci-app-vantage-vpn/root/usr/share/rpcd/acl.d/luci-app-vantage-vpn.json
+msgid "Vantage VPN page: bring the WireGuard tunnel up or down, choose the devices routed through it (pbr), start, stop and set up Tailscale"
+msgstr ""
+
+#: luci-app-vantage-vpn/root/usr/share/rpcd/acl.d/luci-app-vantage-vpn.json
+msgid "Vantage VPN page: the WireGuard tunnel's state, the devices routed through it and the tailnet's state and devices (read-only)"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "Version"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+#: luci-app-vantage-vpn/root/usr/share/ucode/vantage/addons/vpn/model.uc
+msgid "Waiting for a handshake"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "WireGuard"
+msgstr ""
+
+#: luci-app-vantage-vpn/root/usr/share/ucode/vantage/addons/vpn/model.uc
+msgid "WireGuard VPN"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/vantage/addons/panel/vpn.js
+msgid "WireGuard tunnel (%s)"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "WireGuard · %s"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "exit node in use"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "offers exit node"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "open the login page"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "pbr off"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "pbr on"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "pbr policy %s is missing"
+msgstr ""
+
+#: luci-app-vantage-vpn/htdocs/luci-static/resources/view/vantage/vpn.js
+msgid "tailscaled does not answer."
+msgstr ""

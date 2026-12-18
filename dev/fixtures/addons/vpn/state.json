@@ -1,0 +1,36 @@
+{
+	"now": 1800000000,
+	"uci": {
+		"vantage-wgvpn": {
+			"main": { ".type": "main", "interface": "wg0", "policy": "vpn", "local_policy": "vpnlocal", "label": "Example exit", "lan_device": "br-lan" }
+		},
+		"pbr": {
+			"config": { ".type": "pbr", "enabled": "1" },
+			"vpn": { ".type": "policy", "name": "Example exit", "interface": "wg0", "src_addr": "00:00:5e:00:53:01 192.0.2.99 00:00:5e:00:53:05", "enabled": "1" },
+			"vpnlocal": { ".type": "policy", "name": "Keep local", "interface": "ignore", "dest_addr": "192.0.2.0/24", "enabled": "1" }
+		},
+		"dhcp": {
+			"h1": { ".type": "host", "mac": "00:00:5e:00:53:02", "name": "server-01", "ip": "192.0.2.11" }
+		},
+		"vantage": {
+			"c1": { ".type": "client", "mac": "00:00:5e:00:53:01", "name": "Living room TV" }
+		}
+	},
+	"iface": {
+		"up": true,
+		"uptime": 3600,
+		"ipv4-address": [ { "address": "198.51.100.2", "mask": 32 } ],
+		"ipv6-address": [ { "address": "2001:db8:100::2", "mask": 128 } ]
+	},
+	"mtu": "1420\n",
+	"leases": "1800003600 00:00:5e:00:53:01 192.0.2.21 client-01 *\n1800003600 00:00:5e:00:53:03 192.0.2.23 client-03 01:00:00:5e:00:53:03\n1800003600 00:00:5e:00:53:05 192.0.2.25 * *\n",
+	"neigh": [
+		{ "family": 2, "dev": "br-lan", "state": 2, "dst": "192.0.2.21", "lladdr": "00:00:5e:00:53:01" },
+		{ "family": 2, "dev": "br-lan", "state": 4, "dst": "192.0.2.11", "lladdr": "00:00:5e:00:53:02", "cacheinfo": { "confirmed": 3000 } },
+		{ "family": 2, "dev": "br-lan", "state": 4, "dst": "192.0.2.23", "lladdr": "00:00:5e:00:53:03", "cacheinfo": { "confirmed": 90000 } },
+		{ "family": 2, "dev": "br-lan", "state": 8, "dst": "192.0.2.24", "lladdr": "00:00:5e:00:53:04" },
+		{ "family": 2, "dev": "br-lan", "state": 32, "dst": "192.0.2.29", "lladdr": "00:00:5e:00:53:09" },
+		{ "family": 2, "dev": "wan", "state": 2, "dst": "203.0.113.1", "lladdr": "00:00:5e:00:53:fe" },
+		{ "family": 2, "dev": "br-lan", "state": 2, "dst": "192.0.2.40", "lladdr": "01:00:5e:90:10:fb" }
+	]
+}

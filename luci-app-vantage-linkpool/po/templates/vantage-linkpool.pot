@@ -1,0 +1,372 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8"
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "%d devices selected"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "%d flows"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/vantage/addons/panel/linkpool.js
+msgid "%d flows · ↓ %s · ↑ %s"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "%d ms RTT"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "%d%%"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "%d%% loss"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/vantage/addons/panel/linkpool.js
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "%s (%s)"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "1 device selected"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Add MAC"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Apply devices (%d)"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Balancing mode"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Balancing scope"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Checking"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Chosen devices"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Chosen devices (%d)"
+msgstr ""
+
+#: luci-app-vantage-linkpool/root/usr/share/ucode/vantage/addons/linkpool_tile.uc
+msgid "Combined rate"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Combined: ↓ %s · ↑ %s"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Device"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Device MAC address"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Down"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Each LAN device stays on one line."
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Each destination site stays on one line while multi-connection downloads spread across all lines."
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/vantage/addons/panel/linkpool.js
+msgid "Eligible for load balancing."
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Enter a valid MAC address (00:00:5E:00:53:01)."
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Every new connection picks a line for maximum combined throughput; a site may see multiple addresses."
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/vantage/addons/panel/linkpool.js
+msgid "Excluded from load balancing (always main WAN)."
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Flows"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Health"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Healthy"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "How new connections pick a line"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "IPv4"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "IPv4 %d · IPv6 %d"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "IPv4 %d%% · IPv6 %d%%"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "IPv4 health"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "IPv6"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "IPv6 health"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Learned capacity"
+msgstr ""
+
+#: luci-app-vantage-linkpool/root/usr/share/ucode/vantage/addons/linkpool_tile.uc
+msgid "Lines"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Load balancing"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/vantage/addons/panel/linkpool.js
+msgid "Load balancing is off (using main WAN)."
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+#: luci-app-vantage-linkpool/root/usr/share/ucode/vantage/addons/linkpool_tile.uc
+msgid "Load balancing off"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+#: luci-app-vantage-linkpool/root/usr/share/ucode/vantage/addons/linkpool_tile.uc
+msgid "Load balancing on"
+msgstr ""
+
+#: luci-app-vantage-linkpool/root/usr/share/ucode/vantage/addons/linkpool_tile.uc
+msgid "Load balancing on · main + overflow"
+msgstr ""
+
+#: luci-app-vantage-linkpool/root/usr/share/ucode/vantage/addons/linkpool_tile.uc
+msgid "Load balancing on · per connection"
+msgstr ""
+
+#: luci-app-vantage-linkpool/root/usr/share/ucode/vantage/addons/linkpool_tile.uc
+msgid "Load balancing on · per device"
+msgstr ""
+
+#: luci-app-vantage-linkpool/root/usr/share/ucode/vantage/addons/linkpool_tile.uc
+msgid "Load balancing on · per site"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Load balancing: %s"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "MTU"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Main + overflow"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Mode"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "New connections stay on the primary line until download or upload saturates, then overflow onto extra lines."
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "No LAN devices seen yet. Add a MAC address below."
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/vantage/addons/panel/linkpool.js
+msgid "No active connections on any uplink right now."
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "No internet"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "No uplink interfaces configured."
+msgstr ""
+
+#: luci-app-vantage-linkpool/root/usr/share/ucode/vantage/addons/linkpool_tile.uc
+msgid "No uplinks configured"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/vantage/addons/panel/linkpool.js
+msgid "Not in chosen devices (main WAN only)."
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Off"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "On"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/vantage/addons/panel/linkpool.js
+msgid "Open Uplinks"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Overflow %d%%"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Per connection"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Per device"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Per site"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/vantage/addons/panel/linkpool.js
+msgid "Per-connection uplink breakdown requires Connections (luci-app-vantage-flows)."
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Primary"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Primary (balancing off)"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Primary · busy"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Rate"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Recent events"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Saving…"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Scope"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Slow"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Standby"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Standby (balancing off)"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Standby (extra lines down)"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Status"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Turn off: new connections stay on the main line"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Turn on load balancing"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Unknown"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/vantage/addons/panel/linkpool.js
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+#: luci-app-vantage-linkpool/root/usr/share/luci/menu.d/luci-app-vantage-linkpool.json
+#: luci-app-vantage-linkpool/root/usr/share/ucode/vantage/addons/linkpool_tile.uc
+msgid "Uplinks"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Which devices are balanced"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "Whole LAN"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "baseline %d ms"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "configured %d / %d"
+msgstr ""
+
+#: luci-app-vantage-linkpool/root/usr/share/ucode/vantage/addons/linkpool_tile.uc
+msgid "linkpool is not running"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "linkpool service is not running."
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/vantage/addons/panel/linkpool.js
+msgid "linkpool status is not available."
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "via %s"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "↓ %d / ↑ %d Mbit/s"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "↓ %s · ↑ %s"
+msgstr ""

@@ -1,0 +1,263 @@
+{
+	"wg_get": {
+		"v": 1,
+		"at": 1800000000,
+		"error": null,
+		"label": "Example exit",
+		"iface": "wg0",
+		"state": "connected",
+		"up": true,
+		"uptime": 3600,
+		"addresses": [
+			"198.51.100.2/32",
+			"2001:db8:100::2/128"
+		],
+		"port": 51820,
+		"mtu": 1420,
+		"endpoint": "203.0.113.9:51820",
+		"country": "SG",
+		"allowed": "0.0.0.0/0,::/0",
+		"keepalive": 25,
+		"peerKey": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC=",
+		"handshake": 1799999958,
+		"rx": 123456789,
+		"tx": 98765432,
+		"pbr": {
+			"on": true,
+			"policy": "vpn",
+			"found": true,
+			"enabled": true
+		},
+		"busy": false,
+		"macs": [
+			"00:00:5e:00:53:01",
+			"00:00:5e:00:53:05"
+		]
+	},
+	"wg_hosts": {
+		"v": 1,
+		"hosts": [
+			{
+				"mac": "00:00:5e:00:53:01",
+				"ip": "192.0.2.21",
+				"online": true,
+				"via": true,
+				"name": "Living room TV",
+				"src": "alias"
+			},
+			{
+				"mac": "00:00:5e:00:53:05",
+				"ip": "192.0.2.25",
+				"online": false,
+				"via": true,
+				"name": "",
+				"src": ""
+			},
+			{
+				"mac": "00:00:5e:00:53:02",
+				"ip": "192.0.2.11",
+				"online": true,
+				"via": false,
+				"name": "server-01",
+				"src": "dhcp-static"
+			},
+			{
+				"mac": "00:00:5e:00:53:04",
+				"ip": "192.0.2.24",
+				"online": true,
+				"via": false,
+				"name": "",
+				"src": ""
+			}
+		],
+		"total": 4
+	},
+	"ts_get_admin": {
+		"v": 1,
+		"installed": true,
+		"ok": true,
+		"at": 1800000000,
+		"state": "Running",
+		"needsLogin": false,
+		"version": "1.80.2",
+		"ip4": "198.51.100.1",
+		"ip6": "2001:db8:7a::1",
+		"dnsName": "router.tailnet.example",
+		"tailnet": "tailnet.example",
+		"relay": "fra",
+		"health": [
+			"Example warning: a route is not approved yet"
+		],
+		"peers": [
+			{
+				"id": "nExit1CNTRL",
+				"name": "server-01",
+				"dnsName": "server-01.tailnet.example",
+				"ip": "198.51.100.11",
+				"ip6": "2001:db8:7a::11",
+				"os": "linux",
+				"online": true,
+				"active": true,
+				"exitNode": false,
+				"exitNodeOption": true,
+				"curAddr": "203.0.113.11:41641",
+				"relay": "fra",
+				"rx": 4096,
+				"tx": 2048,
+				"lastSeen": "0001-01-01T00:00:00Z"
+			},
+			{
+				"id": "nPhone2CNTRL",
+				"name": "client-02",
+				"dnsName": "client-02.tailnet.example",
+				"ip": "198.51.100.12",
+				"ip6": "",
+				"os": "android",
+				"online": false,
+				"active": false,
+				"exitNode": false,
+				"exitNodeOption": false,
+				"curAddr": "",
+				"relay": "ams",
+				"rx": 0,
+				"tx": 0,
+				"lastSeen": "2026-12-01T10:00:00Z"
+			}
+		],
+		"total": 2,
+		"prefsOk": true,
+		"prefs": {
+			"acceptDns": true,
+			"acceptRoutes": false,
+			"advertiseExitNode": true,
+			"advertiseRoutes": [
+				"192.0.2.0/24"
+			],
+			"exitNode": "",
+			"exitNodeAllowLan": false,
+			"shieldsUp": false,
+			"hostname": "router",
+			"netfilter": "off"
+		},
+		"authURL": "https://login.example.com/a/0123abcd"
+	},
+	"ts_get": {
+		"v": 1,
+		"installed": true,
+		"ok": true,
+		"at": 1800000000,
+		"state": "Running",
+		"needsLogin": false,
+		"version": "1.80.2",
+		"ip4": "198.51.100.1",
+		"ip6": "2001:db8:7a::1",
+		"dnsName": "router.tailnet.example",
+		"tailnet": "tailnet.example",
+		"relay": "fra",
+		"health": [
+			"Example warning: a route is not approved yet"
+		],
+		"peers": [
+			{
+				"id": "nExit1CNTRL",
+				"name": "server-01",
+				"dnsName": "server-01.tailnet.example",
+				"ip": "198.51.100.11",
+				"ip6": "2001:db8:7a::11",
+				"os": "linux",
+				"online": true,
+				"active": true,
+				"exitNode": false,
+				"exitNodeOption": true,
+				"curAddr": "203.0.113.11:41641",
+				"relay": "fra",
+				"rx": 4096,
+				"tx": 2048,
+				"lastSeen": "0001-01-01T00:00:00Z"
+			},
+			{
+				"id": "nPhone2CNTRL",
+				"name": "client-02",
+				"dnsName": "client-02.tailnet.example",
+				"ip": "198.51.100.12",
+				"ip6": "",
+				"os": "android",
+				"online": false,
+				"active": false,
+				"exitNode": false,
+				"exitNodeOption": false,
+				"curAddr": "",
+				"relay": "ams",
+				"rx": 0,
+				"tx": 0,
+				"lastSeen": "2026-12-01T10:00:00Z"
+			}
+		],
+		"total": 2,
+		"prefsOk": true,
+		"prefs": {
+			"acceptDns": true,
+			"acceptRoutes": false,
+			"advertiseExitNode": true,
+			"advertiseRoutes": [
+				"192.0.2.0/24"
+			],
+			"exitNode": "",
+			"exitNodeAllowLan": false,
+			"shieldsUp": false,
+			"hostname": "router",
+			"netfilter": "off"
+		}
+	},
+	"tile": {
+		"v": 1,
+		"title": "WireGuard VPN",
+		"icon": "lock",
+		"every": 10,
+		"page": "admin/insights/vpn",
+		"state": "ok",
+		"note": "Connected",
+		"items": [
+			{
+				"label": "Exit",
+				"text": "Example exit"
+			},
+			{
+				"label": "Server country",
+				"text": "SG"
+			},
+			{
+				"label": "Last handshake",
+				"value": 42,
+				"unit": "s"
+			},
+			{
+				"label": "Received",
+				"value": 123456789,
+				"unit": "B",
+				"rate": true,
+				"trend": true
+			},
+			{
+				"label": "Sent",
+				"value": 98765432,
+				"unit": "B",
+				"rate": true
+			},
+			{
+				"label": "Devices via VPN",
+				"rows": [
+					[
+						"Living room TV",
+						"192.0.2.21"
+					],
+					[
+						"00:00:5e:00:53:05",
+						"192.0.2.25"
+					]
+				],
+				"total": 2
+			}
+		]
+	}
+}

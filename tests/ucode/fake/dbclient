@@ -1,0 +1,22 @@
+#!/bin/sh
+# Test double of dropbear's dbclient for syncssh.test.uc: checks the host
+# key the way dbclient does (strict, or -y to accept and store it), then
+# runs the real receiver as the forced command with $FAKE_ROOT as storage.
+# $FAKE_ROOT/mode: up (default), down, mismatch, slow.
+accept=0
+for a in "$@"; do [ "$a" = -y ] && accept=1; cmd=$a; done
+mode=$(cat "$FAKE_ROOT/mode" 2>/dev/null || echo up)
+key='AAAAC3NzaC1lZDI1NTE5AAAAIGZha2UtaG9zdC1rZXktZm9yLXRlc3RzLW9ubHkhISEh'
+case $mode in
+down) echo "dbclient: Connection to vantage-sync@192.0.2.11:22 exited: Connection refused" >&2; exit 1 ;;
+slow) sleep 5; exit 1 ;;
+esac
+mkdir -p "$HOME/.ssh"
+if [ $accept = 1 ]; then
+	echo "192.0.2.11 ssh-ed25519 $key" > "$HOME/.ssh/known_hosts"
+elif [ "$mode" = mismatch ] || ! grep -q "$key" "$HOME/.ssh/known_hosts" 2>/dev/null; then
+	echo "Host key mismatch for 192.0.2.11 !" >&2
+	exit 1
+fi
+SSH_ORIGINAL_COMMAND=$cmd VANTAGE_SYNC_ROOT=$FAKE_ROOT/server VANTAGE_SYNC_CONF=/nonexistent \
+	exec python3 "$FAKE_RECV" r1

@@ -1,0 +1,140 @@
+/* luci-app-vantage-linkpool: styles scoped under .vx-app using --vt-* custom
+   properties with fallbacks so the page works under both Vantage and Bootstrap. */
+
+.vx-app.vx-lp .vx-lp-head-meta {
+	margin-left: auto;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--vt-sp-2, .5rem) var(--vt-sp-3, .75rem);
+}
+.vx-app.vx-lp .vx-lp-controls select {
+	width: auto;
+	max-width: 18rem;
+}
+.vx-app.vx-lp .vx-lp-summary {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--vt-sp-2, .5rem) var(--vt-sp-3, .75rem);
+	font-size: var(--vt-fs-sm, .75rem);
+	color: var(--vt-text-3, #666);
+	font-variant-numeric: tabular-nums;
+}
+
+.vx-app.vx-lp .vx-lp-controls {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--vt-sp-3, .75rem) var(--vt-sp-5, 1.25rem);
+}
+.vx-app.vx-lp .vx-lp-field {
+	display: flex;
+	align-items: center;
+	gap: var(--vt-sp-2, .5rem);
+}
+.vx-app.vx-lp .vx-lp-field label {
+	font-size: var(--vt-fs-sm, .75rem);
+	color: var(--vt-text-3, #666);
+	white-space: nowrap;
+}
+.vx-app.vx-lp .vx-lp-switch {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--vt-sp-2, .5rem);
+}
+.vx-app.vx-lp .vx-lp-hint {
+	font-size: var(--vt-fs-sm, .75rem);
+	color: var(--vt-text-3, #666);
+}
+
+.vx-app.vx-lp .vx-lp-picker {
+	padding-top: var(--vt-sp-3, .75rem);
+	border-top: 1px solid var(--vt-line, #e2e5e9);
+	display: flex;
+	flex-direction: column;
+	gap: var(--vt-sp-2, .5rem);
+}
+.vx-app.vx-lp .vx-lp-pick-list {
+	max-height: 18rem;
+	overflow: auto;
+	border: 1px solid var(--vt-line, #e2e5e9);
+	border-radius: var(--vt-r, .625rem);
+	background: var(--vt-surface-2, #f6f7f9);
+}
+.vx-app.vx-lp .vx-lp-pick-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--vt-sp-1-5, .375rem) var(--vt-sp-3, .75rem);
+	padding: var(--vt-sp-2, .5rem) var(--vt-sp-3, .75rem);
+	border-bottom: 1px solid var(--vt-line, #e2e5e9);
+	cursor: pointer;
+}
+.vx-app.vx-lp .vx-lp-pick-row:last-child { border-bottom: 0; }
+.vx-app.vx-lp .vx-lp-pick-name { flex: 1 1 10rem; min-width: 0; font-weight: var(--vt-fw-medium, 500); }
+.vx-app.vx-lp .vx-lp-pick-meta {
+	font-family: var(--vt-mono, monospace);
+	font-size: var(--vt-fs-sm, .75rem);
+	color: var(--vt-text-3, #666);
+}
+.vx-app.vx-lp .vx-lp-add-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--vt-sp-2, .5rem);
+	align-items: center;
+}
+.vx-app.vx-lp .vx-lp-add-row input[type="text"] {
+	max-width: 14rem;
+}
+
+.vx-app.vx-lp .vx-lp-line-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--vt-sp-2, .5rem);
+	margin-bottom: var(--vt-sp-3, .75rem);
+}
+.vx-app.vx-lp .vx-lp-line-head .vx-card-title { margin: 0; }
+.vx-app.vx-lp .vx-lp-badges { display: inline-flex; flex-wrap: wrap; gap: var(--vt-sp-1-5, .375rem); align-items: center; }
+
+.vx-app.vx-lp .vx-lp-events {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: var(--vt-sp-1-5, .375rem);
+	font-size: var(--vt-fs-base, .8125rem);
+}
+.vx-app.vx-lp .vx-lp-events li {
+	display: flex;
+	gap: var(--vt-sp-3, .75rem);
+	align-items: baseline;
+}
+.vx-app.vx-lp .vx-lp-ev-t {
+	font-family: var(--vt-mono, monospace);
+	font-size: var(--vt-fs-sm, .75rem);
+	color: var(--vt-text-3, #666);
+	flex: 0 0 auto;
+}
+
+.vx-app .vx-panel-linkpool .vx-lp-panel-lines {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: var(--vt-sp-2, .5rem);
+}
+.vx-app .vx-panel-linkpool .vx-lp-panel-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--vt-sp-1-5, .375rem) var(--vt-sp-3, .75rem);
+	padding: var(--vt-sp-2, .5rem) var(--vt-sp-3, .75rem);
+	border-radius: var(--vt-r-sm, .375rem);
+	background: var(--vt-surface-2, #f6f7f9);
+}

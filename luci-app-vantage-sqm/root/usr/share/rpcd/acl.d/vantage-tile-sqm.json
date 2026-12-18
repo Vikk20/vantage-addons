@@ -1,0 +1,10 @@
+{
+	"vantage-tile-sqm": {
+		"description": "Vantage dashboard: the Queue (SQM) tile (vantage.tile.sqm status: download and upload rate against shaper limit, delay, drops, ECN marks and last test). Read-only",
+		"read": {
+			"ubus": {
+				"vantage.tile.sqm": [ "status" ]
+			}
+		}
+	}
+}

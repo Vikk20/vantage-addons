@@ -1,0 +1,108 @@
+# id	name	cat	dom	media	owners	owner_unique	ports	call	icon
+whatsapp	WhatsApp	call	whatsapp.net,whatsapp.com,wa.me	cdn.whatsapp.net	meta	0		1	whatsapp
+messenger	Messenger	call	messenger.com		meta	0		1	messenger
+signal	Signal	call	signal.org,whispersystems.org,signal.art			0		1	signal
+telegram	Telegram	call	telegram.org,t.me,telegram.me,cdn-telegram.org		telegram	1		1	telegram
+discord	Discord	call	discord.com,discord.gg,discordapp.com,discordapp.net,discord.media			0		1	discord
+zoom	Zoom	call	zoom.us,zoom.com,zoomgov.com		zoom	1		1	zoom
+meet	Google Meet	call	meet.google.com		google	0	udp/19302-19309	1	googlemeet
+teams	Microsoft Teams	call	teams.microsoft.com,teams.live.com		microsoft	0	udp/3478-3481	1	
+skype	Skype	call	skype.com,skypeassets.com		microsoft	0		1	
+facetime	FaceTime	call	facetime.apple.com		apple	0		1	apple
+webex	Webex	call	webex.com,wbx2.com			0		1	webex
+slack	Slack	work	slack.com,slack-edge.com,slack-msgs.com			0		1	
+line	LINE	call	line.me,line-apps.com			0		1	line
+viber	Viber	call	viber.com			0		1	viber
+imo	imo	call	imo.im			0		1	
+wechat	WeChat	call	wechat.com,weixin.qq.com			0		1	wechat
+snapchat	Snapchat	social	snapchat.com,sc-cdn.net,snap-dev.net			0		1	snapchat
+youtube	YouTube	video	youtube.com,youtu.be,googlevideo.com,ytimg.com,youtube-nocookie.com	googlevideo.com	google	0		0	youtube
+netflix	Netflix	video	netflix.com,nflxvideo.net,nflximg.net,nflxext.com,nflxso.net	nflxvideo.net	netflix	1		0	netflix
+primevideo	Prime Video	video	primevideo.com,aiv-cdn.net,aiv-delivery.net,amazonvideo.com		amazon	0		0	
+hotstar	JioHotstar	video	hotstar.com,jiohotstar.com,hotstarext.com,jiocinema.com			0		0	
+disney	Disney+	video	disneyplus.com,disney-plus.net,dssott.com,bamgrid.com			0		0	
+max	Max	video	max.com,hbomax.com			0		0	hbomax
+twitch	Twitch	video	twitch.tv,ttvnw.net,jtvnw.net			0		0	twitch
+vimeo	Vimeo	video	vimeo.com,vimeocdn.com			0		0	vimeo
+sonyliv	Sony LIV	video	sonyliv.com			0		0	
+zee5	ZEE5	video	zee5.com			0		0	
+mxplayer	MX Player	video	mxplayer.in			0		0	
+crunchyroll	Crunchyroll	video	crunchyroll.com			0		0	crunchyroll
+dailymotion	Dailymotion	video	dailymotion.com,dmcdn.net			0		0	dailymotion
+appletv	Apple TV	video	tv.apple.com		apple	0		0	appletv
+plex	Plex	video	plex.tv,plex.direct			0		0	plex
+tiktok	TikTok	social	tiktok.com,tiktokv.com,tiktokcdn.com,byteoversea.com		bytedance	0		0	tiktok
+spotify	Spotify	music	spotify.com,scdn.co,spotifycdn.com			0		0	spotify
+ytmusic	YouTube Music	music	music.youtube.com		google	0		0	youtubemusic
+applemusic	Apple Music	music	music.apple.com		apple	0		0	applemusic
+jiosaavn	JioSaavn	music	jiosaavn.com,saavn.com,saavncdn.com			0		0	
+gaana	Gaana	music	gaana.com			0		0	
+amazonmusic	Amazon Music	music	music.amazon.com,music.amazon.in		amazon	0		0	
+soundcloud	SoundCloud	music	soundcloud.com,sndcdn.com			0		0	soundcloud
+wynk	Wynk Music	music	wynk.in			0		0	
+instagram	Instagram	social	instagram.com,cdninstagram.com,ig.me		meta	0		0	instagram
+facebook	Facebook	social	facebook.com,fb.com,fbcdn.net,facebook.net,fbsbx.com		meta	0		0	facebook
+threads	Threads	social	threads.net		meta	0		0	threads
+x	X	social	x.com,twitter.com,twimg.com,t.co		x	1		0	x
+reddit	Reddit	social	reddit.com,redd.it,redditmedia.com,redditstatic.com			0		0	reddit
+linkedin	LinkedIn	social	linkedin.com,licdn.com			0		0	
+pinterest	Pinterest	social	pinterest.com,pinimg.com			0		0	pinterest
+quora	Quora	social	quora.com			0		0	quora
+bluesky	Bluesky	social	bsky.app,bsky.social			0		0	bluesky
+sharechat	ShareChat	social	sharechat.com			0		0	
+steam	Steam	game	steampowered.com,steamcommunity.com,steamcontent.com,steamstatic.com,steamserver.net	steamcontent.com	valve	1	udp/27015-27050	0	steam
+epic	Epic Games	game	epicgames.com,epicgames.dev,unrealengine.com,fortnite.com			0		0	epicgames
+riot	Riot Games	game	riotgames.com,leagueoflegends.com,riotcdn.net,playvalorant.com		riot	1		0	riotgames
+xbox	Xbox	game	xboxlive.com,xbox.com,xboxservices.com		microsoft	0	udp/3074	0	
+playstation	PlayStation	game	playstation.net,playstation.com,sonyentertainmentnetwork.com			0		0	playstation
+nintendo	Nintendo	game	nintendo.net,nintendo.com			0		0	
+battlenet	Battle.net	game	battle.net,blizzard.com			0		0	battledotnet
+ea	EA	game	ea.com			0		0	ea
+ubisoft	Ubisoft	game	ubisoft.com,ubi.com			0		0	ubisoft
+roblox	Roblox	game	roblox.com,rbxcdn.com			0		0	roblox
+minecraft	Minecraft	game	minecraft.net,mojang.com		microsoft	0	tcp/25565	0	
+bgmi	BGMI / PUBG	game	pubg.com,battlegroundsmobileindia.com,igamecj.com			0		0	pubg
+freefire	Free Fire	game	garena.com			0		0	
+supercell	Supercell games	game	supercell.com			0		0	supercell
+cod	Call of Duty	game	callofduty.com,activision.com			0		0	
+hoyoverse	HoYoverse games	game	hoyoverse.com,mihoyo.com			0		0	mihoyo
+playstore	Google Play	store	play.google.com,play.googleapis.com	play.googleapis.com	google	0		0	googleplay
+appstore	App Store	store	apps.apple.com,mzstatic.com		apple	0		0	appstore
+winupdate	Windows Update	store	windowsupdate.com,update.microsoft.com,delivery.mp.microsoft.com	delivery.mp.microsoft.com	microsoft	0		0	
+appleupdate	Apple software update	store	swcdn.apple.com,swdist.apple.com,updates.cdn-apple.com,mesu.apple.com		apple	0		0	apple
+samsung	Samsung services	store	samsungapps.com,samsungcloud.com			0		0	samsung
+xiaomi	Xiaomi services	store	xiaomi.com,mi.com,miui.com			0		0	xiaomi
+oneplus	OnePlus services	store	oneplus.com,oneplus.net			0		0	oneplus
+linuxupd	Linux updates	store	debian.org,ubuntu.com,archlinux.org,fedoraproject.org,openwrt.org			0		0	
+containers	Container images	store	docker.io,docker.com,ghcr.io,quay.io			0		0	
+gdrive	Google Drive	cloud	drive.google.com,docs.google.com		google	0		0	googledrive
+gphotos	Google Photos	cloud	photos.google.com		google	0		0	googlephotos
+icloud	iCloud	cloud	icloud.com,icloud-content.com,apple-cloudkit.com		apple	0		0	icloud
+onedrive	OneDrive	cloud	onedrive.live.com,onedrive.com,1drv.com,sharepoint.com		microsoft	0		0	
+dropbox	Dropbox	cloud	dropbox.com,dropboxapi.com,dropboxusercontent.com			0		0	dropbox
+mega	MEGA	cloud	mega.nz,mega.co.nz,mega.io			0		0	mega
+github	GitHub	work	github.com,githubusercontent.com,githubassets.com			0		0	github
+gmail	Gmail	work	mail.google.com,gmail.com		google	0		0	gmail
+google	Google	web	google.com,google.co.in,googleapis.com,gstatic.com,googleusercontent.com,1e100.net		google	0		0	google
+outlook	Outlook	work	outlook.com,outlook.office.com,office365.com		microsoft	0		0	
+office	Microsoft 365	work	office.com,office.net,microsoft365.com		microsoft	0		0	
+notion	Notion	work	notion.so,notion.site			0		0	notion
+chatgpt	ChatGPT	ai	chatgpt.com,openai.com,oaistatic.com,oaiusercontent.com			0		0	
+claude	Claude	ai	claude.ai,anthropic.com,claudeusercontent.com			0		0	claude
+gemini	Gemini	ai	gemini.google.com		google	0		0	googlegemini
+copilot	Copilot	ai	copilot.microsoft.com		microsoft	0		0	
+perplexity	Perplexity	ai	perplexity.ai			0		0	perplexity
+amazon	Amazon shopping	shop	amazon.in,amazon.com,media-amazon.com,ssl-images-amazon.com		amazon	0		0	
+flipkart	Flipkart	shop	flipkart.com,flixcart.com			0		0	
+swiggy	Swiggy	shop	swiggy.com			0		0	swiggy
+zomato	Zomato	shop	zomato.com			0		0	zomato
+phonepe	PhonePe	shop	phonepe.com			0		0	phonepe
+tuya	Tuya smart home	smart	tuya.com,tuyaus.com,tuyaeu.com,tuyacn.com,tuyain.com			0		0	
+alexa	Alexa	smart	amazonalexa.com,alexa.amazon.com		amazon	0		0	
+hass	Home Assistant Cloud	smart	nabu.casa			0		0	homeassistant
+tailscale	Tailscale	vpn	tailscale.com,tailscale.io			0		0	tailscale
+warp	Cloudflare WARP	vpn	cloudflareclient.com			0		0	cloudflare
+wireguard	WireGuard (generic)	vpn				0	udp/51820	0	wireguard
+encdns	Encrypted DNS	dns	dns.google,cloudflare-dns.com,one.one.one.one,dns.quad9.net			0	tcp/853,udp/853	0	
+bittorrent	BitTorrent	p2p				0	tcp/6881-6999,udp/6881-6999	0	bittorrent
+ads	Ads and tracking	ads	doubleclick.net,googlesyndication.com,googleadservices.com,app-measurement.com			0		0	

@@ -1,0 +1,12 @@
+
+config common 'common'
+	option viewer_ttl '60'
+	option low_power 'auto'
+
+config sync 'sync'
+	option enabled '0'
+	option host ''
+	option port '22'
+	option user 'vantage-sync'
+	option router_id ''
+	option interval '1800'

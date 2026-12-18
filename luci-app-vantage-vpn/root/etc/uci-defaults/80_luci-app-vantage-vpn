@@ -1,0 +1,38 @@
+#!/bin/sh
+# luci-app-vantage-vpn, at install (and again at each upgrade; every step
+# only adds what is missing):
+#  - /etc/config/vantage-wgvpn: kept as it is when the old
+#    luci-app-vantage-wgvpn left one; created with neutral defaults else
+#  - the wgvpn tile: switched on once, at the first install (spec 07
+#    section 4: default tiles sqm, tailnet, wgvpn); the Dashboard tiles
+#    page switches it later, and an upgrade does not undo that choice
+#  - the shared vantage-netd service (device page) enabled and started
+
+[ -f /etc/config/vantage-wgvpn ] || {
+	touch /etc/config/vantage-wgvpn
+	uci -q batch <<-UCI
+		set vantage-wgvpn.main=main
+		set vantage-wgvpn.main.interface='wg0'
+		set vantage-wgvpn.main.policy='vpn'
+		set vantage-wgvpn.main.label='VPN'
+		set vantage-wgvpn.main.lan_device='br-lan'
+		commit vantage-wgvpn
+	UCI
+}
+
+TILE=vantage-tile-wgvpn.json
+if [ -f /etc/config/vantage_addons ] && ! uci -q get vantage_addons.vpn >/dev/null; then
+	uci -q batch <<-UCI
+		set vantage_addons.vpn=vpn
+		commit vantage_addons
+	UCI
+	[ -e /usr/share/rpcd/acl.d/$TILE ] || [ -L /usr/share/rpcd/acl.d/$TILE ] ||
+		ln -s /usr/share/vantage-addons/tiles/$TILE /usr/share/rpcd/acl.d/$TILE
+fi
+
+[ -x /etc/init.d/vantage-netd ] && {
+	/etc/init.d/vantage-netd enabled || /etc/init.d/vantage-netd enable
+	/etc/init.d/vantage-netd start
+}
+
+exit 0

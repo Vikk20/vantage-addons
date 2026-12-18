@@ -1,0 +1,476 @@
+#!/usr/bin/env python3
+"""Build the vantage-addons-icons payload from a Simple Icons npm release.
+
+Reads the release tarball (never extracts it to disk) and writes, into
+--out:
+
+  a.json.gz .. z.json.gz, 0.json.gz
+                             { slug: [hex, path] }, sharded by first
+                             character of the slug (digits go to 0)
+  map.json, map.json.gz      { "v": 1, "release": ..., "app": {id: slug},
+                               "dom": {domain suffix: slug} }
+  ICONS-LICENSE              source, release, CC0 and trademark notes,
+                             icons whose SVG carries its own licence
+
+Shards ship gzip only: the full set is ~4.8 MB as JSON but ~2 MB
+gzipped, and the install budget is 2.5 MB. The browser fetches the .gz
+and inflates it (DecompressionStream). --raw also writes the plain
+shard JSON, for inspection; it is not part of the package.
+
+Output is deterministic: sorted keys, compact separators, gzip without
+name or time stamp. Python 3 standard library only.
+"""
+
+import argparse
+import base64
+import gzip
+import hashlib
+import io
+import json
+import os
+import re
+import sys
+import tarfile
+import urllib.request
+from urllib.parse import urlsplit
+
+REGISTRY = 'https://registry.npmjs.org/simple-icons'
+DEFAULT_OUT = os.path.join(
+	os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+	'vantage-addons-icons/htdocs/luci-static/resources/vantage-addons/icons')
+BUDGET = 2500 * 1000  # bytes, everything written to --out
+SHARDS = [chr(c) for c in range(ord('a'), ord('z') + 1)] + ['0']
+DATA_FILES = ('package/data/simple-icons.json', 'package/_data/simple-icons.json',
+	'package/.simple-icons.json')
+
+# Hosts whose pages are about many brands (code hosting, wikis, design
+# and file sharing, stores, logo sites): never a brand's own domain.
+# Matched as a suffix on label boundaries.
+DENY_HOSTS = {
+	'github.com', 'githubusercontent.com', 'github.blog', 'gitlab.com',
+	'bitbucket.org', 'codeberg.org', 'sourceforge.net', 'gitee.com',
+	'wikipedia.org', 'wikimedia.org', 'wikidata.org', 'mediawiki.org',
+	'fandom.com', 'archive.org',
+	'behance.net', 'dribbble.com', 'brandfolder.com', 'brandfetch.com',
+	'frontify.com', 'bynder.com', 'canva.com', 'seeklogo.com',
+	'worldvectorlogo.com', 'logos-world.net', 'svgrepo.com', 'iconfinder.com',
+	'flaticon.com', 'freepik.com', 'vecteezy.com', 'logowik.com',
+	'drive.google.com', 'docs.google.com', 'sites.google.com',
+	'play.google.com', 'chrome.google.com', 'chromewebstore.google.com',
+	'fonts.google.com', 'storage.googleapis.com', 'googleusercontent.com',
+	'partnermarketinghub.withgoogle.com',
+	'apps.apple.com', 'itunes.apple.com',
+	'addons.mozilla.org', 'marketplace.visualstudio.com', 'npmjs.com',
+	'pypi.org', 'hub.docker.com', 'packagist.org', 'crates.io',
+	'dropbox.com', 'dropboxusercontent.com', 'box.com', '1drv.ms',
+	'onedrive.live.com', 'sharepoint.com', 'mega.nz', 'issuu.com',
+	'scribd.com', 'slideshare.net', 'imgur.com', 'flickr.com',
+	'twitter.com', 'x.com', 'facebook.com', 'instagram.com', 'linkedin.com',
+	'youtube.com', 'youtu.be', 'medium.com', 'reddit.com', 'pinterest.com',
+	'web.archive.org', 'amazonaws.com', 'cloudfront.net', 'akamaihd.net',
+	'cncf-branding.netlify.app', 'shields.io', 'simpleicons.org',
+}
+
+# Paths on otherwise good hosts that point at third-party files
+# (Figma community files, Google Drive-like viewers).
+DENY_PATHS = {
+	'figma.com': ('/community', '/file', '/design', '/proto', '/board'),
+	'google.com': ('/drive', '/docs', '/url'),
+}
+
+# Multi-tenant suffixes: a host below one names a tenant, the suffix
+# itself names nobody. Also used as public suffixes for roll-up.
+TENANT_SUFFIXES = {
+	'github.io', 'gitlab.io', 'netlify.app', 'netlify.com', 'vercel.app',
+	'pages.dev', 'workers.dev', 'herokuapp.com', 'readthedocs.io',
+	'wordpress.com', 'blogspot.com', 'notion.site', 'substack.com',
+	'webflow.io', 'framer.website', 'web.app', 'firebaseapp.com',
+	'azurewebsites.net', 'appspot.com', 'gitbook.io', 'carrd.co',
+	'wixsite.com', 'squarespace.com', 'myshopify.com', 'itch.io',
+	'tumblr.com', 'neocities.org', 'surge.sh', 'glitch.me',
+}
+
+# Second-level public suffixes, enough for brand domains.
+SECOND_LEVEL = {
+	'co.uk', 'org.uk', 'ac.uk', 'gov.uk', 'me.uk', 'com.au', 'net.au',
+	'org.au', 'co.jp', 'ne.jp', 'or.jp', 'co.kr', 'or.kr', 'com.br',
+	'com.cn', 'net.cn', 'org.cn', 'com.tw', 'com.hk', 'co.in', 'net.in',
+	'co.nz', 'co.za', 'com.mx', 'com.ar', 'com.tr', 'com.sg', 'com.my',
+	'co.id', 'com.ua', 'com.pl', 'co.il', 'com.vn', 'com.ph', 'com.pk',
+	'com.co', 'com.pe', 'com.eg', 'com.sa', 'co.th', 'in.th', 'com.ng',
+}
+
+STRIP_PREFIX = ('www.', 'www2.', 'm.')
+DOMAIN_RE = re.compile(r'^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$')
+SLUG_RE = re.compile(r'^[a-z0-9_]{1,80}$')
+HEX_RE = re.compile(r'^[0-9A-F]{6}$')
+PATH_RE = re.compile(r'<path\b[^>]*?\sd="([^"]*)"')
+PATH_OK = re.compile(r'^[MmLlHhVvCcSsQqTtAaZz0-9.,eE+\- ]+$')
+APP_ID_RE = re.compile(r'^[a-z0-9][a-z0-9_.-]{0,63}$')
+
+
+def die(msg):
+	sys.stderr.write('icons-build: %s\n' % msg)
+	sys.exit(1)
+
+
+def fetch(url):
+	req = urllib.request.Request(url, headers={'User-Agent': 'icons-build'})
+	with urllib.request.urlopen(req, timeout=60) as r:
+		return r.read()
+
+
+def download(release):
+	meta = json.loads(fetch('%s/%s' % (REGISTRY, release or 'latest')))
+	ver = meta.get('version')
+	if not isinstance(ver, str) or not re.match(r'^\d+\.\d+\.\d+$', ver):
+		die('registry answered no usable version')
+	dist = meta.get('dist') or {}
+	url = '%s/-/simple-icons-%s.tgz' % (REGISTRY, ver)
+	blob = fetch(url)
+	integ = dist.get('integrity') or ''
+	if integ.startswith('sha512-'):
+		got = base64.b64encode(hashlib.sha512(blob).digest()).decode()
+		if got != integ[7:]:
+			die('tarball integrity mismatch for %s' % ver)
+	return blob
+
+
+def norm(s):
+	return re.sub(r'[^a-z0-9]', '', (s or '').lower())
+
+
+def registrable(host):
+	labels = host.split('.')
+	for n in (3, 2):
+		if len(labels) > n and '.'.join(labels[-n:]) in TENANT_SUFFIXES:
+			return '.'.join(labels[-(n + 1):])
+	if host in TENANT_SUFFIXES:
+		return None
+	if len(labels) >= 3 and '.'.join(labels[-2:]) in SECOND_LEVEL:
+		return '.'.join(labels[-3:])
+	return '.'.join(labels[-2:]) if len(labels) >= 2 else None
+
+
+def main_label(dom):
+	reg = registrable(dom) or dom
+	return norm(reg.split('.')[0])
+
+
+def denied(host, path=''):
+	labels = host.split('.')
+	for i in range(len(labels) - 1):
+		suf = '.'.join(labels[i:])
+		if suf in DENY_HOSTS:
+			return True
+		for p in DENY_PATHS.get(suf, ()):
+			if path == p or path.startswith(p + '/'):
+				return True
+	return host in TENANT_SUFFIXES
+
+
+def clean_host(h):
+	h = (h or '').lower().rstrip('.')
+	for p in STRIP_PREFIX:
+		if h.startswith(p):
+			h = h[len(p):]
+	return h if DOMAIN_RE.match(h) else None
+
+
+def read_tarball(blob):
+	try:
+		tf = tarfile.open(fileobj=io.BytesIO(blob), mode='r:*')
+	except tarfile.TarError as e:
+		die('cannot read tarball: %s' % e)
+	members = {m.name: m for m in tf.getmembers() if m.isfile()}
+
+	def read(name):
+		return tf.extractfile(members[name]).read()
+
+	try:
+		pkg = json.loads(read('package/package.json'))
+	except (KeyError, ValueError):
+		die('tarball has no package/package.json')
+	if pkg.get('name') != 'simple-icons':
+		die('tarball is not simple-icons')
+	data_name = next((n for n in DATA_FILES if n in members), None)
+	if not data_name:
+		die('no simple-icons.json data file in tarball')
+	data = json.loads(read(data_name))
+	if isinstance(data, dict):  # releases before 9 wrapped the list
+		data = data.get('icons', [])
+	svgs = {}
+	for name, m in members.items():
+		mm = re.match(r'^package/icons/([a-z0-9_]+)\.svg$', name)
+		if mm:
+			svgs[mm.group(1)] = read(name).decode('utf-8', 'replace')
+	return str(pkg.get('version', '')), data, svgs
+
+
+def build_icons(data, svgs):
+	icons, meta, skipped = {}, {}, []
+	for it in data:
+		slug = it.get('slug') or ''
+		hexv = (it.get('hex') or '').upper()
+		svg = svgs.get(slug)
+		m = PATH_RE.search(svg or '')
+		path = m.group(1).strip() if m else ''
+		if not SLUG_RE.match(slug) or not HEX_RE.match(hexv) or not path \
+				or not PATH_OK.match(path) or slug in icons:
+			skipped.append(slug or it.get('title', '?'))
+			continue
+		icons[slug] = [hexv, path]
+		meta[slug] = it
+	return icons, meta, skipped
+
+
+def alias_names(it):
+	a = it.get('aliases') or {}
+	out = list(a.get('aka') or []) + list(a.get('old') or [])
+	out += [d.get('title', '') for d in (a.get('dup') or []) if isinstance(d, dict)]
+	out += [v for v in (a.get('loc') or {}).values() if isinstance(v, str)]
+	return out
+
+
+def build_map(meta):
+	"""domain -> slug from source hosts and domain-shaped titles/aliases.
+
+	A claim counts only when the domain's main label relates to the slug
+	or the title: sources often point at a parent company, so "the only
+	icon citing atlassian.com" is no proof that atlassian.com is Jira.
+	"""
+	claims = {}  # domain -> {slug: strength}  (2 strong, 1 weak)
+
+	def claim(dom, slug, strength):
+		cur = claims.setdefault(dom, {})
+		cur[slug] = max(cur.get(slug, 0), strength)
+
+	for slug, it in meta.items():
+		names = [norm(it.get('title'))] + [norm(n) for n in alias_names(it)]
+		names = [n for n in names if n]
+
+		def rel(dom):
+			lab = main_label(dom)
+			if not lab:
+				return 0
+			if lab == slug.replace('_', '') or lab in names:
+				return 2
+			if len(lab) >= 3 and (lab in slug or any(lab in n for n in names)):
+				return 1
+			if len(slug) >= 4 and slug in lab:
+				return 1
+			return 0
+
+		# titles and aliases that are domains ("Last.fm", "Booking.com")
+		for n in [it.get('title', '')] + alias_names(it):
+			d = clean_host(n.strip())
+			if d and not denied(d):
+				claim(d, slug, 2)
+		u = urlsplit(it.get('source') or '')
+		host = clean_host(u.hostname)
+		if not host or denied(host, u.path or ''):
+			continue
+		strength = rel(host)
+		if not strength:
+			continue
+		claim(host, slug, strength)
+		reg = registrable(host)
+		if reg and reg != host and not denied(reg):
+			claim(reg, slug, strength)
+
+	dom = {}
+	for d, cs in claims.items():
+		best = max(cs.values())
+		top = sorted(s for s, v in cs.items() if v == best)
+		if best == 2:
+			lab = main_label(d)
+			exact = [s for s in top if s.replace('_', '') == lab]
+			dom[d] = exact[0] if exact else min(top, key=lambda s: (len(s), s))
+		elif len(top) == 1:
+			dom[d] = top[0]
+	return dom
+
+
+def parent_slug(dom, d):
+	labels = d.split('.')
+	for i in range(1, len(labels) - 1):
+		p = '.'.join(labels[i:])
+		if p in dom:
+			return dom[p]
+	return None
+
+
+def load_catalogue(path, icons):
+	"""Catalogue forms accepted:
+	  flows apps.json: {"apps": [{"id", "name", "dom": [...], "icon"?}]}
+	  plain:           {"app": {id: slug}, "dom": {domain: slug}}
+	"""
+	try:
+		with open(path, encoding='utf-8') as f:
+			cat = json.load(f)
+	except (OSError, ValueError) as e:
+		die('catalogue %s: %s' % (path, e))
+	app, dom, missing = {}, {}, []
+
+	def ok(slug):
+		return isinstance(slug, str) and slug in icons
+
+	apps = cat.get('apps')
+	if isinstance(apps, list):
+		for a in apps:
+			if not isinstance(a, dict) or not APP_ID_RE.match(str(a.get('id', ''))):
+				continue
+			cand = [a.get('icon'), a['id'], norm(a['id']), norm(a.get('name'))]
+			slug = next((c for c in cand if ok(c)), None)
+			if a.get('icon') and not ok(a.get('icon')):
+				missing.append(a['id'])
+			if not slug:
+				continue
+			app[a['id']] = slug
+			for d in a.get('dom') or []:
+				d = clean_host(str(d))
+				if d:
+					dom[d] = slug
+	for key, out in (('app', app), ('apps', app), ('dom', dom), ('domains', dom)):
+		src = cat.get(key)
+		if not isinstance(src, dict):
+			continue
+		for k, slug in src.items():
+			if not ok(slug):
+				missing.append(k)
+				continue
+			if out is dom:
+				k = clean_host(k)
+				if not k:
+					continue
+			elif not APP_ID_RE.match(k):
+				continue
+			out[k] = slug
+	if missing:
+		sys.stderr.write('icons-build: catalogue entries without an icon: %s\n'
+			% ', '.join(sorted(set(missing))))
+	return app, dom
+
+
+def dumps(obj):
+	return (json.dumps(obj, sort_keys=True, separators=(',', ':'),
+		ensure_ascii=False) + '\n').encode('utf-8')
+
+
+def gz(data):
+	buf = io.BytesIO()
+	with gzip.GzipFile(filename='', mode='wb', fileobj=buf, compresslevel=9,
+			mtime=0) as g:
+		g.write(data)
+	return buf.getvalue()
+
+
+def licence_text(release, sha256, meta):
+	lines = [
+		'Brand icons in this directory',
+		'=============================',
+		'',
+		'Source:  Simple Icons %s (npm package simple-icons@%s)' % (release, release),
+		'         https://simpleicons.org/',
+		'         %s/-/simple-icons-%s.tgz' % (REGISTRY, release),
+		'SHA-256: %s' % sha256,
+		'',
+		'The Simple Icons data and SVG paths are released under CC0 1.0',
+		'Universal (public domain dedication),',
+		'https://creativecommons.org/publicdomain/zero/1.0/, except the icons',
+		'listed below, whose SVG the Simple Icons data marks with its own',
+		'licence. The JSON files here repackage that data unchanged:',
+		'{ slug: [brand hex colour, SVG path] }; map.json is derived from it.',
+		'',
+		'Trademark note: the logos and names are trademarks of their',
+		'respective owners. Their use here identifies the services a device',
+		'talks to on a personal network dashboard and implies no endorsement',
+		'or affiliation. See the Simple Icons legal disclaimer:',
+		'https://github.com/simple-icons/simple-icons/blob/develop/DISCLAIMER.md',
+		'',
+		'Icons with their own licence (slug, title, licence, source)',
+		'-----------------------------------------------------------',
+	]
+	n = 0
+	for slug in sorted(meta):
+		lic = meta[slug].get('license')
+		if not isinstance(lic, dict):
+			continue
+		n += 1
+		t = lic.get('type', '?')
+		if lic.get('url'):
+			t += ' <%s>' % lic['url']
+		lines.append('%s  "%s"  %s  %s' % (slug, meta[slug].get('title', ''), t,
+			meta[slug].get('source', '')))
+	if not n:
+		lines.append('(none)')
+	return ('\n'.join(lines) + '\n').encode('utf-8')
+
+
+def main():
+	ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
+	ap.add_argument('--release', help='Simple Icons version (default: latest on npm)')
+	ap.add_argument('--tarball', help='local simple-icons .tgz (no network)')
+	ap.add_argument('--out', default=DEFAULT_OUT, help='output directory')
+	ap.add_argument('--catalogue', help='app catalogue JSON (apps.json or {app,dom})')
+	ap.add_argument('--raw', action='store_true',
+		help='also write plain shard JSON (not packaged)')
+	ap.add_argument('--check', action='store_true',
+		help='fail if the installed size exceeds %d bytes' % BUDGET)
+	args = ap.parse_args()
+
+	if args.tarball:
+		with open(args.tarball, 'rb') as f:
+			blob = f.read()
+	else:
+		blob = download(args.release)
+	release, data, svgs = read_tarball(blob)
+	if args.release and args.tarball and release != args.release:
+		die('tarball is %s, not %s' % (release, args.release))
+	icons, meta, skipped = build_icons(data, svgs)
+	if not icons:
+		die('no icons found')
+
+	dom = build_map(meta)
+	app = {}
+	if args.catalogue:
+		app, cdom = load_catalogue(args.catalogue, icons)
+		dom.update(cdom)  # the hand-reviewed catalogue wins
+	# drop entries their parent domain already answers the same way
+	dom = {d: s for d, s in dom.items() if parent_slug(dom, d) != s}
+
+	files = {}
+	for sh in SHARDS:
+		part = {s: v for s, v in icons.items()
+			if (s[0] if s[0].isalpha() else '0') == sh}
+		files['%s.json' % sh] = dumps(part)
+	files['map.json'] = dumps({'v': 1, 'release': release, 'app': app, 'dom': dom})
+	for name in list(files):
+		files[name + '.gz'] = gz(files[name])
+		if name != 'map.json' and not args.raw:
+			del files[name]
+	files['ICONS-LICENSE'] = licence_text(release,
+		hashlib.sha256(blob).hexdigest(), meta)
+
+	os.makedirs(args.out, exist_ok=True)
+	for name in os.listdir(args.out):
+		if re.match(r'^([a-z0]|map)\.json(\.gz)?$', name) and name not in files:
+			os.unlink(os.path.join(args.out, name))
+	for name in sorted(files):
+		with open(os.path.join(args.out, name), 'wb') as f:
+			f.write(files[name])
+
+	raw = sum(len(v) for k, v in files.items() if not k.endswith('.gz'))
+	gzs = sum(len(v) for k, v in files.items() if k.endswith('.gz'))
+	print('simple-icons %s: %d icons, %d skipped, %d domains, %d apps' % (
+		release, len(icons), len(skipped), len(dom), len(app)))
+	print('size: raw %d bytes, gz %d bytes, total %d bytes (budget %d)' % (
+		raw, gzs, raw + gzs, BUDGET))
+	if skipped:
+		print('skipped: %s' % ', '.join(sorted(skipped)[:20]))
+	if args.check and raw + gzs > BUDGET:
+		die('installed size %d exceeds budget %d' % (raw + gzs, BUDGET))
+
+
+if __name__ == '__main__':
+	main()

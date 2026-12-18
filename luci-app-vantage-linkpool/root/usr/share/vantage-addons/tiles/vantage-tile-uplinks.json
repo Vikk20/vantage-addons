@@ -1,0 +1,10 @@
+{
+	"vantage-tile-uplinks": {
+		"description": "Vantage dashboard: the Uplinks tile (vantage.tile.uplinks status: linkpool multi-uplink state, combined rate, and each line's role, share and health). Read-only. Not part of the dashboard's own group: grant it with luci-app-vantage to a login that may see the uplinks tile too",
+		"read": {
+			"ubus": {
+				"vantage.tile.uplinks": [ "status" ]
+			}
+		}
+	}
+}

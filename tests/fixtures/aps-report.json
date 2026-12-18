@@ -1,0 +1,6 @@
+{ "aps": [
+  { "id": "0123456789abcdef", "name": "ap-hall", "addr": "192.0.2.10", "state": "ok", "report": {
+    "ssids": [ { "ifname": "phy1-ap0", "ssid": "Harbor-5G", "band": "5g" } ],
+    "stations": [ { "mac": "02:00:5e:20:00:01", "ifname": "phy1-ap0", "signal": -52 } ] } },
+  { "id": "fedcba9876543210", "name": "ap-loft", "addr": "198.51.100.12", "state": "offline", "report": null }
+] }

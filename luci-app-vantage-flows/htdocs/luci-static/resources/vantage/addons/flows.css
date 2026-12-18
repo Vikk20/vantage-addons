@@ -1,0 +1,127 @@
+/* luci-app-vantage-flows styles: --vt-* custom properties with fallbacks,
+   rem lengths, scoped under .vx-app. */
+
+.vx-app .vx-flows-bar {
+	display: flex; flex-wrap: wrap; align-items: center; gap: var(--vt-sp-2, .5rem) var(--vt-sp-3, .75rem);
+}
+
+.vx-app .vx-flows-list { display: flex; flex-direction: column; gap: var(--vt-gap, 1rem); }
+.vx-app .vx-flows-row {
+	display: grid; grid-template-columns: minmax(12rem, 1.4fr) minmax(12rem, 1.6fr) auto;
+	gap: var(--vt-sp-2, .5rem) var(--vt-sp-4, 1rem); align-items: center;
+}
+.vx-app .vx-flows-dev { display: flex; flex-direction: column; gap: var(--vt-sp-1, .25rem); min-width: 0; }
+.vx-app .vx-flows-dev .vx-devname { flex-wrap: wrap; gap: var(--vt-sp-1, .25rem) var(--vt-sp-1-5, .375rem); }
+.vx-app .vx-flows-dev .vx-devname .vx-tag { margin-left: 0; }
+.vx-app .vx-flows-check {
+	display: inline-flex; align-items: center; gap: var(--vt-sp-1-5, .375rem);
+	font-size: var(--vt-fs-base, .8125rem); color: var(--vt-text-2, #555); cursor: pointer; white-space: nowrap;
+}
+.vx-app .vx-flows-summary { display: flex; flex-direction: column; gap: var(--vt-sp-2, .5rem); }
+.vx-app .vx-flows-meta {
+	display: flex; flex-wrap: wrap; gap: var(--vt-sp-1, .25rem) var(--vt-sp-2, .5rem); align-items: center;
+	font-size: var(--vt-fs-sm, .75rem); color: var(--vt-text-3, #666);
+}
+.vx-app .vx-flows-act { display: flex; flex-direction: column; gap: var(--vt-sp-1-5, .375rem); min-width: 0; }
+.vx-app .vx-flows-sentence { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vt-sp-1-5, .375rem); font-weight: var(--vt-fw-medium, 500); }
+.vx-app .vx-flows-chips { display: flex; flex-wrap: wrap; gap: var(--vt-sp-1-5, .375rem); align-items: center; }
+.vx-app .vx-flows-rates {
+	text-align: right; font-variant-numeric: tabular-nums; font-weight: var(--vt-fw-medium, 500);
+	display: flex; flex-direction: column; gap: var(--vt-sp-0-5, .125rem); white-space: nowrap;
+}
+.vx-app .vx-flows-count { font-size: var(--vt-fs-sm, .75rem); color: var(--vt-text-3, #666); font-weight: var(--vt-fw-regular, 400); }
+
+/* App chip & icons */
+.vx-app .vx-app-chip {
+	display: inline-flex; align-items: center; gap: var(--vt-sp-1-5, .375rem);
+	padding: var(--vt-sp-0-5, .125rem) var(--vt-sp-2, .5rem) var(--vt-sp-0-5, .125rem) var(--vt-sp-1, .25rem);
+	border-radius: var(--vt-r-ctl, .375rem);
+	background: var(--vt-surface-2, #f3f4f6); border: 1px solid var(--vt-line, #e5e7eb);
+	font-size: var(--vt-fs-sm, .75rem); line-height: 1.2; max-width: 100%;
+}
+.vx-app .vx-app-chip.vx-chip-contrast-dark { background: var(--vt-surface-3, #1f2937); color: var(--vt-text, #f9fafb); border-color: var(--vt-line-2, #374151); }
+.vx-app .vx-app-chip.vx-chip-contrast-light { background: var(--vt-surface-2, #f3f4f6); color: var(--vt-text, #111827); border-color: var(--vt-line, #d1d5db); }
+.vx-app .vx-app-icon {
+	display: inline-flex; align-items: center; justify-content: center;
+	width: 1.125rem; height: 1.125rem; border-radius: var(--vt-r-sm, .3125rem); flex: none;
+}
+.vx-app .vx-app-svg { width: .875rem; height: .875rem; display: block; }
+.vx-app .vx-app-icon.vx-app-icon-brand .vx-app-svg { width: .6875rem; height: .6875rem; }
+.vx-app .vx-app-init {
+	display: inline-flex; align-items: center; justify-content: center;
+	width: 1.125rem; height: 1.125rem; border-radius: var(--vt-r-sm, .3125rem);
+	font-size: var(--vt-fs-micro, .5625rem); font-weight: var(--vt-fw-bold, 700);
+	color: color-mix(in oklab, var(--vx-app-hue, var(--vt-accent, #3b82f6)) 85%, var(--vt-text, #111));
+	background: color-mix(in srgb, var(--vx-app-hue, var(--vt-accent, #3b82f6)) 16%, transparent);
+}
+.vx-app .vx-app-init.vx-chart-1 { --vx-app-hue: var(--vt-chart-1, #3b82f6); }
+.vx-app .vx-app-init.vx-chart-2 { --vx-app-hue: var(--vt-chart-2, #10b981); }
+.vx-app .vx-app-init.vx-chart-3 { --vx-app-hue: var(--vt-chart-3, #f59e0b); }
+.vx-app .vx-app-init.vx-chart-4 { --vx-app-hue: var(--vt-chart-4, #8b5cf6); }
+.vx-app .vx-app-init.vx-chart-5 { --vx-app-hue: var(--vt-chart-5, #ef4444); }
+.vx-app .vx-app-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 10rem; }
+.vx-app .vx-app-rate { color: var(--vt-text-3, #666); font-variant-numeric: tabular-nums; }
+.vx-app .vx-chip-contrast-dark .vx-app-rate { color: var(--vt-text-2, #d1d5db); }
+
+/* Call card inside device panel (no nested .vx-card) */
+.vx-app .vx-call-card {
+	padding: var(--vt-sp-3, .75rem) var(--vt-sp-4, 1rem);
+	border-radius: var(--vt-r, .625rem);
+	background: var(--vt-surface-2, #f6f7f9);
+	border: 1px solid var(--vt-line, #e2e5e9);
+	border-left: .25rem solid var(--vt-ok, #10b981);
+	display: flex; flex-direction: column; gap: var(--vt-sp-3, .75rem);
+}
+.vx-app .vx-call-card .vx-card-title { margin: 0; }
+.vx-app .vx-call-split {
+	display: flex; flex-wrap: wrap; gap: var(--vt-sp-2, .5rem) var(--vt-sp-6, 1.5rem);
+	font-size: var(--vt-fs-lg, 1rem); font-weight: var(--vt-fw-semibold, 600); font-variant-numeric: tabular-nums;
+}
+.vx-app .vx-call-paths { margin: 0; padding-left: 1.125rem; list-style: disc; font-size: var(--vt-fs-base, .8125rem); }
+.vx-app .vx-call-hints { margin: 0; display: flex; flex-direction: column; gap: var(--vt-sp-1-5, .375rem); }
+
+/* Live table */
+.vx-app .vx-flows-tr { cursor: pointer; }
+.vx-app .vx-flows-tr:hover td { background: var(--vt-hover, #f6f7f9); }
+.vx-app .vx-flows-tr[aria-expanded="true"] td { background: var(--vt-accent-soft, rgba(53, 99, 233, .12)); }
+.vx-app .vx-flows-tr td.vx-num { white-space: nowrap; }
+.vx-app .vx-flows-detail { padding: var(--vt-sp-2, .5rem) var(--vt-sp-1, .25rem); font-size: var(--vt-fs-sm, .75rem); }
+.vx-app .vx-flows-subip { display: none; font-size: var(--vt-fs-sm, .75rem); color: var(--vt-text-3, #666); }
+
+/* Skeleton loading */
+.vx-app .vx-skel {
+	height: 3.5rem; border-radius: var(--vt-r-lg, .875rem);
+	background: var(--vt-surface-2, #f6f7f9); border: 1px solid var(--vt-line, #e2e5e9);
+}
+
+/* Settings form & device panel */
+.vx-app .vx-radio-row { display: flex; flex-wrap: wrap; gap: var(--vt-sp-2, .5rem) var(--vt-sp-4, 1rem); }
+.vx-app .vx-radio-row label { display: inline-flex; align-items: center; gap: var(--vt-sp-1-5, .375rem); cursor: pointer; }
+.vx-app .vx-flows-panel { display: flex; flex-direction: column; gap: var(--vt-sp-3, .75rem); }
+.vx-app .vx-flows-subsec {
+	padding-top: var(--vt-sp-3, .75rem);
+	border-top: 1px solid var(--vt-line, #e2e5e9);
+	display: flex; flex-direction: column; gap: var(--vt-sp-3, .75rem);
+}
+.vx-app .vx-flows-subsec .vx-card-title { margin: 0; }
+.vx-app .vx-flows-app-row {
+	display: flex; align-items: center; justify-content: space-between; gap: var(--vt-sp-2, .5rem);
+	padding: var(--vt-sp-1, .25rem) 0; border-bottom: 1px solid var(--vt-line, #e2e5e9);
+}
+.vx-app .vx-flows-app-row:last-child { border-bottom: 0; }
+
+@media (max-width: 48rem) {
+	.vx-app .vx-flows-row { grid-template-columns: 1fr; }
+	.vx-app .vx-flows-rates { text-align: left; flex-direction: row; flex-wrap: wrap; gap: var(--vt-sp-2, .5rem) var(--vt-sp-4, 1rem); }
+	.vx-app .vx-flows-subip { display: block; }
+}
+
+/* Using now: one tile, a row per device, as the dashboard's clients */
+.vx-app .vx-flows-group { padding-top: var(--vt-sp-1, .25rem); padding-bottom: var(--vt-sp-1, .25rem); }
+.vx-app .vx-flows-item { padding: var(--vt-sp-3, .75rem) 0; }
+.vx-app .vx-flows-item + .vx-flows-item { box-shadow: inset 0 1px 0 var(--vt-line, #eee); }
+.vx-app .vx-flows-who { display: flex; align-items: center; gap: var(--vt-sp-3, .75rem); min-width: 0; }
+.vx-app .vx-flows-dev .vx-dev { font-weight: var(--vt-fw-semibold, 600); }
+
+/* device panel: the device's traffic now and whose count it is */
+.vx-app .vx-flows-traffic { font-variant-numeric: tabular-nums; margin: var(--vt-sp-1, .25rem) 0; }

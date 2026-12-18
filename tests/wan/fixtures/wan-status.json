@@ -1,0 +1,18 @@
+{
+	"up": true,
+	"pending": false,
+	"available": true,
+	"autostart": true,
+	"dynamic": false,
+	"uptime": 86400,
+	"l3_device": "wan",
+	"proto": "dhcp",
+	"device": "wan",
+	"ipv4-address": [
+		{ "address": "203.0.113.2", "mask": 24 }
+	],
+	"ipv6-address": [],
+	"route": [
+		{ "target": "0.0.0.0", "mask": 0, "nexthop": "203.0.113.1", "source": "203.0.113.2/32" }
+	]
+}

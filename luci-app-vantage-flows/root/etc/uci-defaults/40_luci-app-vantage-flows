@@ -1,0 +1,23 @@
+#!/bin/sh
+uci -q get vantage_addons.flows >/dev/null || {
+	uci set vantage_addons.flows='flows'
+	uci set vantage_addons.flows.enabled='1'
+	uci set vantage_addons.flows.dns_source='none'
+	uci set vantage_addons.flows.adguard_url=''
+	uci set vantage_addons.flows.adguard_user=''
+	uci set vantage_addons.flows.adguard_poll='10'
+	uci set vantage_addons.flows.table_idle='60'
+	uci set vantage_addons.flows.table_view='3'
+	uci set vantage_addons.flows.max_entries='20000'
+	uci set vantage_addons.flows.read_budget_ms='400'
+	uci set vantage_addons.flows.events='1'
+	uci set vantage_addons.flows.keep_minutes='30'
+	uci set vantage_addons.flows.include_router='0'
+	uci set vantage_addons.flows.tile='1'
+	uci set vantage_addons.flows.logo_colour='brand'
+	uci set vantage_addons.flows.favicons='server'
+	uci commit vantage_addons
+}
+
+[ -x /etc/init.d/vantage-netd ] && /etc/init.d/vantage-netd enable >/dev/null 2>&1
+exit 0

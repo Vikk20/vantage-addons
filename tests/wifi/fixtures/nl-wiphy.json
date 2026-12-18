@@ -1,0 +1,44 @@
+[
+	{
+		"wiphy": 0,
+		"wiphy_bands": [
+			{
+				"freqs": [
+					{ "freq": 2412 },
+					{ "freq": 2417 },
+					{ "freq": 2422 },
+					{ "freq": 2427 },
+					{ "freq": 2432 },
+					{ "freq": 2437 },
+					{ "freq": 2442 },
+					{ "freq": 2447 },
+					{ "freq": 2452 },
+					{ "freq": 2457 },
+					{ "freq": 2462 },
+					{ "freq": 2467 },
+					{ "freq": 2472 },
+					{ "freq": 2484, "disabled": true }
+				]
+			}
+		]
+	},
+	{
+		"wiphy": 1,
+		"wiphy_bands": [
+			{
+				"freqs": [
+					{ "freq": 5180 },
+					{ "freq": 5200 },
+					{ "freq": 5220 },
+					{ "freq": 5240 },
+					{ "freq": 5260, "radar": true },
+					{ "freq": 5500, "radar": true },
+					{ "freq": 5745 },
+					{ "freq": 5765 },
+					{ "freq": 5785 },
+					{ "freq": 5805 }
+				]
+			}
+		]
+	}
+]

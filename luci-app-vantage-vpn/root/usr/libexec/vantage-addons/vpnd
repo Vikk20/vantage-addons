@@ -1,0 +1,31 @@
+#!/usr/bin/ucode -S
+// luci-app-vantage-vpn: the vantage-vpnd service, run by
+// /etc/init.d/vantage-vpnd (procd) as root, procd's default: root may
+// publish its ubus objects without a rule of ubusd's. All of it is in
+// vantage.addons.vpn.daemon; this file only hands it the real modules.
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+'use strict';
+
+import * as uloop from 'uloop';
+import * as ubusmod from 'ubus';
+import * as uci from 'uci';
+import * as rtnl from 'rtnl';
+import * as socket from 'socket';
+import { start } from 'vantage.addons.vpn.daemon';
+
+uloop.init();
+
+let conn = ubusmod.connect();
+if (!conn)
+	exit(1);
+
+start({
+	ubus: conn,
+	uloop,
+	uci: () => uci.cursor(),
+	rtnl,
+	socket
+});
+
+uloop.run();

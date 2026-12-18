@@ -1,0 +1,21 @@
+#!/bin/sh
+# Ensure default vantage_addons.actions settings exist without overwriting
+# user-configured options, and enable the vantage-block init service.
+
+touch /etc/config/vantage_addons
+
+if [ -z "$(uci -q get vantage_addons.actions)" ]; then
+	uci set vantage_addons.actions=actions
+fi
+[ -n "$(uci -q get vantage_addons.actions.capture_max_mb)" ] || uci set vantage_addons.actions.capture_max_mb='16'
+[ -n "$(uci -q get vantage_addons.actions.capture_per_hour)" ] || uci set vantage_addons.actions.capture_per_hour='6'
+[ -n "$(uci -q get vantage_addons.actions.capture_keep_min)" ] || uci set vantage_addons.actions.capture_keep_min='10'
+[ -n "$(uci -q get vantage_addons.actions.flush_conntrack)" ] || uci set vantage_addons.actions.flush_conntrack='1'
+uci commit vantage_addons
+
+/etc/init.d/vantage-block enable 2>/dev/null || true
+if [ -z "${IPKG_INSTROOT}" ]; then
+	/etc/init.d/vantage-block start 2>/dev/null || true
+fi
+
+exit 0

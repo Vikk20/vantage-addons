@@ -1,0 +1,174 @@
+/* luci-app-vantage-roam: Roaming page and device panel styles.
+   Uses only --vt-* tokens with fallbacks; scoped under .vx-app. */
+
+.vx-app .vx-roam-unit-meta {
+	margin-left: auto;
+}
+
+.vx-app.vx-roam .vx-stats {
+	grid-template-columns: repeat(auto-fit, minmax(8.75rem, 1fr));
+}
+
+.vx-app .vx-roam-act-col {
+	text-align: right;
+}
+
+.vx-app .vx-roam-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--vt-sp-2, .5rem) var(--vt-sp-3, .75rem);
+	align-items: center;
+}
+.vx-app .vx-roam-toolbar :is(select, input[type="text"], input[type="search"]) {
+	width: auto;
+	max-width: 18rem;
+	flex: 0 1 auto;
+}
+.vx-app .vx-roam-toolbar label {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--vt-sp-1-5, .375rem);
+	white-space: nowrap;
+}
+
+.vx-app .vx-roam-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: var(--vt-sp-2, .5rem);
+}
+
+.vx-app .vx-roam-item {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: var(--vt-sp-1-5, .375rem) var(--vt-sp-3, .75rem);
+	padding: var(--vt-sp-2, .5rem) var(--vt-sp-3, .75rem);
+	border-radius: var(--vt-r, .625rem);
+	background: var(--vt-surface-2, #f6f7f9);
+	font-size: var(--vt-fs-base, .8125rem);
+}
+.vx-app .vx-roam-item-main {
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: var(--vt-sp-1, .25rem);
+}
+.vx-app .vx-roam-who {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--vt-sp-2, .5rem);
+	min-width: 0;
+}
+
+.vx-app .vx-roam-note {
+	font-size: var(--vt-fs-sm, .75rem);
+	color: var(--vt-warn-text, var(--vt-text-2, #555));
+}
+
+.vx-app .vx-panel-roam .vx-roam-item {
+	display: grid;
+	grid-template-columns: max-content minmax(0, 1fr);
+	align-items: baseline;
+	justify-content: stretch;
+	gap: var(--vt-sp-1-5, .375rem) var(--vt-sp-3, .75rem);
+}
+
+.vx-app .vx-roam-lanes-wrap {
+	display: flex;
+	flex-direction: column;
+	gap: var(--vt-sp-1-5, .375rem);
+}
+
+.vx-app .vx-roam-lanes-grid {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: var(--vt-sp-1-5, .375rem) var(--vt-sp-2, .5rem);
+	align-items: stretch;
+}
+
+.vx-app .vx-roam-lane-labels {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-around;
+	font-size: var(--vt-fs-sm, .75rem);
+	color: var(--vt-text-2, #555);
+}
+
+.vx-app .vx-roam-lanes-svg {
+	display: block;
+	width: 100%;
+	min-height: 4rem;
+	overflow: visible;
+}
+
+.vx-app .vx-roam-lane-bg {
+	fill: var(--vt-surface-2, #f6f7f9);
+}
+
+.vx-app .vx-roam-lane-bar {
+	fill: var(--vt-chart-1, #6f9c00);
+	opacity: .8;
+}
+
+.vx-app .vx-roam-lane-conn {
+	stroke: var(--vt-chart-3, #e0632f);
+	stroke-width: 2;
+	fill: none;
+	vector-effect: non-scaling-stroke;
+}
+
+.vx-app .vx-roam-lane-conn-nudge {
+	stroke: var(--vt-chart-5, #8b5cf6);
+}
+
+.vx-app .vx-roam-lane-nudge {
+	fill: var(--vt-chart-4, #0f9fb0);
+	stroke: var(--vt-surface, #fff);
+	stroke-width: 1;
+}
+
+.vx-app .vx-roam-axis {
+	grid-column: 2;
+	display: flex;
+	justify-content: space-between;
+	font-size: var(--vt-fs-micro, .65625rem);
+	color: var(--vt-text-3, #666);
+}
+
+.vx-app .vx-roam-pair-box {
+	display: flex;
+	flex-direction: column;
+	gap: var(--vt-sp-3, .75rem);
+	padding-top: var(--vt-sp-3, .75rem);
+	border-top: 1px solid var(--vt-line, #e2e5e9);
+}
+
+.vx-app .vx-roam-pair-sec {
+	display: flex;
+	flex-direction: column;
+	gap: var(--vt-sp-2, .5rem);
+}
+
+.vx-app .vx-roam-pair-lbl {
+	font-size: var(--vt-fs-sm, .75rem);
+	font-weight: var(--vt-fw-semibold, 600);
+	color: var(--vt-text-2, #555);
+}
+
+.vx-app .vx-roam-pair-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--vt-sp-2, .5rem);
+	align-items: center;
+}
+
+.vx-app .vx-roam-pair-row input[type="text"] {
+	flex: 0 1 24rem;
+	min-width: 12rem;
+	max-width: 100%;
+}

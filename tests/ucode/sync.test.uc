@@ -1,0 +1,117 @@
+'use strict';
+import * as t from 't';
+import * as sync from 'vantage.addons.sync';
+
+// io double: a clock, outbox mtimes, a queue of transfers to answer by hand
+let clock = 1000, mtimes = {}, runs = [], pulled = [], saved = null, on_pull = null;
+let io = {
+	now: () => clock,
+	mtime: (b) => mtimes[b],
+	run: (verb, blob, done) => push(runs, { verb, blob, done }),
+	pulled: (b) => { push(pulled, b); on_pull?.(b); },
+	save: (st) => saved = st
+};
+function answer(res) {
+	let r = shift(runs);
+	r.done(res);
+	return r;
+}
+
+let s = sync.create({ enabled: true, interval: 1800, blobs: [ 'perf-24h', 'wifi-rooms' ] }, io);
+sync.boot(s);
+mtimes['perf-24h'] = 990;
+t.ok(sync.tick(s), 'starts a transfer');
+t.eq([ runs[0].verb, runs[0].blob ], [ 'get', 'perf-24h' ], 'pulls first');
+t.ok(!sync.tick(s), 'one at a time');
+
+// the server is down: the pull is retried, and the push held back
+let r = answer({ error: 'connect' });
+t.eq([ runs[0].verb, runs[0].blob ], [ 'get', 'wifi-rooms' ], 'next pull');
+answer({ error: 'connect' });
+t.eq(length(runs), 0, 'no push while pulls are pending');
+t.eq(sync.status(s).blobs['perf-24h'], { error: 'connect', pending: true }, 'status says pending');
+clock += 29;
+t.ok(!sync.tick(s), 'retry not before 30 s');
+clock += 1;
+sync.tick(s);
+t.eq(runs[0].verb, 'get', 'retry is a pull, still no push');
+answer({ error: 'timeout' });
+t.eq(runs[0].blob, 'wifi-rooms', 'other blob retried in turn');
+answer({ error: 'timeout' });
+t.eq(length(runs), 0, 'nothing else to do');
+clock += 60;
+sync.tick(s);
+// the server is back: the pull succeeds, merges, and releases the push
+on_pull = (b) => { mtimes[b] = 1100; };
+answer({ ok: true });
+on_pull = null;
+t.eq(pulled, [ 'perf-24h' ], 'pulled event');
+t.eq([ runs[0].verb, runs[0].blob ], [ 'get', 'wifi-rooms' ], 'other pull still first');
+answer({ error: 'missing' });
+t.eq([ runs[0].verb, runs[0].blob ], [ 'put', 'perf-24h' ], 'push released after the pull');
+answer({ ok: true, gen: 7, size: 321 });
+t.eq(sync.status(s).blobs['perf-24h'].size, 321, 'pushed size');
+t.ok(!sync.tick(s), 'unchanged blob not pushed again');
+mtimes['perf-24h'] = 1200;
+t.ok(!sync.tick(s), 'changed, but within the interval');
+sync.push_now(s, 'perf-24h');
+t.ok(sync.tick(s), 'push now');
+answer({ error: 'quota' });
+t.ok(!sync.tick(s), 'quota: this version skipped');
+mtimes['perf-24h'] = 1300;
+sync.push_now(s);
+sync.tick(s);
+answer({ error: 'connect' });
+t.ok(!sync.tick(s), 'push backoff');
+clock += 61;
+t.ok(sync.tick(s), 'retried after 60 s');
+answer({ ok: true });
+t.eq(saved.blobs['perf-24h'].pushed_mtime, 1300, 'state saved');
+
+// a pull that never succeeds is given up after 2 h; pushes then go ahead
+let s2 = sync.create({ enabled: true, interval: 60, blobs: [ 'roam-log' ] }, io);
+mtimes['roam-log'] = 5;
+sync.boot(s2);
+for (let i = 0; i < 40; i++) {
+	clock += 600;
+	if (sync.tick(s2))
+		answer({ error: 'connect' });
+}
+t.eq(s2.b['roam-log'].pull, 'failed', 'pull given up');
+t.ok(length(runs) == 0 || runs[0].verb == 'put', 'pushes allowed after giving up');
+
+// disabled: nothing at all; enabling pulls first
+let s3 = sync.create({ enabled: false, blobs: [ 'sqm-tests' ] }, io);
+sync.boot(s3);
+t.ok(!sync.tick(s3), 'disabled does nothing');
+sync.configure(s3, { enabled: true, blobs: [ 'sqm-tests' ] });
+runs = [];
+sync.tick(s3);
+t.eq(runs[0].verb, 'get', 'enabled later: pull first');
+t.eq(sync.status(s3).enabled, true, 'status');
+
+// an outbox copy written before the pull and not rewritten by the merge
+// (or rewritten later, by another process) is never pushed
+{
+	let m2 = {}, r2 = [];
+	let s2 = sync.create({ enabled: true, interval: 1800, blobs: [ 'geo-days' ] }, {
+		now: () => clock, mtime: (b) => m2[b], save: () => null, pulled: () => null,
+		run: (verb, blob, done) => push(r2, { verb, blob, done })
+	});
+	sync.boot(s2);
+	m2['geo-days'] = '500.1';
+	sync.tick(s2);
+	shift(r2).done({ ok: true });
+	t.eq(length(r2), 0, 'stale pre-pull outbox not pushed');
+	t.ok(!sync.tick(s2), 'still not pushed');
+	m2['geo-days'] = '500.2';
+	t.ok(sync.tick(s2), 'merged copy (same second, new inode) pushed');
+	t.eq([ r2[0].verb, r2[0].blob ], [ 'put', 'geo-days' ], 'put');
+	shift(r2).done({ ok: true });
+	// a push made outside tick is booked
+	m2['geo-days'] = '600.3';
+	sync.pushed(s2, 'geo-days', '600.3', { ok: true, gen: 9 });
+	t.eq(sync.owed(s2), [], 'nothing owed after a booked push');
+}
+
+t.done();

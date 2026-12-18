@@ -1,0 +1,58 @@
+#!/usr/bin/ucode -S
+// luci-app-vantage-actions: executable rpcd plugin (luci.vantage.actions).
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+'use strict';
+
+import { stdin } from 'fs';
+import * as ubusmod from 'ubus';
+import * as uci from 'uci';
+import { create } from 'vantage.actions';
+
+const SCHEMA = {
+	caps: {},
+	blocked: {},
+	block: { mac: 'string', note: 'string' },
+	unblock: { mac: 'string' },
+	reapply: {},
+	capture_start: { mac: 'string', seconds: 30 },
+	capture_status: { id: 'string' },
+	capture_stop: { id: 'string' },
+	capture_discard: { id: 'string' },
+	dhcp_name_get: { mac: 'string' },
+	dhcp_name_set: { mac: 'string', name: 'string', ip: 'string' },
+	dhcp_name_clear: { mac: 'string' }
+};
+
+function read_args() {
+	let raw = stdin.read(4096);
+	if (type(raw) != 'string' || !length(trim(raw)))
+		return {};
+	try {
+		let obj = json(raw);
+		return (type(obj) == 'object') ? obj : {};
+	} catch (e) {
+		return {};
+	}
+}
+
+if (ARGV[0] == 'list') {
+	printf('%J\n', SCHEMA);
+	exit(0);
+}
+
+if (ARGV[0] == 'call' && type(ARGV[1]) == 'string' && exists(SCHEMA, ARGV[1])) {
+	let conn = ubusmod.connect();
+	let api = create({
+		ubus: conn,
+		uci: () => uci.cursor()
+	});
+	let fn = api[ARGV[1]];
+	let res = fn(read_args());
+	if (conn)
+		conn.disconnect();
+	printf('%J\n', res ?? { error: 'invalid' });
+	exit(0);
+}
+
+exit(1);

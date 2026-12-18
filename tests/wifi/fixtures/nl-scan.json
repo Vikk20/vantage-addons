@@ -1,0 +1,54 @@
+{
+	"phy0-ap0": [
+		{
+			"bss": {
+				"bssid": "02:00:5e:00:01:00",
+				"frequency": 2437,
+				"signal_mbm": -3500,
+				"seen_ms_ago": 500,
+				"ies": [ { "type": 0, "data": "Harbor-2G" } ]
+			}
+		},
+		{
+			"bss": {
+				"bssid": "02:00:5e:99:00:01",
+				"frequency": 2437,
+				"signal_mbm": -6100,
+				"seen_ms_ago": 18000,
+				"ies": [ { "type": 0, "data": "Neighbour-One" } ]
+			}
+		},
+		{
+			"bss": {
+				"bssid": "02:00:5e:99:00:02",
+				"frequency": 2437,
+				"signal_mbm": -7300,
+				"seen_ms_ago": 22000,
+				"ies": [ { "type": 0, "data": "" } ]
+			}
+		},
+		{
+			"bss": {
+				"bssid": "02:00:5e:99:00:03",
+				"frequency": 2412,
+				"signal_mbm": -8000,
+				"seen_ms_ago": 30000,
+				"ies": [ { "type": 0, "data": "Neighbour-Ch1" } ]
+			}
+		}
+	],
+	"phy1-ap0": [
+		{
+			"bss": {
+				"bssid": "02:00:5e:99:00:11",
+				"frequency": 5180,
+				"signal_mbm": -6800,
+				"seen_ms_ago": 12000,
+				"ies": [
+					{ "type": 0, "data": "OakNet-5G" },
+					{ "type": 192, "data": "\u0001*\u0000" }
+				]
+			}
+		}
+	]
+}

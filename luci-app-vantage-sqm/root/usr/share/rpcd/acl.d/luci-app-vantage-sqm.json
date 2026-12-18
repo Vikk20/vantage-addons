@@ -1,0 +1,24 @@
+{
+	"luci-app-vantage-sqm": {
+		"description": "Vantage Queue (SQM): view configured shaper rates, live rates, drops, ECN marks, per-tin delays, history and saved latency tests",
+		"read": {
+			"ubus": {
+				"luci.vantage.sqm": [ "status", "now", "history", "tests" ],
+				"luci.vantage.sync": [ "status" ]
+			}
+		}
+	},
+	"luci-app-vantage-sqm-admin": {
+		"description": "Vantage Queue (SQM) admin: run latency-under-load tests (saturates the WAN for ~30 s) and configure test target and URLs",
+		"read": {
+			"ubus": {
+				"luci.vantage.sqm": [ "test_status" ]
+			}
+		},
+		"write": {
+			"ubus": {
+				"luci.vantage.sqm": [ "test_start", "set_test" ]
+			}
+		}
+	}
+}

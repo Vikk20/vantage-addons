@@ -1,0 +1,11 @@
+#!/bin/sh
+uci -q get vantage_addons.wan >/dev/null || {
+	uci set vantage_addons.wan='wan'
+	uci set vantage_addons.wan.enabled='1'
+	uci set vantage_addons.wan.mode='auto'
+	uci set vantage_addons.wan.iface4='wan'
+	uci set vantage_addons.wan.iface6='wan6'
+	uci commit vantage_addons
+}
+
+exit 0

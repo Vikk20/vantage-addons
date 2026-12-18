@@ -1,0 +1,5 @@
+{ "device": { "br-lan": { "leases": [
+  { "duid": "000100012e1b2c3d00005e005301", "iaid": 1, "hostname": "client-01", "ipv6-addr": [ { "address": "2001:db8::21", "preferred-lifetime": 3600, "valid-lifetime": 7200 } ] },
+  { "duid": "0003000100005e005302", "iaid": 2, "hostname": "", "ipv6-addr": [ { "address": "2001:db8::22" } ] },
+  { "duid": "0002000012345678", "iaid": 3, "hostname": "client-99", "ipv6-addr": [ { "address": "2001:db8::99" } ] }
+] } } }

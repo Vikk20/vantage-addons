@@ -1,0 +1,239 @@
+/* luci-app-vantage-wifi: styles scoped under .vx-app using --vt-* tokens. */
+
+.vx-app .vx-wifi-group-head {
+	display: flex; flex-wrap: wrap; align-items: center; gap: var(--vt-sp-2, .5rem) var(--vt-sp-3, .75rem);
+	margin: 0;
+}
+.vx-app .vx-wifi-group-head h3 { margin: 0; font-size: var(--vt-fs-md, .875rem); }
+.vx-app .vx-wifi-badge {
+	display: inline-flex; align-items: center; gap: var(--vt-sp-1, .25rem);
+	height: 1.375rem; padding: 0 var(--vt-sp-2, .5rem); border-radius: 999px; font-size: var(--vt-fs-sm, .75rem);
+	font-weight: var(--vt-fw-medium, 500); background: var(--vt-surface-3, #eee); color: var(--vt-text-2, #555);
+}
+.vx-app .vx-wifi-badge-ok { background: var(--vt-ok-soft, #eaf8ee); color: var(--vt-ok-text, #050); }
+.vx-app .vx-wifi-badge-warn { background: var(--vt-warn-soft, #fff6e0); color: var(--vt-warn-text, #530); }
+.vx-app .vx-wifi-badge-err { background: var(--vt-err-soft, #ffecec); color: var(--vt-err-text, #600); }
+.vx-app .vx-wifi-badge-info { background: var(--vt-info-soft, #eef5ff); color: var(--vt-info-text, #123); }
+
+.vx-app .vx-wifi-v-excellent { color: var(--vt-ok-text, var(--vt-ok, #16a34a)); }
+.vx-app .vx-wifi-v-good { color: var(--vt-info-text, var(--vt-info, #2563eb)); }
+.vx-app .vx-wifi-v-fair { color: var(--vt-warn-text, var(--vt-warn, #d97706)); }
+.vx-app .vx-wifi-v-poor { color: var(--vt-err-text, var(--vt-err, #dc2626)); }
+
+.vx-app .vx-wifi-dot {
+	display: inline-block; width: .4375rem; height: .4375rem; border-radius: 50%;
+	margin-right: var(--vt-sp-1-5, .375rem); vertical-align: middle; background: currentColor;
+}
+
+.vx-app .vx-wifi-radio-card { display: flex; flex-direction: column; container-type: inline-size; }
+.vx-app .vx-wifi-card-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vt-sp-2, .5rem); margin: 0 0 var(--vt-sp-3, .75rem); }
+.vx-app .vx-wifi-card-band { font-weight: var(--vt-fw-semibold, 600); font-size: var(--vt-fs-md, .875rem); }
+.vx-app .vx-wifi-card-ssids { font-size: var(--vt-fs-micro, .65625rem); font-weight: var(--vt-fw-semibold, 600); color: var(--vt-text-2, #555); background: var(--vt-surface-3, #eee); border-radius: 999px; padding: .125rem .5rem; }
+.vx-app .vx-wifi-card-head .vx-wifi-health { margin-left: auto; font-size: var(--vt-fs-sm, .75rem); font-weight: var(--vt-fw-semibold, 600); border-radius: 999px; padding: .1875rem .625rem; white-space: nowrap; }
+.vx-app .vx-wifi-health.is-ok { color: var(--vt-ok-text, #15803d); background: var(--vt-ok-soft, #e7f6ec); }
+.vx-app .vx-wifi-health.is-warn { color: var(--vt-warn-text, #b45309); background: var(--vt-warn-soft, #fff6e0); }
+.vx-app .vx-wifi-health.is-err { color: var(--vt-err-text, #b91c1c); background: var(--vt-err-soft, #fde8e8); }
+
+.vx-app .vx-wifi-stats {
+	display: grid; grid-template-columns: repeat(auto-fit, minmax(4.25rem, 1fr));
+	gap: var(--vt-sp-2-5, .625rem) var(--vt-sp-3, .75rem); margin-bottom: 0;
+}
+.vx-app .vx-wifi-stat-k { color: var(--vt-text-3, #666); font-size: var(--vt-fs-micro, .65625rem); font-weight: var(--vt-fw-semibold, 600); text-transform: uppercase; letter-spacing: .06em; }
+.vx-app .vx-wifi-stat-v { margin-top: 2px; font-size: var(--vt-fs-base, .8125rem); font-weight: var(--vt-fw-semibold, 600); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.vx-app .vx-wifi-stat-sub { color: var(--vt-text-3, #666); font-size: var(--vt-fs-micro, .65625rem); }
+
+.vx-app .vx-wifi-meter {
+	height: .375rem; border-radius: 999px; background: var(--vt-surface-3, #eee);
+	overflow: hidden; margin-top: var(--vt-sp-1, .25rem);
+}
+.vx-app .vx-wifi-meter-fill { height: 100%; border-radius: 999px; background: var(--vt-meter, var(--vt-info, #3b82f6)); }
+
+.vx-app .vx-wifi-strip-wrap, .vx-app .vx-wifi-hist-wrap {
+	margin-top: var(--vt-sp-3, .75rem); padding-top: var(--vt-sp-2, .5rem); border-top: 1px solid var(--vt-line, #eee);
+}
+.vx-app .vx-wifi-cap { font-size: var(--vt-fs-sm, .75rem); color: var(--vt-text-2, #555); margin-bottom: var(--vt-sp-1-5, .375rem); }
+.vx-app .vx-wifi-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.vx-app .vx-wifi-strip-zone { fill: var(--vt-warn-soft, #fff6e0); opacity: .75; }
+.vx-app .vx-wifi-strip-axis { stroke: var(--vt-line, #ccc); stroke-width: 1; }
+.vx-app .vx-wifi-strip-label { fill: var(--vt-text-3, #777); font-size: .6875rem; }
+.vx-app .vx-wifi-strip-dot { stroke: var(--vt-surface, #fff); stroke-width: 1.5; cursor: pointer; }
+.vx-app .vx-wifi-dot-excellent { fill: var(--vt-ok, #16a34a); }
+.vx-app .vx-wifi-dot-good { fill: var(--vt-info, #2563eb); }
+.vx-app .vx-wifi-dot-fair { fill: var(--vt-warn, #d97706); }
+.vx-app .vx-wifi-dot-poor { fill: var(--vt-err, #dc2626); }
+
+.vx-app .vx-wifi-hist {
+	display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--vt-sp-1, .25rem);
+	align-items: end;
+}
+.vx-app .vx-wifi-hist-col { display: flex; flex-direction: column; align-items: center; gap: var(--vt-sp-1, .25rem); }
+.vx-app .vx-wifi-hist-dots {
+	display: flex; flex-wrap: wrap-reverse; justify-content: center; gap: .1875rem;
+	min-height: 1.5rem; align-items: flex-end;
+}
+.vx-app .vx-wifi-hist-dot {
+	width: .5rem; height: .5rem; border-radius: 50%;
+	background: var(--vt-chart-1, #3b82f6);
+}
+.vx-app .vx-wifi-hist-dot.vx-wifi-hist-warn { background: var(--vt-warn, #d97706); }
+.vx-app .vx-wifi-hist-lbl { font-size: .6875rem; color: var(--vt-text-3, #777); }
+
+.vx-app .vx-wifi-filters {
+	display: flex; flex-wrap: wrap; gap: var(--vt-sp-2, .5rem) var(--vt-sp-3, .75rem); align-items: center;
+}
+.vx-app .vx-wifi-filters select { width: auto; max-width: 18rem; flex: 0 1 auto; }
+.vx-app .vx-wifi-filter-chk {
+	display: inline-flex; align-items: center; gap: var(--vt-sp-2, .5rem); cursor: pointer;
+	color: var(--vt-text-2, #555);
+}
+.vx-app .vx-wifi-devbar {
+	display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--vt-sp-2, .5rem) var(--vt-sp-3, .75rem);
+}
+.vx-app.vx-wifi .vx-table :is(th, td) { padding: var(--vt-sp-2, .5rem) var(--vt-sp-1-5, .375rem); }
+.vx-app.vx-wifi .vx-th-btn { padding: var(--vt-sp-2, .5rem) var(--vt-sp-1-5, .375rem); }
+.vx-app .vx-wifi-nowrap { white-space: nowrap; }
+.vx-app .vx-wifi-sigbar {
+	display: inline-block; width: 2.5rem; height: .375rem; border-radius: 999px;
+	background: var(--vt-surface-3, #eee); vertical-align: middle; margin-right: var(--vt-sp-1-5, .375rem); overflow: hidden;
+}
+.vx-app .vx-wifi-sigbar-fill { display: block; height: 100%; border-radius: 999px; background: currentColor; }
+
+.vx-app .vx-wifi-ch-axis {
+	display: flex; flex-direction: column; gap: var(--vt-sp-3, .75rem);
+}
+.vx-app .vx-wifi-ch-track { fill: var(--vt-surface-2, #f6f6f6); stroke: var(--vt-line, #ddd); }
+.vx-app .vx-wifi-ch-own {
+	fill: color-mix(in srgb, var(--vx-band-col, var(--vt-info, #3b82f6)) 16%, transparent);
+	stroke: color-mix(in srgb, var(--vx-band-col, var(--vt-info, #3b82f6)) 78%, var(--vt-text, #fff));
+	stroke-width: 1.5;
+}
+.vx-app .vx-wifi-ch-ap {
+	fill: color-mix(in srgb, var(--vx-band-col, var(--vt-b6, #0284c7)) 12%, transparent);
+	stroke: color-mix(in srgb, var(--vx-band-col, var(--vt-b6, #0284c7)) 75%, var(--vt-text, #fff));
+	stroke-width: 1.5;
+}
+.vx-app .vx-wifi-ch-dashed { stroke-dasharray: 4 3; }
+.vx-app .vx-wifi-ch-pri { fill: var(--vx-band-col, var(--vt-info, #3b82f6)); opacity: .24; }
+.vx-app .vx-wifi-ch-lbl { fill: var(--vt-text, #111); font-size: .6875rem; font-weight: var(--vt-fw-medium, 500); }
+.vx-app .vx-wifi-ch-dfs { fill: var(--vt-warn-text, var(--vt-warn, #d97706)); font-size: .625rem; }
+.vx-app .vx-wifi-ch-nb-badge { fill: var(--vt-surface-3, #e5e7eb); }
+.vx-app .vx-wifi-ch-nb-txt { fill: var(--vt-text-2, #444); font-size: .625rem; font-weight: var(--vt-fw-semibold, 600); }
+
+.vx-app .vx-walk-head-right { margin-left: auto; }
+.vx-app .vx-walk-dev { display: inline-flex; align-items: center; gap: var(--vt-sp-2, .5rem); flex-wrap: wrap; }
+.vx-app .vx-walk-gauge {
+	display: flex; flex-wrap: wrap; align-items: center; gap: var(--vt-sp-3, .75rem) var(--vt-sp-6, 1.5rem);
+}
+.vx-app .vx-walk-big { font-size: var(--vt-fs-2xl, 1.5rem); font-weight: var(--vt-fw-bold, 700); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.vx-app .vx-walk-chips { display: flex; flex-wrap: wrap; gap: var(--vt-sp-2, .5rem); align-items: center; }
+.vx-app .vx-walk-chip {
+	display: inline-flex; align-items: center; gap: var(--vt-sp-1-5, .375rem);
+	height: var(--vt-ctl, 2rem); padding: 0 var(--vt-sp-3, .75rem);
+	border-radius: 999px; border: 1px solid var(--vt-line, #ddd);
+	background: var(--vt-surface-2, #f6f6f6); color: var(--vt-text-2, #555); cursor: pointer;
+	font-size: var(--vt-fs-base, .8125rem); font-weight: var(--vt-fw-medium, 500);
+}
+.vx-app .vx-walk-chip:hover { color: var(--vt-text, #111); border-color: var(--vt-line-2, #ccc); }
+.vx-app .vx-walk-chip-active {
+	background: var(--vt-seg-on, var(--vt-surface-3, #fff)); color: var(--vt-accent-text, #111);
+	font-weight: var(--vt-fw-semibold, 600); border-color: transparent;
+	box-shadow: var(--vt-seg-on-ring, inset 0 0 0 1px var(--vt-accent-line, #888));
+	padding-right: var(--vt-sp-1-5, .375rem);
+}
+.vt-app.vx-app .vx-walk-chip :is(.btn, .cbi-button) {
+	height: 1.375rem; padding: 0 var(--vt-sp-1-5, .375rem); font-size: var(--vt-fs-sm, .75rem);
+	border-radius: 999px; border: 0; background: transparent; color: var(--vt-text-2, #555);
+}
+.vt-app.vx-app .vx-walk-chip :is(.btn, .cbi-button):hover {
+	background: var(--vt-hover, #eee); color: var(--vt-text, #111);
+}
+.vx-app .vx-walk-chips > :is(.btn, .cbi-button) { border-radius: 999px; }
+.vx-app .vx-walk-zone-poor { fill: var(--vt-err-soft, #ffecec); }
+.vx-app .vx-walk-zone-fair { fill: var(--vt-warn-soft, #fff6e0); }
+.vx-app .vx-walk-zone-good { fill: var(--vt-info-soft, #eef5ff); }
+.vx-app .vx-walk-zone-exc { fill: var(--vt-ok-soft, #eaf8ee); }
+.vx-app .vx-walk-needle { stroke: var(--vt-text, #111); stroke-width: 2.5; stroke-linecap: round; }
+.vx-app .vx-walk-tick { stroke: var(--vt-info, #3b82f6); stroke-width: 2; stroke-linecap: round; }
+.vx-app .vx-walk-thresh { stroke: var(--vt-text-3, #777); stroke-dasharray: 4 3; stroke-width: 1; }
+
+.vx-app .vx-wifi-bar-2g, .vx-app .vx-wifi-tl-2g { fill: var(--vt-b2, var(--vt-chart-2, #2a78d6)); stroke: var(--vt-b2, var(--vt-chart-2, #2a78d6)); }
+.vx-app .vx-wifi-bar-5g, .vx-app .vx-wifi-tl-5g { fill: var(--vt-b5, var(--vt-chart-3, #e0632f)); stroke: var(--vt-b5, var(--vt-chart-3, #e0632f)); }
+.vx-app .vx-wifi-bar-6g, .vx-app .vx-wifi-tl-6g { fill: var(--vt-b6, var(--vt-chart-4, #0f9fb0)); stroke: var(--vt-b6, var(--vt-chart-4, #0f9fb0)); }
+.vx-app .vx-wifi-bar-2g, .vx-app .vx-wifi-bar-5g, .vx-app .vx-wifi-bar-6g { stroke: none; opacity: .88; }
+.vx-app .vx-wifi-tl-2g, .vx-app .vx-wifi-tl-5g, .vx-app .vx-wifi-tl-6g { fill: none; }
+.vx-app .vx-chart-dot.vx-wifi-tl-2g, .vx-app .vx-chart-dot.vx-wifi-tl-5g, .vx-app .vx-chart-dot.vx-wifi-tl-6g { fill: currentColor; stroke: none; }
+
+.vx-app .vx-wifi-legend {
+	display: flex; flex-wrap: wrap; align-items: center; gap: var(--vt-sp-3, .75rem);
+	font-size: var(--vt-fs-sm, .75rem); color: var(--vt-text-2, #555);
+}
+.vx-app .vx-wifi-leg-item { display: inline-flex; align-items: center; gap: var(--vt-sp-1-5, .375rem); }
+.vx-app .vx-wifi-leg-sw { width: .625rem; height: .625rem; border-radius: 2px; flex: none; }
+.vx-app .vx-wifi-leg-2g { background: var(--vt-b2, var(--vt-chart-2)); }
+.vx-app .vx-wifi-leg-5g { background: var(--vt-b5, var(--vt-chart-3)); }
+.vx-app .vx-wifi-leg-6g { background: var(--vt-b6, var(--vt-chart-4)); }
+
+.vx-app .vx-tl-mark-line { stroke: var(--vt-accent-line, #3b82f6); stroke-dasharray: 3 3; stroke-width: 1.5; }
+.vx-app .vx-tl-roam-line { stroke: var(--vt-warn, #d97706); stroke-dasharray: 2 2; stroke-width: 1.5; }
+.vx-app .vx-tl-mark-lbl { fill: var(--vt-text-2, #555); font-size: .6875rem; }
+.vx-app .vx-tl-gap-lbl { fill: var(--vt-text-3, #777); font-size: .625rem; }
+.vx-app .vx-tl-wrap { display: flex; flex-direction: column; gap: var(--vt-sp-4, 1rem); }
+
+.vx-app .vx-wifi-panel-charts {
+	display: grid; gap: var(--vt-sp-3, .75rem); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+	margin-top: var(--vt-sp-3, .75rem);
+}
+
+/* charts: labels and dots in screen pixels whatever the card width */
+.vx-app .vx-wifi-svg text { font-size: calc(.6875rem * var(--vx-k, 1)); }
+.vx-app .vx-wifi-svg circle { r: calc(5px * var(--vx-k, 1)); }
+/* unit sections: heading close to its radios, page-level blocks apart by --vt-sp-4 */
+.vx-app .vx-wifi-body { display: flex; flex-direction: column; gap: var(--vt-sp-4, 1rem); }
+.vx-app .vx-wifi-body > .vx-wifi-group-head { display: flex; align-items: center; gap: var(--vt-sp-2, .5rem); margin: 0; font-weight: var(--vt-fw-semibold, 600); }
+.vx-app .vx-wifi-body > .vx-wifi-group-head + .vx-grid { margin-top: calc(-1 * var(--vt-sp-2, .5rem)); }
+.vx-app .vx-wifi-body > .vx-muted:last-child { margin-top: 0; }
+
+/* devices on a radio: one row each, as the dashboard's client rows */
+.vx-app .vx-wifi-stalist { display: flex; flex-direction: column; margin: var(--vt-sp-3, .75rem) calc(-1 * var(--vt-sp-2, .5rem)) 0; padding-top: var(--vt-sp-2, .5rem); border-top: 1px solid var(--vt-line, #eee); }
+.vx-app .vx-wifi-stalist-empty { padding: var(--vt-sp-3, .75rem) var(--vt-sp-2, .5rem); }
+.vx-app .vx-wifi-sta {
+	display: grid; grid-template-columns: auto minmax(0, 1fr) auto 4rem 3.75rem 4.5rem; align-items: center;
+	gap: var(--vt-sp-2, .5rem); padding: .375rem var(--vt-sp-2, .5rem); border-radius: var(--vt-r, .625rem);
+	color: inherit; text-decoration: none;
+}
+.vx-app .vx-wifi-sta:hover { background: var(--vt-surface-2, #f6f6f6); text-decoration: none; }
+.vx-app .vx-wifi-sta-name { font-weight: var(--vt-fw-medium, 500); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vx-app .vx-wifi-sta-warn { font-size: var(--vt-fs-micro, .65625rem); font-weight: var(--vt-fw-semibold, 600); color: var(--vt-warn-text, #b45309); background: var(--vt-warn-soft, #fff6e0); border-radius: 999px; padding: .125rem .4375rem; white-space: nowrap; }
+.vx-app .vx-wifi-sta-warn:empty { background: none; padding: 0; }
+.vx-app .vx-wifi-sta-bar { height: .3125rem; border-radius: 999px; background: var(--vt-surface-3, #eee); overflow: hidden; }
+.vx-app .vx-wifi-sta-bar > span { display: block; height: 100%; border-radius: inherit; background: var(--vx-sig, var(--vt-ok, #16a34a)); }
+.vx-app .vx-wifi-sta-dbm, .vx-app .vx-wifi-sta-rate { text-align: right; font-variant-numeric: tabular-nums; font-size: var(--vt-fs-sm, .75rem); color: var(--vt-text-2, #555); white-space: nowrap; }
+.vx-app .vx-wifi-sta-dbm { color: var(--vx-sig, inherit); font-weight: var(--vt-fw-semibold, 600); }
+.vx-app .vx-wifi-sta.is-excellent { --vx-sig: var(--vt-ok, #16a34a); }
+.vx-app .vx-wifi-sta.is-good { --vx-sig: var(--vt-info, #2563eb); }
+.vx-app .vx-wifi-sta.is-fair { --vx-sig: var(--vt-warn, #d97706); }
+.vx-app .vx-wifi-sta.is-poor { --vx-sig: var(--vt-err, #dc2626); }
+.vx-app .vx-wifi-more { align-self: flex-start; margin: .25rem var(--vt-sp-2, .5rem) 0; }
+@container (max-width: 26rem) {
+	.vx-app .vx-wifi-sta { grid-template-columns: auto minmax(0, 1fr) auto 3.75rem 4.5rem; }
+	.vx-app .vx-wifi-sta-bar { display: none; }
+}
+@media (max-width: 40rem) {
+	.vx-app .vx-wifi-sta { grid-template-columns: auto minmax(0, 1fr) 4rem 3.75rem; }
+	.vx-app .vx-wifi-sta-rate, .vx-app .vx-wifi-sta-warn { display: none; }
+}
+
+.vx-app.vx-wifi .vx-card > .vx-tablebox + p { margin-top: var(--vt-sp-3, .75rem); }
+.vx-app .vx-wifi-delta-pos { color: var(--vt-ok-text, #050); }
+.vx-app .vx-wifi-delta-neg { color: var(--vt-err-text, #600); }
+.vx-app .vx-wifi-ch-sw {
+	display: inline-block; width: .875rem; height: .625rem; border-radius: var(--vt-r-xs, .125rem);
+	border: 1.5px solid color-mix(in srgb, var(--vx-band-col, var(--vt-info, #3b82f6)) 78%, var(--vt-text, #fff));
+	background: color-mix(in srgb, var(--vx-band-col, var(--vt-info, #3b82f6)) 16%, transparent);
+}
+.vx-app .vx-wifi-ch-sw-ap { border-style: dashed; }
+.vx-app .vx-wifi-ch-nb-pill {
+	display: inline-flex; align-items: center; justify-content: center; min-width: 1.125rem; height: .875rem;
+	padding: 0 .25rem; border-radius: 999px; background: var(--vt-surface-3, #e5e7eb);
+	color: var(--vt-text-2, #444); font-size: .625rem; font-weight: var(--vt-fw-semibold, 600);
+}

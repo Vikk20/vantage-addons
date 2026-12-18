@@ -1,0 +1,26 @@
+#!/usr/bin/ucode -S
+// luci-app-vantage-sqm: the vantage-sqmd service, run by
+// /etc/init.d/vantage-sqmd (procd) as root. All logic lives in
+// vantage.sqmd and vantage.sqm.
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+'use strict';
+
+import * as uloop from 'uloop';
+import * as ubusmod from 'ubus';
+import * as uci from 'uci';
+import { start } from 'vantage.sqmd';
+
+uloop.init();
+
+let conn = ubusmod.connect();
+if (!conn)
+	exit(1);
+
+start({
+	ubus: conn,
+	uloop,
+	uci: () => uci.cursor()
+});
+
+uloop.run();

@@ -1,0 +1,19 @@
+{
+	"luci-app-vantage-roam": {
+		"description": "Vantage add-ons: read Wi-Fi roam timelines, ping-pong alerts, and sync status",
+		"read": {
+			"ubus": {
+				"luci.vantage.roam": [ "status", "summary", "events", "device" ],
+				"luci.vantage.sync": [ "status" ]
+			}
+		}
+	},
+	"luci-app-vantage-roam-admin": {
+		"description": "Vantage add-ons: pair and unpair access points for roam event streaming",
+		"write": {
+			"ubus": {
+				"luci.vantage.roam": [ "pair_code", "pair_add", "pair_finish", "pair_remove" ]
+			}
+		}
+	}
+}

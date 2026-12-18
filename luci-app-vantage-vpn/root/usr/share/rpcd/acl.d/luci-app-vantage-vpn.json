@@ -1,0 +1,18 @@
+{
+	"luci-app-vantage-vpn": {
+		"description": "Vantage VPN page: the WireGuard tunnel's state, the devices routed through it and the tailnet's state and devices (read-only)",
+		"read": {
+			"ubus": {
+				"luci.vantage.vpn": [ "wg_get", "wg_hosts", "ts_get" ]
+			}
+		}
+	},
+	"luci-app-vantage-vpn-admin": {
+		"description": "Vantage VPN page: bring the WireGuard tunnel up or down, choose the devices routed through it (pbr), start, stop and set up Tailscale",
+		"write": {
+			"ubus": {
+				"luci.vantage.vpn": [ "wg_up", "wg_down", "wg_set", "ts_up", "ts_down", "ts_set" ]
+			}
+		}
+	}
+}

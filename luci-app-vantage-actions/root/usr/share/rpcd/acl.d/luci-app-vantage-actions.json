@@ -1,0 +1,45 @@
+{
+	"luci-app-vantage-actions-block": {
+		"description": "Vantage actions: block or unblock devices from the internet (cuts off a device's internet access via firewall table vantage_block and /etc/config/vantage_addons; admin)",
+		"read": {
+			"ubus": {
+				"luci.vantage.actions": [ "caps", "blocked" ],
+				"luci.vantage.addons": [ "devices" ]
+			}
+		},
+		"write": {
+			"ubus": {
+				"luci.vantage.actions": [ "block", "unblock", "reapply" ]
+			}
+		}
+	},
+	"luci-app-vantage-actions-capture": {
+		"description": "Vantage actions: record packet captures of a device's traffic in RAM and download the .pcap (runs tcpdump and reads traffic contents; admin)",
+		"read": {
+			"ubus": {
+				"luci.vantage.actions": [ "caps", "capture_status" ]
+			},
+			"file": {
+				"/var/run/vantage-capture/*.pcap": [ "read" ]
+			}
+		},
+		"write": {
+			"ubus": {
+				"luci.vantage.actions": [ "capture_start", "capture_stop", "capture_discard" ]
+			}
+		}
+	},
+	"luci-app-vantage-actions-rename": {
+		"description": "Vantage actions: set or clear static DHCP hostnames and IP reservations (edits /etc/config/dhcp and reloads dnsmasq; admin)",
+		"read": {
+			"ubus": {
+				"luci.vantage.actions": [ "caps", "dhcp_name_get" ]
+			}
+		},
+		"write": {
+			"ubus": {
+				"luci.vantage.actions": [ "dhcp_name_set", "dhcp_name_clear" ]
+			}
+		}
+	}
+}

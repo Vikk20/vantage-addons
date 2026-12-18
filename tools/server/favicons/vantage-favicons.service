@@ -1,0 +1,23 @@
+[Unit]
+Description=Vantage server-side favicon cache refresh
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=vantage-sync
+Group=vantage-sync
+ExecStart=/usr/local/lib/vantage-sync/vantage-favicons.py
+Nice=10
+IOSchedulingClass=idle
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictRealtime=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+ReadOnlyPaths=/var/lib/vantage-sync
+ReadWritePaths=/var/lib/vantage-sync/_shared

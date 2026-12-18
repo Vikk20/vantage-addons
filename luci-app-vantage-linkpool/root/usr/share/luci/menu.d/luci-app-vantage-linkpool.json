@@ -1,0 +1,26 @@
+{
+	"admin/insights/uplinks": {
+		"title": "Uplinks",
+		"order": 60,
+		"action": {
+			"type": "view",
+			"path": "vantage/linkpool"
+		},
+		"depends": {
+			"acl": [
+				"linkpool"
+			]
+		}
+	},
+	"admin/network/vantage_linkpool": {
+		"action": {
+			"type": "alias",
+			"path": "admin/insights/uplinks"
+		},
+		"depends": {
+			"acl": [
+				"linkpool"
+			]
+		}
+	}
+}

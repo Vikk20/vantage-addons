@@ -1,0 +1,1728 @@
+{
+  "v": 1,
+  "apps": [
+    {
+      "id": "whatsapp",
+      "name": "WhatsApp",
+      "cat": "call",
+      "dom": [
+        "whatsapp.net",
+        "whatsapp.com",
+        "wa.me"
+      ],
+      "media": [
+        "cdn.whatsapp.net"
+      ],
+      "owners": [
+        "meta"
+      ],
+      "owner_unique": false,
+      "ports": [],
+      "call": true,
+      "icon": "whatsapp"
+    },
+    {
+      "id": "messenger",
+      "name": "Messenger",
+      "cat": "call",
+      "dom": [
+        "messenger.com"
+      ],
+      "media": [],
+      "owners": [
+        "meta"
+      ],
+      "owner_unique": false,
+      "ports": [],
+      "call": true,
+      "icon": "messenger"
+    },
+    {
+      "id": "signal",
+      "name": "Signal",
+      "cat": "call",
+      "dom": [
+        "signal.org",
+        "whispersystems.org",
+        "signal.art"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": true,
+      "icon": "signal"
+    },
+    {
+      "id": "telegram",
+      "name": "Telegram",
+      "cat": "call",
+      "dom": [
+        "telegram.org",
+        "t.me",
+        "telegram.me",
+        "cdn-telegram.org"
+      ],
+      "media": [],
+      "owners": [
+        "telegram"
+      ],
+      "owner_unique": true,
+      "ports": [],
+      "call": true,
+      "icon": "telegram"
+    },
+    {
+      "id": "discord",
+      "name": "Discord",
+      "cat": "call",
+      "dom": [
+        "discord.com",
+        "discord.gg",
+        "discordapp.com",
+        "discordapp.net",
+        "discord.media"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": true,
+      "icon": "discord"
+    },
+    {
+      "id": "zoom",
+      "name": "Zoom",
+      "cat": "call",
+      "dom": [
+        "zoom.us",
+        "zoom.com",
+        "zoomgov.com"
+      ],
+      "media": [],
+      "owners": [
+        "zoom"
+      ],
+      "owner_unique": true,
+      "ports": [],
+      "call": true,
+      "icon": "zoom"
+    },
+    {
+      "id": "meet",
+      "name": "Google Meet",
+      "cat": "call",
+      "dom": [
+        "meet.google.com"
+      ],
+      "media": [],
+      "owners": [
+        "google"
+      ],
+      "owner_unique": false,
+      "ports": [
+        "udp/19302-19309"
+      ],
+      "call": true,
+      "icon": "googlemeet"
+    },
+    {
+      "id": "teams",
+      "name": "Microsoft Teams",
+      "cat": "call",
+      "dom": [
+        "teams.microsoft.com",
+        "teams.live.com"
+      ],
+      "media": [],
+      "owners": [
+        "microsoft"
+      ],
+      "owner_unique": false,
+      "ports": [
+        "udp/3478-3481"
+      ],
+      "call": true
+    },
+    {
+      "id": "skype",
+      "name": "Skype",
+      "cat": "call",
+      "dom": [
+        "skype.com",
+        "skypeassets.com"
+      ],
+      "media": [],
+      "owners": [
+        "microsoft"
+      ],
+      "owner_unique": false,
+      "ports": [],
+      "call": true
+    },
+    {
+      "id": "facetime",
+      "name": "FaceTime",
+      "cat": "call",
+      "dom": [
+        "facetime.apple.com"
+      ],
+      "media": [],
+      "owners": [
+        "apple"
+      ],
+      "owner_unique": false,
+      "ports": [],
+      "call": true,
+      "icon": "apple"
+    },
+    {
+      "id": "webex",
+      "name": "Webex",
+      "cat": "call",
+      "dom": [
+        "webex.com",
+        "wbx2.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": true,
+      "icon": "webex"
+    },
+    {
+      "id": "slack",
+      "name": "Slack",
+      "cat": "work",
+      "dom": [
+        "slack.com",
+        "slack-edge.com",
+        "slack-msgs.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": true
+    },
+    {
+      "id": "line",
+      "name": "LINE",
+      "cat": "call",
+      "dom": [
+        "line.me",
+        "line-apps.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": true,
+      "icon": "line"
+    },
+    {
+      "id": "viber",
+      "name": "Viber",
+      "cat": "call",
+      "dom": [
+        "viber.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": true,
+      "icon": "viber"
+    },
+    {
+      "id": "imo",
+      "name": "imo",
+      "cat": "call",
+      "dom": [
+        "imo.im"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": true
+    },
+    {
+      "id": "wechat",
+      "name": "WeChat",
+      "cat": "call",
+      "dom": [
+        "wechat.com",
+        "weixin.qq.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": true,
+      "icon": "wechat"
+    },
+    {
+      "id": "snapchat",
+      "name": "Snapchat",
+      "cat": "social",
+      "dom": [
+        "snapchat.com",
+        "sc-cdn.net",
+        "snap-dev.net"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": true,
+      "icon": "snapchat"
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "cat": "video",
+      "dom": [
+        "youtube.com",
+        "youtu.be",
+        "googlevideo.com",
+        "ytimg.com",
+        "youtube-nocookie.com"
+      ],
+      "media": [
+        "googlevideo.com"
+      ],
+      "owners": [
+        "google"
+      ],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "youtube"
+    },
+    {
+      "id": "netflix",
+      "name": "Netflix",
+      "cat": "video",
+      "dom": [
+        "netflix.com",
+        "nflxvideo.net",
+        "nflximg.net",
+        "nflxext.com",
+        "nflxso.net"
+      ],
+      "media": [
+        "nflxvideo.net"
+      ],
+      "owners": [
+        "netflix"
+      ],
+      "owner_unique": true,
+      "ports": [],
+      "call": false,
+      "icon": "netflix"
+    },
+    {
+      "id": "primevideo",
+      "name": "Prime Video",
+      "cat": "video",
+      "dom": [
+        "primevideo.com",
+        "aiv-cdn.net",
+        "aiv-delivery.net",
+        "amazonvideo.com"
+      ],
+      "media": [],
+      "owners": [
+        "amazon"
+      ],
+      "owner_unique": false,
+      "ports": [],
+      "call": false
+    },
+    {
+      "id": "hotstar",
+      "name": "JioHotstar",
+      "cat": "video",
+      "dom": [
+        "hotstar.com",
+        "jiohotstar.com",
+        "hotstarext.com",
+        "jiocinema.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false
+    },
+    {
+      "id": "disney",
+      "name": "Disney+",
+      "cat": "video",
+      "dom": [
+        "disneyplus.com",
+        "disney-plus.net",
+        "dssott.com",
+        "bamgrid.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false
+    },
+    {
+      "id": "max",
+      "name": "Max",
+      "cat": "video",
+      "dom": [
+        "max.com",
+        "hbomax.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "hbomax"
+    },
+    {
+      "id": "twitch",
+      "name": "Twitch",
+      "cat": "video",
+      "dom": [
+        "twitch.tv",
+        "ttvnw.net",
+        "jtvnw.net"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "twitch"
+    },
+    {
+      "id": "vimeo",
+      "name": "Vimeo",
+      "cat": "video",
+      "dom": [
+        "vimeo.com",
+        "vimeocdn.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "vimeo"
+    },
+    {
+      "id": "sonyliv",
+      "name": "Sony LIV",
+      "cat": "video",
+      "dom": [
+        "sonyliv.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false
+    },
+    {
+      "id": "zee5",
+      "name": "ZEE5",
+      "cat": "video",
+      "dom": [
+        "zee5.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false
+    },
+    {
+      "id": "mxplayer",
+      "name": "MX Player",
+      "cat": "video",
+      "dom": [
+        "mxplayer.in"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false
+    },
+    {
+      "id": "crunchyroll",
+      "name": "Crunchyroll",
+      "cat": "video",
+      "dom": [
+        "crunchyroll.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "crunchyroll"
+    },
+    {
+      "id": "dailymotion",
+      "name": "Dailymotion",
+      "cat": "video",
+      "dom": [
+        "dailymotion.com",
+        "dmcdn.net"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "dailymotion"
+    },
+    {
+      "id": "appletv",
+      "name": "Apple TV",
+      "cat": "video",
+      "dom": [
+        "tv.apple.com"
+      ],
+      "media": [],
+      "owners": [
+        "apple"
+      ],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "appletv"
+    },
+    {
+      "id": "plex",
+      "name": "Plex",
+      "cat": "video",
+      "dom": [
+        "plex.tv",
+        "plex.direct"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "plex"
+    },
+    {
+      "id": "tiktok",
+      "name": "TikTok",
+      "cat": "social",
+      "dom": [
+        "tiktok.com",
+        "tiktokv.com",
+        "tiktokcdn.com",
+        "byteoversea.com"
+      ],
+      "media": [],
+      "owners": [
+        "bytedance"
+      ],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "tiktok"
+    },
+    {
+      "id": "spotify",
+      "name": "Spotify",
+      "cat": "music",
+      "dom": [
+        "spotify.com",
+        "scdn.co",
+        "spotifycdn.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "spotify"
+    },
+    {
+      "id": "ytmusic",
+      "name": "YouTube Music",
+      "cat": "music",
+      "dom": [
+        "music.youtube.com"
+      ],
+      "media": [],
+      "owners": [
+        "google"
+      ],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "youtubemusic"
+    },
+    {
+      "id": "applemusic",
+      "name": "Apple Music",
+      "cat": "music",
+      "dom": [
+        "music.apple.com"
+      ],
+      "media": [],
+      "owners": [
+        "apple"
+      ],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "applemusic"
+    },
+    {
+      "id": "jiosaavn",
+      "name": "JioSaavn",
+      "cat": "music",
+      "dom": [
+        "jiosaavn.com",
+        "saavn.com",
+        "saavncdn.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false
+    },
+    {
+      "id": "gaana",
+      "name": "Gaana",
+      "cat": "music",
+      "dom": [
+        "gaana.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false
+    },
+    {
+      "id": "amazonmusic",
+      "name": "Amazon Music",
+      "cat": "music",
+      "dom": [
+        "music.amazon.com",
+        "music.amazon.in"
+      ],
+      "media": [],
+      "owners": [
+        "amazon"
+      ],
+      "owner_unique": false,
+      "ports": [],
+      "call": false
+    },
+    {
+      "id": "soundcloud",
+      "name": "SoundCloud",
+      "cat": "music",
+      "dom": [
+        "soundcloud.com",
+        "sndcdn.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "soundcloud"
+    },
+    {
+      "id": "wynk",
+      "name": "Wynk Music",
+      "cat": "music",
+      "dom": [
+        "wynk.in"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false
+    },
+    {
+      "id": "instagram",
+      "name": "Instagram",
+      "cat": "social",
+      "dom": [
+        "instagram.com",
+        "cdninstagram.com",
+        "ig.me"
+      ],
+      "media": [],
+      "owners": [
+        "meta"
+      ],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "instagram"
+    },
+    {
+      "id": "facebook",
+      "name": "Facebook",
+      "cat": "social",
+      "dom": [
+        "facebook.com",
+        "fb.com",
+        "fbcdn.net",
+        "facebook.net",
+        "fbsbx.com"
+      ],
+      "media": [],
+      "owners": [
+        "meta"
+      ],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "facebook"
+    },
+    {
+      "id": "threads",
+      "name": "Threads",
+      "cat": "social",
+      "dom": [
+        "threads.net"
+      ],
+      "media": [],
+      "owners": [
+        "meta"
+      ],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "threads"
+    },
+    {
+      "id": "x",
+      "name": "X",
+      "cat": "social",
+      "dom": [
+        "x.com",
+        "twitter.com",
+        "twimg.com",
+        "t.co"
+      ],
+      "media": [],
+      "owners": [
+        "x"
+      ],
+      "owner_unique": true,
+      "ports": [],
+      "call": false,
+      "icon": "x"
+    },
+    {
+      "id": "reddit",
+      "name": "Reddit",
+      "cat": "social",
+      "dom": [
+        "reddit.com",
+        "redd.it",
+        "redditmedia.com",
+        "redditstatic.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "reddit"
+    },
+    {
+      "id": "linkedin",
+      "name": "LinkedIn",
+      "cat": "social",
+      "dom": [
+        "linkedin.com",
+        "licdn.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false
+    },
+    {
+      "id": "pinterest",
+      "name": "Pinterest",
+      "cat": "social",
+      "dom": [
+        "pinterest.com",
+        "pinimg.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "pinterest"
+    },
+    {
+      "id": "quora",
+      "name": "Quora",
+      "cat": "social",
+      "dom": [
+        "quora.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "quora"
+    },
+    {
+      "id": "bluesky",
+      "name": "Bluesky",
+      "cat": "social",
+      "dom": [
+        "bsky.app",
+        "bsky.social"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "bluesky"
+    },
+    {
+      "id": "sharechat",
+      "name": "ShareChat",
+      "cat": "social",
+      "dom": [
+        "sharechat.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false
+    },
+    {
+      "id": "steam",
+      "name": "Steam",
+      "cat": "game",
+      "dom": [
+        "steampowered.com",
+        "steamcommunity.com",
+        "steamcontent.com",
+        "steamstatic.com",
+        "steamserver.net"
+      ],
+      "media": [
+        "steamcontent.com"
+      ],
+      "owners": [
+        "valve"
+      ],
+      "owner_unique": true,
+      "ports": [
+        "udp/27015-27050"
+      ],
+      "call": false,
+      "icon": "steam"
+    },
+    {
+      "id": "epic",
+      "name": "Epic Games",
+      "cat": "game",
+      "dom": [
+        "epicgames.com",
+        "epicgames.dev",
+        "unrealengine.com",
+        "fortnite.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "epicgames"
+    },
+    {
+      "id": "riot",
+      "name": "Riot Games",
+      "cat": "game",
+      "dom": [
+        "riotgames.com",
+        "leagueoflegends.com",
+        "riotcdn.net",
+        "playvalorant.com"
+      ],
+      "media": [],
+      "owners": [
+        "riot"
+      ],
+      "owner_unique": true,
+      "ports": [],
+      "call": false,
+      "icon": "riotgames"
+    },
+    {
+      "id": "xbox",
+      "name": "Xbox",
+      "cat": "game",
+      "dom": [
+        "xboxlive.com",
+        "xbox.com",
+        "xboxservices.com"
+      ],
+      "media": [],
+      "owners": [
+        "microsoft"
+      ],
+      "owner_unique": false,
+      "ports": [
+        "udp/3074"
+      ],
+      "call": false
+    },
+    {
+      "id": "playstation",
+      "name": "PlayStation",
+      "cat": "game",
+      "dom": [
+        "playstation.net",
+        "playstation.com",
+        "sonyentertainmentnetwork.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "playstation"
+    },
+    {
+      "id": "nintendo",
+      "name": "Nintendo",
+      "cat": "game",
+      "dom": [
+        "nintendo.net",
+        "nintendo.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false
+    },
+    {
+      "id": "battlenet",
+      "name": "Battle.net",
+      "cat": "game",
+      "dom": [
+        "battle.net",
+        "blizzard.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "battledotnet"
+    },
+    {
+      "id": "ea",
+      "name": "EA",
+      "cat": "game",
+      "dom": [
+        "ea.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "ea"
+    },
+    {
+      "id": "ubisoft",
+      "name": "Ubisoft",
+      "cat": "game",
+      "dom": [
+        "ubisoft.com",
+        "ubi.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "ubisoft"
+    },
+    {
+      "id": "roblox",
+      "name": "Roblox",
+      "cat": "game",
+      "dom": [
+        "roblox.com",
+        "rbxcdn.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "roblox"
+    },
+    {
+      "id": "minecraft",
+      "name": "Minecraft",
+      "cat": "game",
+      "dom": [
+        "minecraft.net",
+        "mojang.com"
+      ],
+      "media": [],
+      "owners": [
+        "microsoft"
+      ],
+      "owner_unique": false,
+      "ports": [
+        "tcp/25565"
+      ],
+      "call": false
+    },
+    {
+      "id": "bgmi",
+      "name": "BGMI / PUBG",
+      "cat": "game",
+      "dom": [
+        "pubg.com",
+        "battlegroundsmobileindia.com",
+        "igamecj.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "pubg"
+    },
+    {
+      "id": "freefire",
+      "name": "Free Fire",
+      "cat": "game",
+      "dom": [
+        "garena.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false
+    },
+    {
+      "id": "supercell",
+      "name": "Supercell games",
+      "cat": "game",
+      "dom": [
+        "supercell.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "supercell"
+    },
+    {
+      "id": "cod",
+      "name": "Call of Duty",
+      "cat": "game",
+      "dom": [
+        "callofduty.com",
+        "activision.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false
+    },
+    {
+      "id": "hoyoverse",
+      "name": "HoYoverse games",
+      "cat": "game",
+      "dom": [
+        "hoyoverse.com",
+        "mihoyo.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "mihoyo"
+    },
+    {
+      "id": "playstore",
+      "name": "Google Play",
+      "cat": "store",
+      "dom": [
+        "play.google.com",
+        "play.googleapis.com"
+      ],
+      "media": [
+        "play.googleapis.com"
+      ],
+      "owners": [
+        "google"
+      ],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "googleplay"
+    },
+    {
+      "id": "appstore",
+      "name": "App Store",
+      "cat": "store",
+      "dom": [
+        "apps.apple.com",
+        "mzstatic.com"
+      ],
+      "media": [],
+      "owners": [
+        "apple"
+      ],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "appstore"
+    },
+    {
+      "id": "winupdate",
+      "name": "Windows Update",
+      "cat": "store",
+      "dom": [
+        "windowsupdate.com",
+        "update.microsoft.com",
+        "delivery.mp.microsoft.com"
+      ],
+      "media": [
+        "delivery.mp.microsoft.com"
+      ],
+      "owners": [
+        "microsoft"
+      ],
+      "owner_unique": false,
+      "ports": [],
+      "call": false
+    },
+    {
+      "id": "appleupdate",
+      "name": "Apple software update",
+      "cat": "store",
+      "dom": [
+        "swcdn.apple.com",
+        "swdist.apple.com",
+        "updates.cdn-apple.com",
+        "mesu.apple.com"
+      ],
+      "media": [],
+      "owners": [
+        "apple"
+      ],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "apple"
+    },
+    {
+      "id": "samsung",
+      "name": "Samsung services",
+      "cat": "store",
+      "dom": [
+        "samsungapps.com",
+        "samsungcloud.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "samsung"
+    },
+    {
+      "id": "xiaomi",
+      "name": "Xiaomi services",
+      "cat": "store",
+      "dom": [
+        "xiaomi.com",
+        "mi.com",
+        "miui.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "xiaomi"
+    },
+    {
+      "id": "oneplus",
+      "name": "OnePlus services",
+      "cat": "store",
+      "dom": [
+        "oneplus.com",
+        "oneplus.net"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "oneplus"
+    },
+    {
+      "id": "linuxupd",
+      "name": "Linux updates",
+      "cat": "store",
+      "dom": [
+        "debian.org",
+        "ubuntu.com",
+        "archlinux.org",
+        "fedoraproject.org",
+        "openwrt.org"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false
+    },
+    {
+      "id": "containers",
+      "name": "Container images",
+      "cat": "store",
+      "dom": [
+        "docker.io",
+        "docker.com",
+        "ghcr.io",
+        "quay.io"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false
+    },
+    {
+      "id": "gdrive",
+      "name": "Google Drive",
+      "cat": "cloud",
+      "dom": [
+        "drive.google.com",
+        "docs.google.com"
+      ],
+      "media": [],
+      "owners": [
+        "google"
+      ],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "googledrive"
+    },
+    {
+      "id": "gphotos",
+      "name": "Google Photos",
+      "cat": "cloud",
+      "dom": [
+        "photos.google.com"
+      ],
+      "media": [],
+      "owners": [
+        "google"
+      ],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "googlephotos"
+    },
+    {
+      "id": "icloud",
+      "name": "iCloud",
+      "cat": "cloud",
+      "dom": [
+        "icloud.com",
+        "icloud-content.com",
+        "apple-cloudkit.com"
+      ],
+      "media": [],
+      "owners": [
+        "apple"
+      ],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "icloud"
+    },
+    {
+      "id": "onedrive",
+      "name": "OneDrive",
+      "cat": "cloud",
+      "dom": [
+        "onedrive.live.com",
+        "onedrive.com",
+        "1drv.com",
+        "sharepoint.com"
+      ],
+      "media": [],
+      "owners": [
+        "microsoft"
+      ],
+      "owner_unique": false,
+      "ports": [],
+      "call": false
+    },
+    {
+      "id": "dropbox",
+      "name": "Dropbox",
+      "cat": "cloud",
+      "dom": [
+        "dropbox.com",
+        "dropboxapi.com",
+        "dropboxusercontent.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "dropbox"
+    },
+    {
+      "id": "mega",
+      "name": "MEGA",
+      "cat": "cloud",
+      "dom": [
+        "mega.nz",
+        "mega.co.nz",
+        "mega.io"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "mega"
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "cat": "work",
+      "dom": [
+        "github.com",
+        "githubusercontent.com",
+        "githubassets.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "github"
+    },
+    {
+      "id": "gmail",
+      "name": "Gmail",
+      "cat": "work",
+      "dom": [
+        "mail.google.com",
+        "gmail.com"
+      ],
+      "media": [],
+      "owners": [
+        "google"
+      ],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "gmail"
+    },
+    {
+      "id": "google",
+      "name": "Google",
+      "cat": "web",
+      "dom": [
+        "google.com",
+        "google.co.in",
+        "googleapis.com",
+        "gstatic.com",
+        "googleusercontent.com",
+        "1e100.net"
+      ],
+      "media": [],
+      "owners": [
+        "google"
+      ],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "google"
+    },
+    {
+      "id": "outlook",
+      "name": "Outlook",
+      "cat": "work",
+      "dom": [
+        "outlook.com",
+        "outlook.office.com",
+        "office365.com"
+      ],
+      "media": [],
+      "owners": [
+        "microsoft"
+      ],
+      "owner_unique": false,
+      "ports": [],
+      "call": false
+    },
+    {
+      "id": "office",
+      "name": "Microsoft 365",
+      "cat": "work",
+      "dom": [
+        "office.com",
+        "office.net",
+        "microsoft365.com"
+      ],
+      "media": [],
+      "owners": [
+        "microsoft"
+      ],
+      "owner_unique": false,
+      "ports": [],
+      "call": false
+    },
+    {
+      "id": "notion",
+      "name": "Notion",
+      "cat": "work",
+      "dom": [
+        "notion.so",
+        "notion.site"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "notion"
+    },
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "cat": "ai",
+      "dom": [
+        "chatgpt.com",
+        "openai.com",
+        "oaistatic.com",
+        "oaiusercontent.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "cat": "ai",
+      "dom": [
+        "claude.ai",
+        "anthropic.com",
+        "claudeusercontent.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "claude"
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "cat": "ai",
+      "dom": [
+        "gemini.google.com"
+      ],
+      "media": [],
+      "owners": [
+        "google"
+      ],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "googlegemini"
+    },
+    {
+      "id": "copilot",
+      "name": "Copilot",
+      "cat": "ai",
+      "dom": [
+        "copilot.microsoft.com"
+      ],
+      "media": [],
+      "owners": [
+        "microsoft"
+      ],
+      "owner_unique": false,
+      "ports": [],
+      "call": false
+    },
+    {
+      "id": "perplexity",
+      "name": "Perplexity",
+      "cat": "ai",
+      "dom": [
+        "perplexity.ai"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "perplexity"
+    },
+    {
+      "id": "amazon",
+      "name": "Amazon shopping",
+      "cat": "shop",
+      "dom": [
+        "amazon.in",
+        "amazon.com",
+        "media-amazon.com",
+        "ssl-images-amazon.com"
+      ],
+      "media": [],
+      "owners": [
+        "amazon"
+      ],
+      "owner_unique": false,
+      "ports": [],
+      "call": false
+    },
+    {
+      "id": "flipkart",
+      "name": "Flipkart",
+      "cat": "shop",
+      "dom": [
+        "flipkart.com",
+        "flixcart.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false
+    },
+    {
+      "id": "swiggy",
+      "name": "Swiggy",
+      "cat": "shop",
+      "dom": [
+        "swiggy.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "swiggy"
+    },
+    {
+      "id": "zomato",
+      "name": "Zomato",
+      "cat": "shop",
+      "dom": [
+        "zomato.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "zomato"
+    },
+    {
+      "id": "phonepe",
+      "name": "PhonePe",
+      "cat": "shop",
+      "dom": [
+        "phonepe.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "phonepe"
+    },
+    {
+      "id": "tuya",
+      "name": "Tuya smart home",
+      "cat": "smart",
+      "dom": [
+        "tuya.com",
+        "tuyaus.com",
+        "tuyaeu.com",
+        "tuyacn.com",
+        "tuyain.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false
+    },
+    {
+      "id": "alexa",
+      "name": "Alexa",
+      "cat": "smart",
+      "dom": [
+        "amazonalexa.com",
+        "alexa.amazon.com"
+      ],
+      "media": [],
+      "owners": [
+        "amazon"
+      ],
+      "owner_unique": false,
+      "ports": [],
+      "call": false
+    },
+    {
+      "id": "hass",
+      "name": "Home Assistant Cloud",
+      "cat": "smart",
+      "dom": [
+        "nabu.casa"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "homeassistant"
+    },
+    {
+      "id": "tailscale",
+      "name": "Tailscale",
+      "cat": "vpn",
+      "dom": [
+        "tailscale.com",
+        "tailscale.io"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "tailscale"
+    },
+    {
+      "id": "warp",
+      "name": "Cloudflare WARP",
+      "cat": "vpn",
+      "dom": [
+        "cloudflareclient.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false,
+      "icon": "cloudflare"
+    },
+    {
+      "id": "wireguard",
+      "name": "WireGuard (generic)",
+      "cat": "vpn",
+      "dom": [],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [
+        "udp/51820"
+      ],
+      "call": false,
+      "icon": "wireguard"
+    },
+    {
+      "id": "encdns",
+      "name": "Encrypted DNS",
+      "cat": "dns",
+      "dom": [
+        "dns.google",
+        "cloudflare-dns.com",
+        "one.one.one.one",
+        "dns.quad9.net"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [
+        "tcp/853",
+        "udp/853"
+      ],
+      "call": false
+    },
+    {
+      "id": "bittorrent",
+      "name": "BitTorrent",
+      "cat": "p2p",
+      "dom": [],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [
+        "tcp/6881-6999",
+        "udp/6881-6999"
+      ],
+      "call": false,
+      "icon": "bittorrent"
+    },
+    {
+      "id": "ads",
+      "name": "Ads and tracking",
+      "cat": "ads",
+      "dom": [
+        "doubleclick.net",
+        "googlesyndication.com",
+        "googleadservices.com",
+        "app-measurement.com"
+      ],
+      "media": [],
+      "owners": [],
+      "owner_unique": false,
+      "ports": [],
+      "call": false
+    }
+  ]
+}

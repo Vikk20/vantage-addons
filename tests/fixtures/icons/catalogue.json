@@ -1,0 +1,6 @@
+{ "v": 1, "apps": [
+	{ "id": "quux", "name": "Quuxcast", "cat": "music", "icon": "quuxcast",
+	  "dom": [ "qxcdn.example", "quuxcast.example" ] },
+	{ "id": "zorbly", "name": "Zorbly", "cat": "web", "dom": [] },
+	{ "id": "nologo", "name": "No Logo", "cat": "web", "dom": [ "nologo.example" ] }
+] }

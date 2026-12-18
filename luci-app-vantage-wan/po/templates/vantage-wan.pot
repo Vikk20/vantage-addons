@@ -1,0 +1,215 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8"
+
+#: luci-app-vantage-wan/htdocs/luci-static/resources/view/vantage/wan.js
+msgid "%s (automatic)"
+msgstr ""
+
+#: luci-app-vantage-wan/htdocs/luci-static/resources/view/vantage/wan.js
+msgid "Access point"
+msgstr ""
+
+#: luci-app-vantage-wan/htdocs/luci-static/resources/view/vantage/wan.js
+msgid "Access point (read via sync)"
+msgstr ""
+
+#: luci-app-vantage-wan/htdocs/luci-static/resources/view/vantage/wan.js
+msgid "Addresses"
+msgstr ""
+
+#: luci-app-vantage-wan/htdocs/luci-static/resources/view/vantage/wan.js
+msgid "Automatic"
+msgstr ""
+
+#: luci-app-vantage-wan/htdocs/luci-static/resources/view/vantage/wan.js
+msgid "Check the mode and interface names."
+msgstr ""
+
+#: luci-app-vantage-wan/root/usr/share/ucode/vantage/addons/wan.uc
+msgid "Disabled"
+msgstr ""
+
+#: luci-app-vantage-wan/htdocs/luci-static/resources/view/vantage/wan.js
+msgid "Enable Router WAN reporting"
+msgstr ""
+
+#: luci-app-vantage-wan/root/usr/share/ucode/vantage/addons/wan.uc
+msgid "From router via sync"
+msgstr ""
+
+#: luci-app-vantage-wan/htdocs/luci-static/resources/view/vantage/wan.js
+msgid "IPv4 WAN interface"
+msgstr ""
+
+#: luci-app-vantage-wan/htdocs/luci-static/resources/view/vantage/wan.js
+msgid "IPv6 WAN interface"
+msgstr ""
+
+#: luci-app-vantage-wan/htdocs/luci-static/resources/view/vantage/wan.js
+msgid "Interfaces"
+msgstr ""
+
+#: luci-app-vantage-wan/htdocs/luci-static/resources/view/vantage/wan.js
+msgid "Last pulled"
+msgstr ""
+
+#: luci-app-vantage-wan/htdocs/luci-static/resources/view/vantage/wan.js
+msgid "Last pushed"
+msgstr ""
+
+#: luci-app-vantage-wan/htdocs/luci-static/resources/view/vantage/wan.js
+msgid "Last updated"
+msgstr ""
+
+#: luci-app-vantage-wan/htdocs/luci-static/resources/view/vantage/wan.js
+msgid "Loaded from off-router storage."
+msgstr ""
+
+#: luci-app-vantage-wan/htdocs/luci-static/resources/view/vantage/wan.js
+msgid "Mode"
+msgstr ""
+
+#: luci-app-vantage-wan/root/usr/share/ucode/vantage/addons/wan.uc
+msgid "No WAN address"
+msgstr ""
+
+#: luci-app-vantage-wan/htdocs/luci-static/resources/view/vantage/wan.js
+msgid "No WAN address is currently up."
+msgstr ""
+
+#: luci-app-vantage-wan/htdocs/luci-static/resources/view/vantage/wan.js
+msgid "No WAN addresses reported yet."
+msgstr ""
+
+#: luci-app-vantage-wan/htdocs/luci-static/resources/view/vantage/wan.js
+msgid "No WAN addresses stored on the server yet."
+msgstr ""
+
+#: luci-app-vantage-wan/htdocs/luci-static/resources/view/vantage/wan.js
+msgid "Off-router storage is not set up on this unit yet."
+msgstr ""
+
+#: luci-app-vantage-wan/root/usr/share/ucode/vantage/addons/wan.uc
+msgid "Off-router storage is off"
+msgstr ""
+
+#: luci-app-vantage-wan/htdocs/luci-static/resources/view/vantage/wan.js
+msgid "Off-router storage is off: AP mode cannot fetch the router's WAN addresses."
+msgstr ""
+
+#: luci-app-vantage-wan/htdocs/luci-static/resources/view/vantage/wan.js
+msgid "Open Off-router storage"
+msgstr ""
+
+#: luci-app-vantage-wan/htdocs/luci-static/resources/view/vantage/wan.js
+msgid "Reading WAN addresses from this router."
+msgstr ""
+
+#: luci-app-vantage-wan/htdocs/luci-static/resources/view/vantage/wan.js
+msgid "Refresh now"
+msgstr ""
+
+#: luci-app-vantage-wan/htdocs/luci-static/resources/view/vantage/wan.js
+msgid "Role"
+msgstr ""
+
+#: luci-app-vantage-wan/htdocs/luci-static/resources/view/vantage/wan.js
+msgid "Router"
+msgstr ""
+
+#: luci-app-vantage-wan/htdocs/luci-static/resources/view/vantage/wan.js
+msgid "Router (read local WAN)"
+msgstr ""
+
+#: luci-app-vantage-wan/root/usr/share/luci/menu.d/luci-app-vantage-wan.json
+#: luci-app-vantage-wan/root/usr/share/ucode/vantage/addons/wan.uc
+msgid "Router WAN"
+msgstr ""
+
+#: luci-app-vantage-wan/htdocs/luci-static/resources/view/vantage/wan.js
+msgid "Router WAN reporting is disabled."
+msgstr ""
+
+#: luci-app-vantage-wan/htdocs/luci-static/resources/view/vantage/wan.js
+msgid "Router id"
+msgstr ""
+
+#: luci-app-vantage-wan/htdocs/luci-static/resources/view/vantage/wan.js
+msgid "Save"
+msgstr ""
+
+#: luci-app-vantage-wan/htdocs/luci-static/resources/view/vantage/wan.js
+msgid "Saved."
+msgstr ""
+
+#: luci-app-vantage-wan/htdocs/luci-static/resources/view/vantage/wan.js
+msgid "Settings"
+msgstr ""
+
+#: luci-app-vantage-wan/htdocs/luci-static/resources/view/vantage/wan.js
+msgid "Showing last known WAN addresses; %s"
+msgstr ""
+
+#: luci-app-vantage-wan/root/usr/share/ucode/vantage/addons/wan.uc
+msgid "Storage server not reachable"
+msgstr ""
+
+#: luci-app-vantage-wan/root/usr/share/ucode/vantage/addons/wan.uc
+msgid "Sync delayed; showing last known"
+msgstr ""
+
+#: luci-app-vantage-wan/htdocs/luci-static/resources/view/vantage/wan.js
+msgid "Sync error (%s)."
+msgstr ""
+
+#: luci-app-vantage-wan/htdocs/luci-static/resources/view/vantage/wan.js
+msgid "The WAN status service is not running (vantage-netd)."
+msgstr ""
+
+#: luci-app-vantage-wan/htdocs/luci-static/resources/view/vantage/wan.js
+msgid "The server refused this unit's key or id."
+msgstr ""
+
+#: luci-app-vantage-wan/htdocs/luci-static/resources/view/vantage/wan.js
+msgid "The storage server did not answer in time."
+msgstr ""
+
+#: luci-app-vantage-wan/htdocs/luci-static/resources/view/vantage/wan.js
+msgid "The storage server is not reachable."
+msgstr ""
+
+#: luci-app-vantage-wan/htdocs/luci-static/resources/view/vantage/wan.js
+msgid "The storage server's key changed. Check it and trust it again."
+msgstr ""
+
+#: luci-app-vantage-wan/root/usr/share/ucode/vantage/addons/wan.uc
+msgid "This router"
+msgstr ""
+
+#: luci-app-vantage-wan/root/usr/share/rpcd/acl.d/luci-app-vantage-wan.json
+msgid "Vantage add-ons: configure the router WAN mode and interfaces, and refresh now"
+msgstr ""
+
+#: luci-app-vantage-wan/root/usr/share/rpcd/acl.d/luci-app-vantage-wan.json
+msgid "Vantage add-ons: read the router WAN IPv4 and IPv6 addresses and sync state (luci.vantage.wan status, luci.vantage.sync status)"
+msgstr ""
+
+#: luci-app-vantage-wan/root/usr/share/rpcd/acl.d/vantage-tile-wan.json
+msgid "Vantage dashboard: the Router WAN tile (vantage.tile.wan status: the router's WAN IPv4 and IPv6 addresses, read-only)"
+msgstr ""
+
+#: luci-app-vantage-wan/htdocs/luci-static/resources/view/vantage/wan.js
+msgid "WAN IPv4"
+msgstr ""
+
+#: luci-app-vantage-wan/htdocs/luci-static/resources/view/vantage/wan.js
+msgid "WAN IPv6"
+msgstr ""
+
+#: luci-app-vantage-wan/root/usr/share/ucode/vantage/addons/wan.uc
+msgid "Waiting for router WAN addresses"
+msgstr ""
+
+#: luci-app-vantage-wan/htdocs/luci-static/resources/view/vantage/wan.js
+msgid "Waiting for the router's WAN addresses from off-router storage."
+msgstr ""

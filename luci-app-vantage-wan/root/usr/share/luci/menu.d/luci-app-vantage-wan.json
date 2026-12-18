@@ -1,0 +1,26 @@
+{
+	"admin/insights/wan": {
+		"title": "Router WAN",
+		"order": 95,
+		"action": {
+			"type": "view",
+			"path": "vantage/wan"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-vantage-wan"
+			]
+		}
+	},
+	"admin/network/vantage_wan": {
+		"action": {
+			"type": "alias",
+			"path": "admin/insights/wan"
+		},
+		"depends": {
+			"acl": [
+				"luci-app-vantage-wan"
+			]
+		}
+	}
+}

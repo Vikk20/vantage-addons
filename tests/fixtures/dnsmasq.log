@@ -1,0 +1,12 @@
+Thu Dec 17 10:00:00 2026 daemon.info dnsmasq[1234]: query[A] www.example.com from 192.0.2.21
+Thu Dec 17 10:00:00 2026 daemon.info dnsmasq[1234]: forwarded www.example.com to 192.0.2.53
+Thu Dec 17 10:00:00 2026 daemon.info dnsmasq[1234]: reply www.example.com is <CNAME>
+Thu Dec 17 10:00:00 2026 daemon.info dnsmasq[1234]: reply edge.example.net is <CNAME>
+Thu Dec 17 10:00:00 2026 daemon.info dnsmasq[1234]: reply media.example.net is 198.51.100.7
+Thu Dec 17 10:00:01 2026 daemon.info dnsmasq[1234]: query[AAAA] api.example.org from 192.0.2.22
+Thu Dec 17 10:00:01 2026 daemon.info dnsmasq[1234]: cached api.example.org is 2001:db8:ffff::2
+Thu Dec 17 10:00:02 2026 daemon.info dnsmasq[1234]: 17 192.0.2.23/41000 query[A] chat.example.com from 192.0.2.23
+Thu Dec 17 10:00:02 2026 daemon.info dnsmasq[1234]: 17 192.0.2.23/41000 reply chat.example.com is 203.0.113.80
+Thu Dec 17 10:00:03 2026 daemon.info dnsmasq[1234]: query[A] router.example from 192.0.2.1
+Thu Dec 17 10:00:03 2026 daemon.info dnsmasq[1234]: reply router.example is 198.51.100.99
+Thu Dec 17 10:00:03 2026 daemon.info dnsmasq[1234]: /etc/hosts client-01 is 192.0.2.21

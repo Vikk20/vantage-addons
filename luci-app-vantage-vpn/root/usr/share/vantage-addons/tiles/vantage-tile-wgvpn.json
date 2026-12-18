@@ -1,0 +1,10 @@
+{
+	"vantage-tile-wgvpn": {
+		"description": "Vantage dashboard: the WireGuard VPN tile (vantage.tile.wgvpn status, read-only)",
+		"read": {
+			"ubus": {
+				"vantage.tile.wgvpn": [ "status" ]
+			}
+		}
+	}
+}

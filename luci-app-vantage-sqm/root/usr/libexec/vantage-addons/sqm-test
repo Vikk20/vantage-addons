@@ -1,0 +1,11 @@
+#!/usr/bin/ucode -S
+// luci-app-vantage-sqm: detached latency-under-load worker, started by
+// vantage-sqmd via start-stop-daemon.
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+'use strict';
+
+import * as uloop from 'uloop';
+import { PATHS, run_worker } from 'vantage.sqm_test';
+
+exit(run_worker(ARGV, PATHS, uloop));

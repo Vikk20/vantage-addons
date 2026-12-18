@@ -1,0 +1,104 @@
+{
+  "queues": [
+    {
+      "iface": "pppoe-wan",
+      "ifb": "ifb4pppoe-wan",
+      "qdisc": "cake",
+      "script": "piece_of_cake.qos",
+      "linklayer": "ethernet",
+      "overhead": 44,
+      "down_kbit": 200000,
+      "up_kbit": 50000,
+      "enabled": true
+    }
+  ],
+  "config": {
+    "target": "198.51.100.1",
+    "down_url": "https://sin-speed.hetzner.com/1GB.bin",
+    "up_url": "",
+    "warn_drops": 50,
+    "warn_delay_ms": 30,
+    "thresholds": { "a": 5, "b": 30, "c": 60, "d": 200 }
+  },
+  "now": {
+    "v": 1,
+    "enabled": true,
+    "qdisc": "cake",
+    "diffserv": "diffserv4",
+    "is_cake": true,
+    "dirs": {
+      "down": {
+        "rate": 84500000,
+        "conf_rate": 200000000,
+        "drops": 120,
+        "drops_ps": 0.5,
+        "marks": 42,
+        "marks_ps": 1.2,
+        "backlog": 1514,
+        "mem_used": 65536,
+        "mem_limit": 4194304,
+        "cap_est": 200000000,
+        "is_cake": true,
+        "saturated": false,
+        "avg_ms": 3.95,
+        "peak_ms": 14.8,
+        "tins": [
+          { "name": "Bulk", "thr": 12500000, "rate": 1200000, "avg_ms": 1.15, "peak_ms": 4.2, "base_ms": 0.18, "drops": 15, "marks": 4, "sparse": 1, "bulk": 1 },
+          { "name": "Best effort", "thr": 200000000, "rate": 72000000, "avg_ms": 3.95, "peak_ms": 14.8, "base_ms": 0.32, "drops": 98, "marks": 36, "sparse": 4, "bulk": 2 },
+          { "name": "Video", "thr": 100000000, "rate": 9800000, "avg_ms": 0.72, "peak_ms": 2.6, "base_ms": 0.11, "drops": 7, "marks": 2, "sparse": 2, "bulk": 0 },
+          { "name": "Voice", "thr": 50000000, "rate": 1500000, "avg_ms": 0.21, "peak_ms": 0.68, "base_ms": 0.045, "drops": 0, "marks": 0, "sparse": 1, "bulk": 0 }
+        ]
+      },
+      "up": {
+        "rate": 12400000,
+        "conf_rate": 50000000,
+        "drops": 31,
+        "drops_ps": 0,
+        "marks": 12,
+        "marks_ps": 0.2,
+        "backlog": 0,
+        "mem_used": 24576,
+        "mem_limit": 4194304,
+        "cap_est": 50000000,
+        "is_cake": true,
+        "saturated": false,
+        "avg_ms": 2.45,
+        "peak_ms": 9.4,
+        "tins": [
+          { "name": "Bulk", "thr": 3125000, "rate": 250000, "avg_ms": 0.85, "peak_ms": 3.1, "base_ms": 0.12, "drops": 3, "marks": 1, "sparse": 1, "bulk": 0 },
+          { "name": "Best effort", "thr": 50000000, "rate": 10500000, "avg_ms": 2.45, "peak_ms": 9.4, "base_ms": 0.21, "drops": 26, "marks": 11, "sparse": 3, "bulk": 1 },
+          { "name": "Video", "thr": 25000000, "rate": 1400000, "avg_ms": 0.42, "peak_ms": 1.8, "base_ms": 0.09, "drops": 2, "marks": 0, "sparse": 1, "bulk": 0 },
+          { "name": "Voice", "thr": 12500000, "rate": 250000, "avg_ms": 0.13, "peak_ms": 0.45, "base_ms": 0.03, "drops": 0, "marks": 0, "sparse": 1, "bulk": 0 }
+        ]
+      }
+    }
+  },
+  "tests": [
+    {
+      "id": "0123456789abcdef",
+      "at": 1797206400,
+      "target": "198.51.100.1",
+      "mode": "load",
+      "idle": { "median_ms": 8.1, "p90_ms": 9.2, "loss_pct": 0, "rate_down_bps": 420000, "rate_up_bps": 110000, "drops": 0, "marks": 0 },
+      "down": { "median_ms": 11.4, "p90_ms": 12.1, "loss_pct": 0, "rate_bps": 192000000, "drops": 18, "marks": 45 },
+      "added_ms": 4.0,
+      "down_added_ms": 4.0,
+      "up_added_ms": null,
+      "grade": "A",
+      "settings": { "download": 200000, "upload": 50000, "overhead": 44, "linklayer": "ethernet", "script": "piece_of_cake.qos" }
+    },
+    {
+      "id": "fedcba9876543210",
+      "at": 1797120000,
+      "target": "198.51.100.1",
+      "mode": "load",
+      "idle": { "median_ms": 8.2, "p90_ms": 9.5, "loss_pct": 0, "rate_down_bps": 300000, "rate_up_bps": 90000, "drops": 0, "marks": 0 },
+      "down": { "median_ms": 19.5, "p90_ms": 22.7, "loss_pct": 0, "rate_bps": 240000000, "drops": 95, "marks": 120 },
+      "added_ms": 14.5,
+      "down_added_ms": 14.5,
+      "up_added_ms": null,
+      "grade": "B",
+      "settings": { "download": 250000, "upload": 50000, "overhead": 44, "linklayer": "ethernet", "script": "piece_of_cake.qos" }
+    }
+  ]
+}

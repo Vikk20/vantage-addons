@@ -1,0 +1,757 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8"
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "%d %% retries"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/panel/wifi.js
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "%d MHz"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "%d dBm"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "%d networks nearby on channel %d; channels %s have fewer."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "%d of %d readings"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "%d of %d rooms get a good 5 GHz signal"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "%d s ago"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "%s on %s"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "%s on %s (from %s, %d s ago)"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "%s · %d devices"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "%s · %d devices · %d weak"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "%s, %d dB weaker than the best"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "(hidden)"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/panel/wifi.js
+msgid "1-hour Wi-Fi link rate chart"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/panel/wifi.js
+msgid "1-hour Wi-Fi signal chart"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/panel/wifi.js
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "2.4 GHz"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/panel/wifi.js
+msgid "24-hour Wi-Fi signal chart"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/panel/wifi.js
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "5 GHz"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "5 GHz is weak here (%d dBm) but 2.4 GHz holds up (%d dBm). Devices that stay in this room do better on 2.4 GHz."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/panel/wifi.js
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "6 GHz"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "A scan ran recently on this radio. Wait a minute before scanning again."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/wifi-timeline.js
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Access point"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Access point is not reporting."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Add rooms to get per-room placement advice."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Add rooms to measure Wi-Fi coverage around the home."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Advice"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/panel/wifi.js
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Airtime"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Alias"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "All bands"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "All hosts"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Asking the phone about every access point: %d of %d"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/panel/wifi.js
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Band"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/wifi-timeline.js
+msgid "Bands"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Best here"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Both bands are weak here. The strongest you reached was %d dBm (%s). Moving an access point closer, or adding one, would help."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Busy"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Cancel"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Change"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Channel"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Channel map"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Channel very busy (%d %): devices will be slower."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Channels"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Choose or add a room"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/wifi-timeline.js
+msgid "Clear"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Connected"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Could not add room (1–32 characters, unique name)."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Could not rename room."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Could not start a scan on this radio."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Could not start measurement."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Coverage by room"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "DHCP"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Dashed line: −67 dBm (good 5 GHz)"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Delete"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Delete %s"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Device"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Devices"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Every access point by room"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/panel/wifi.js
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Excellent"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/wifi-timeline.js
+msgid "Export CSV"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Failed"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/panel/wifi.js
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Fair"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Fast 5 GHz here. Nothing to change."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Filter by band"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Filter by host"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/panel/wifi.js
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Good"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Healthy"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Healthy."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/panel/wifi.js
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Host"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Last scan: %s"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Last seen"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Link"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/panel/wifi.js
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Link rate"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/panel/wifi.js
+msgid "Link rate (1 h)"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Link rate: %s"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Loading channel map..."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/wifi-timeline.js
+msgid "Mark room"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/wifi-timeline.js
+msgid "Marked rooms"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Measure 2.4 GHz here too: connect the phone to a 2.4 GHz-only network for the test."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Measure 5 GHz here too: connect the phone to a 5 GHz network for the test."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Measured by the phone itself, so it can differ from the readings above, which the access point takes. A dash: the phone did not report it, often because a stronger one shares the channel."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Measurement timed out."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/wifi-timeline.js
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Median signal"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/panel/wifi.js
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Mode"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Nearby networks"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Network"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "New room"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "New room name"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "No Wi-Fi devices connected."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "No Wi-Fi radios found."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "No channel data reported for this band."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "No devices connected"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "No live readings while access point is offline."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "No neighbouring networks cached."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "No readings: is the phone still on Wi-Fi?"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/wifi-timeline.js
+msgid "No room marks recorded yet."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "No room measurements saved yet."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "No rooms added yet."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "No scan of all access points yet. It runs with every room test."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "No scan results kept by the driver."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Not measured yet."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Not reporting"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Not reporting: error"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Not reporting: timeout"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Phone was on"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Power"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Private address"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Private address %s"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Radios"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/wifi-timeline.js
+msgid "Readings"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/wifi-timeline.js
+msgid "Recording in this browser tab (%d readings)"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Rename"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Rename %s"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Reporting"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/panel/wifi.js
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Retries"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/wifi-timeline.js
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Room"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/wifi-timeline.js
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Room name"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Room signal comparison chart"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Rooms"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Router"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "SSID"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Sampling every %d s."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/wifi-timeline.js
+msgid "Save mark"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Saved in router RAM; enable Off-router storage to keep across reboots."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Saved off-router (%s)."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Saved results"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Scan now (%s)"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Scan started; updating results shortly."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Scanning takes a few seconds and can briefly slow devices on this radio."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Search by name or MAC"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Select a connected Wi-Fi device to see live readings."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Show %d more"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/panel/wifi.js
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Signal"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/panel/wifi.js
+msgid "Signal (1 h)"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/panel/wifi.js
+msgid "Signal (24 h)"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Signal distribution across connected devices"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Signal is fine but many frames are resent (%d %%): likely interference on channel %d. Try another channel under Channels."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Signal strength scale"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/wifi-timeline.js
+msgid "Start"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/wifi-timeline.js
+msgid "Start a walk test to plot signal over time."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Static lease"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/wifi-timeline.js
+msgid "Stop"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/wifi-timeline.js
+msgid "Tab-only mode: samples stay in this browser tab (%d readings)."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Take readings in %s"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Takes about 20 s"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Takes about 60 s"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "The device did not answer the scan of all access points. Keep its screen on and try again."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "The phone moved to another radio while measuring."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "The scan of all access points needs the Roaming add-on."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "This access point's report does not include it."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "This device cannot report other access points (no 802.11k beacon reports)."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "This device is not connected to Wi-Fi right now."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/panel/wifi.js
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/wifi-timeline.js
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "This router"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Timeline"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/wifi-timeline.js
+msgid "Timeline walk test"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Traffic now"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Two of your radios share channel %d (%s)."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Use the 2.4 GHz network \"%s\"."
+msgstr ""
+
+#: luci-app-vantage-wifi/root/usr/share/rpcd/acl.d/luci-app-vantage-wifi.json
+msgid "Vantage add-ons: Wi-Fi health (read-only radio, station, channel and walk test views)"
+msgstr ""
+
+#: luci-app-vantage-wifi/root/usr/share/rpcd/acl.d/luci-app-vantage-wifi.json
+msgid "Vantage add-ons: run Wi-Fi walk tests and edit saved rooms"
+msgstr ""
+
+#: luci-app-vantage-wifi/root/usr/share/rpcd/acl.d/luci-app-vantage-wifi.json
+msgid "Vantage add-ons: trigger a Wi-Fi channel scan on local radios"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Vendor"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Verdict"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Waiting for report"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Walk measurement failed."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Walk test"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/wifi-timeline.js
+msgid "Walk test timeline chart"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/panel/wifi.js
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Weak"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Weak or retrying only"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "When"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Where"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Which device is this?"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/panel/wifi.js
+msgid "Wi-Fi"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/panel/wifi.js
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Wi-Fi %d"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Wi-Fi channel map for %s"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+#: luci-app-vantage-wifi/root/usr/share/luci/menu.d/luci-app-vantage-wifi.json
+msgid "Wi-Fi health"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Wi-Fi monitoring is not available right now (is vantage-netd running?)."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Width"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Your %s radios overlap on %d–%d."
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/wifi-timeline.js
+msgid "gap %d s"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "idle"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "mDNS"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "of which this radio sending: %du00a0%"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "radar"
+msgstr ""

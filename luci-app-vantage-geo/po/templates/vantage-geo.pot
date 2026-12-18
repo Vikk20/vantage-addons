@@ -1,0 +1,301 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8"
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/vantage/addons/panel/geo.js
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "%d %%"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "%s received · %s sent"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "+ %d more"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "30 days"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "7 days"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "ASN data: iptoasn.com"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Abroad"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "All devices"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "App"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Auto-rotate"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Both"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Busiest destinations"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "By network"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Choose country…"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Content networks"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Content networks often serve files locally even when registered abroad"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Countries"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Country"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+#: luci-app-vantage-geo/root/usr/share/luci/menu.d/luci-app-vantage-geo.json
+msgid "Data map"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Destination"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Destinations"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Device"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Devices"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Direction"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Everyone else"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Fetch now"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Fetching…"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Globe: arcs from home to %d countries"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Home ISP / Abroad"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Home country"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "IP geolocation by DB-IP"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Inside home ISP"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Kept since %s"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Land: Natural Earth"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Live"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Location data damaged"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Location data from %s"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Location data is not on the router yet. It is fetched from your off-router storage at start; admins can fetch it now."
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Location data missing"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Location data ready"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/vantage/addons/panel/geo.js
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Location unknown"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Map service is not running."
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Network"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Network unknown"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "No destinations in this period."
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "No internet traffic in this period."
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/vantage/addons/panel/geo.js
+msgid "No traffic by country recorded today."
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Not saved off-router since %s"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "On the far side:"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/vantage/addons/panel/geo.js
+msgid "Open in Data map"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Overview"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Owner"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Owners"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Period"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Received"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Recv rate"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Rest of home country"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Save"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Saved off-router %s"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Sent"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Sent rate"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Set home to see what stays in the country"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "The location data file is damaged."
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Today"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Traffic"
+msgstr ""
+
+#: luci-app-vantage-geo/root/usr/share/rpcd/acl.d/luci-app-vantage-geo.json
+msgid "Vantage add-ons: read traffic totals by country, network and owner and busiest destinations (reveals per-device destinations)"
+msgstr ""
+
+#: luci-app-vantage-geo/root/usr/share/rpcd/acl.d/luci-app-vantage-geo.json
+msgid "Vantage add-ons: set home country/network for the Data map and fetch the GeoIP database"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/vantage/addons/panel/geo.js
+msgid "Where data goes today"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Where is home?"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Yesterday"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "access"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "cdn"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "line width = share of data"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "to servers in %s"
+msgstr ""

@@ -1,0 +1,39 @@
+#!/usr/bin/ucode -S
+// luci-app-vantage-roam: the way back to a paired AP. Started by roam-ingest
+// with its own pid; prints each `vantage.roam.down` ubus event (a beacon
+// request of the Wi-Fi room test) as one line to the AP's SSH session. Ends
+// with roam-ingest.
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+'use strict';
+
+import * as fs from 'fs';
+import * as ubus from 'ubus';
+import * as uloop from 'uloop';
+import * as roam from 'vantage.addons.roam';
+
+let parent = match(ARGV[0] ?? '', /^[0-9]+$/) ? ARGV[0] : null;
+if (!parent)
+	exit(1);
+
+uloop.init();
+let conn = ubus.connect();
+if (!conn)
+	exit(1);
+
+let listener = conn.listener('vantage.roam.down', (ev, msg) => {
+	let job = roam.valid_beacon_req(msg);
+	if (!job)
+		return;
+	if (!fs.stdout.write(sprintf('%J\n', job)) || !fs.stdout.flush())
+		uloop.end();
+});
+
+let tm;
+tm = uloop.timer(10000, () => {
+	if (index(fs.readfile('/proc/' + parent + '/cmdline', 512) ?? '', 'roam-ingest') < 0)
+		return uloop.end();
+	tm.set(10000);
+});
+
+uloop.run();

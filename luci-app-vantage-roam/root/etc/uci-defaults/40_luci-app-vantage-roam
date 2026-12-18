@@ -1,0 +1,11 @@
+#!/bin/sh
+[ -f /etc/config/vantage_addons ] || touch /etc/config/vantage_addons
+uci -q get vantage_addons.roam >/dev/null || uci set vantage_addons.roam=roam
+for kv in enabled=1 role=auto keep_days=7 max_events=20000 pingpong_n=3 pingpong_window=120 pingpong_clear=600 usteer_poll=30; do
+	k=${kv%%=*}
+	v=${kv#*=}
+	uci -q get "vantage_addons.roam.$k" >/dev/null || uci set "vantage_addons.roam.$k=$v"
+done
+uci -q commit vantage_addons
+[ -x /etc/init.d/vantage-netd ] && /etc/init.d/vantage-netd enable >/dev/null 2>&1
+exit 0

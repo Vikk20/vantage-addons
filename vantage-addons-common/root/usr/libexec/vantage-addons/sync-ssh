@@ -1,0 +1,12 @@
+#!/usr/bin/ucode -S
+// vantage-addons-common: one transfer of the off-router sync, started by
+// vantage-netd. See vantage.addons.syncssh for the arguments.
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+'use strict';
+
+import { main, PATHS } from 'vantage.addons.syncssh';
+
+let res = main(ARGV, PATHS);
+print(sprintf('%J\n', res));
+exit(res?.ok ? 0 : 1);

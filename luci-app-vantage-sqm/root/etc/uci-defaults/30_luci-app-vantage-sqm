@@ -1,0 +1,29 @@
+#!/bin/sh
+# Add default vantage_addons.sqm options if missing, never overwriting
+# user values, and ensure vantage-netd is enabled while an add-on exists.
+
+uci -q get vantage_addons.sqm >/dev/null || uci -q set vantage_addons.sqm=sqm
+set_default() {
+	uci -q get "vantage_addons.sqm.$1" >/dev/null || uci -q set "vantage_addons.sqm.$1=$2"
+}
+
+set_default warn_drops 50
+set_default warn_delay_ms 30
+set_default test_target ''
+set_default test_down_url 'https://speed.cloudflare.com/__down?bytes=90000000'
+set_default test_up_url ''
+set_default grade_a_ms 5
+set_default grade_b_ms 30
+set_default grade_c_ms 60
+set_default grade_d_ms 200
+uci -q commit vantage_addons
+
+[ -x /etc/init.d/vantage-netd ] && {
+	/etc/init.d/vantage-netd enabled || /etc/init.d/vantage-netd enable
+	/etc/init.d/vantage-netd start
+}
+[ -x /etc/init.d/vantage-sqmd ] && {
+	/etc/init.d/vantage-sqmd enabled || /etc/init.d/vantage-sqmd enable
+	/etc/init.d/vantage-sqmd start
+}
+exit 0

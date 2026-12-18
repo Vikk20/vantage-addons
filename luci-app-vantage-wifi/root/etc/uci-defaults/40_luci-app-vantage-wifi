@@ -1,0 +1,12 @@
+#!/bin/sh
+[ -f /etc/config/vantage_addons ] || touch /etc/config/vantage_addons
+uci -q get vantage_addons.wifi >/dev/null || uci set vantage_addons.wifi='wifi'
+for kv in enabled=1 idle_every=60 view_every=10 weak_dbm=-72 retries_warn=15 \
+	walk_n_local=10 walk_n_ap=6 walk_excellent=-55 walk_good=-67 walk_fair=-75 use_aps=1; do
+	k=${kv%%=*}
+	v=${kv#*=}
+	uci -q get "vantage_addons.wifi.$k" >/dev/null || uci set "vantage_addons.wifi.$k=$v"
+done
+uci -q commit vantage_addons
+[ -x /etc/init.d/vantage-netd ] && /etc/init.d/vantage-netd enable >/dev/null 2>&1
+exit 0

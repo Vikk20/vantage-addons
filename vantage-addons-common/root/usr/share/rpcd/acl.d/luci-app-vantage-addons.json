@@ -1,0 +1,40 @@
+{
+	"luci-app-vantage-addons": {
+		"description": "Vantage add-ons: the device page and the Insights overview (each add-on's tile headline; a wildcard, which the dashboard does not take as a tile of its own)",
+		"read": {
+			"ubus": {
+				"luci.vantage.addons": [
+					"device"
+				],
+				"vantage.tile.*": [
+					"status"
+				]
+			}
+		}
+	},
+	"luci-app-vantage-addons-sync": {
+		"description": "Vantage add-ons: set up off-router storage (key, server, host key) and push or pull now",
+		"read": {
+			"ubus": {
+				"luci.vantage.sync": [
+					"status"
+				]
+			}
+		},
+		"write": {
+			"ubus": {
+				"luci.vantage.sync": [
+					"sync_setup",
+					"sync_key",
+					"replace_key",
+					"sync_probe",
+					"sync_trust",
+					"sync_test",
+					"sync_now",
+					"pull_now",
+					"set"
+				]
+			}
+		}
+	}
+}

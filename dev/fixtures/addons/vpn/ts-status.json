@@ -1,0 +1,35 @@
+{
+	"Version": "1.80.2-tExample-gExample",
+	"BackendState": "Running",
+	"AuthURL": "https://login.example.com/a/0123abcd",
+	"TailscaleIPs": [ "198.51.100.1", "2001:db8:7a::1" ],
+	"Self": {
+		"ID": "nSelf0CNTRL",
+		"HostName": "router",
+		"DNSName": "router.tailnet.example.",
+		"TailscaleIPs": [ "198.51.100.1", "2001:db8:7a::1" ],
+		"Relay": "fra",
+		"PublicKey": "nodekey:0000",
+		"Online": true
+	},
+	"Health": [ "Example warning: a route is not approved yet" ],
+	"CurrentTailnet": { "Name": "tailnet.example", "MagicDNSSuffix": "tailnet.example", "MagicDNSEnabled": true },
+	"Peer": {
+		"nodekey:0001": {
+			"ID": "nExit1CNTRL", "HostName": "server-01", "DNSName": "server-01.tailnet.example.", "OS": "linux",
+			"TailscaleIPs": [ "198.51.100.11", "2001:db8:7a::11" ], "Online": true, "Active": true,
+			"ExitNode": false, "ExitNodeOption": true, "CurAddr": "203.0.113.11:41641", "Relay": "fra",
+			"RxBytes": 4096, "TxBytes": 2048, "LastSeen": "0001-01-01T00:00:00Z"
+		},
+		"nodekey:0002": {
+			"ID": "nPhone2CNTRL", "HostName": "client-02", "DNSName": "client-02.tailnet.example.", "OS": "android",
+			"TailscaleIPs": [ "198.51.100.12" ], "Online": false, "Active": false,
+			"ExitNode": false, "ExitNodeOption": false, "CurAddr": "", "Relay": "ams",
+			"RxBytes": 0, "TxBytes": 0, "LastSeen": "2026-12-01T10:00:00Z"
+		},
+		"nodekey:0003": {
+			"ID": "nShared3CNTRL", "HostName": "server-03", "DNSName": "server-03.other.example.", "OS": "linux",
+			"TailscaleIPs": [ "198.51.100.13" ], "Online": true, "ShareeNode": true, "ExitNodeOption": true
+		}
+	}
+}

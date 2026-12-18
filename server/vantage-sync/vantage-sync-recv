@@ -1,0 +1,275 @@
+#!/usr/bin/env python3
+# vantage-sync receiver: the forced command of each router's key in
+# ~vantage-sync/.ssh/authorized_keys. Stores and returns the small blobs a
+# router keeps off its flash (spec 06-server-sync section 4).
+#
+#   command="/usr/local/lib/vantage-sync/vantage-sync-recv <router id>"
+#
+# The router id in authorized_keys is the authority: a request naming
+# another id is denied, so one router's key can neither read nor overwrite
+# another's data. Exceptions, both read-only: the shared blobs the server
+# publishes (geo-db, favicons), and a blob one router publishes for the
+# others (vantage-sync.conf `publish = wan:<router id>`: the access points
+# read the router's WAN addresses, spec 07-patches 2.3).
+# Python 3.9+, standard library only.
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+import hashlib
+import json
+import os
+import re
+import sys
+import time
+
+ROOT = os.environ.get('VANTAGE_SYNC_ROOT', '/var/lib/vantage-sync')
+CONF = os.environ.get('VANTAGE_SYNC_CONF', '/etc/vantage-sync.conf')
+IDENT = re.compile(r'^[a-z0-9-]{1,32}$')
+HEX64 = re.compile(r'^[0-9a-f]{64}$')
+DEFAULT_BLOBS = ['geo-days', 'perf-24h', 'perf-boots', 'wifi-rooms', 'sqm-tests', 'roam-log', 'wan',
+                 'favicon-domains']
+SHARED = {'geo-db', 'favicons'}
+MAX_PUT = 4 * 1024 * 1024
+QUOTA = 64 * 1024 * 1024
+KEEP = 2   # previous generations: .1.gz, .2.gz
+
+EXIT = {'ok': 0, 'bad': 2, 'quota': 3, 'denied': 4, 'missing': 5, 'usage': 64}
+
+
+class Fail(Exception):
+    def __init__(self, code):
+        super().__init__(code)
+        self.code = code
+
+
+def log(router, verb, blob, size, result):
+    # one line per request, never content (journald via sshd)
+    sys.stderr.write('vantage-sync %s router=%s verb=%s blob=%s size=%s result=%s\n' % (
+        time.strftime('%Y-%m-%dT%H:%M:%S'), router or '-', verb or '-', blob or '-',
+        '-' if size is None else size, result))
+
+
+def config():
+    conf = {'blobs': list(DEFAULT_BLOBS), 'quota': QUOTA, 'max_put': MAX_PUT, 'publish': {}}
+    try:
+        with open(CONF, encoding='utf-8') as f:
+            for line in f:
+                line = line.split('#', 1)[0].strip()
+                if not line or '=' not in line:
+                    continue
+                k, v = (x.strip() for x in line.split('=', 1))
+                if k == 'blobs':
+                    conf['blobs'] = [b for b in v.replace(',', ' ').split() if IDENT.match(b)]
+                elif k == 'publish':
+                    for pair in v.replace(',', ' ').split():
+                        b, _, owner = pair.partition(':')
+                        if IDENT.match(b) and IDENT.match(owner) and b not in SHARED:
+                            conf['publish'][b] = owner
+                elif k in ('quota', 'max_put') and v.isdigit():
+                    conf[k] = int(v)
+    except OSError:
+        pass
+    return conf
+
+
+def gens(d, blob):
+    p = os.path.join(d, blob + '.gen')
+    try:
+        with open(p, encoding='ascii') as f:
+            return int(f.read().strip() or 0)
+    except (OSError, ValueError):
+        return 0
+
+
+def used(d):
+    total = 0
+    try:
+        for e in os.scandir(d):
+            if e.is_file(follow_symlinks=False):
+                total += e.stat(follow_symlinks=False).st_size
+    except OSError:
+        pass
+    return total
+
+
+def write_atomic(path, data):
+    tmp = path + '.tmp'
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    try:
+        _write_all(fd, data)
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+    os.rename(tmp, path)
+
+
+def _write_all(fd, data):
+    view = memoryview(data)
+    while view:
+        n = os.write(fd, view)
+        view = view[n:]
+
+
+def read_exact(stream, n):
+    buf = bytearray()
+    while len(buf) < n:
+        chunk = stream.read(min(65536, n - len(buf)))
+        if not chunk:
+            break
+        buf += chunk
+    return bytes(buf)
+
+
+def do_ping(d, out):
+    n = 0
+    size = 0
+    try:
+        for e in os.scandir(d):
+            if e.name.endswith('.gz') and not e.name.endswith('.1.gz') and not e.name.endswith('.2.gz'):
+                n += 1
+                size += e.stat().st_size
+    except OSError:
+        pass
+    out.write(b'vantage-sync 1 %d %d\n' % (n, size))
+
+
+def do_put(d, blob, size, sha, conf, inp, out):
+    if blob not in conf['blobs']:
+        raise Fail('denied')
+    if size > conf['max_put']:
+        raise Fail('quota')       # refused before reading anything
+    cur = os.path.join(d, blob + '.gz')
+    old = os.path.getsize(cur) if os.path.exists(cur) else 0
+    if used(d) - old + size > conf['quota']:
+        raise Fail('quota')
+    data = read_exact(inp, size)
+    if len(data) != size or inp.read(1):
+        raise Fail('bad')
+    if hashlib.sha256(data).hexdigest() != sha:
+        raise Fail('bad')
+    if data[:2] != b'\x1f\x8b':
+        raise Fail('bad')
+    tmp = cur + '.new'
+    write_atomic(tmp, data)
+    # current -> .1 -> .2
+    for i in range(KEEP, 1, -1):
+        src = os.path.join(d, '%s.%d.gz' % (blob, i - 1))
+        if os.path.exists(src):
+            os.replace(src, os.path.join(d, '%s.%d.gz' % (blob, i)))
+    if os.path.exists(cur):
+        os.replace(cur, os.path.join(d, blob + '.1.gz'))
+    os.replace(tmp, cur)
+    gen = gens(d, blob) + 1
+    write_atomic(os.path.join(d, blob + '.gen'), b'%d\n' % gen)
+    out.write(b'ok %d\n' % gen)
+
+
+def stored(router, blob, conf):
+    if blob in SHARED:
+        return os.path.join(ROOT, '_shared', blob + '.gz')
+    # a published blob is the publisher's, whoever asks
+    return os.path.join(ROOT, conf['publish'].get(blob, router), blob + '.gz')
+
+
+def do_get(router, blob, conf, out):
+    if blob not in conf['blobs'] and blob not in SHARED:
+        raise Fail('denied')
+    p = stored(router, blob, conf)
+    try:
+        with open(p, 'rb') as f:
+            while True:
+                chunk = f.read(65536)
+                if not chunk:
+                    break
+                out.write(chunk)
+    except FileNotFoundError:
+        raise Fail('missing')
+
+
+def do_stat(d, conf, out):
+    for blob in conf['blobs']:
+        p = os.path.join(d, blob + '.gz')
+        try:
+            st = os.stat(p)
+        except OSError:
+            continue
+        with open(p, 'rb') as f:
+            h = hashlib.sha256(f.read()).hexdigest()
+        out.write(b'%s %d %s %d %d\n' % (blob.encode(), st.st_size, h.encode(), int(st.st_mtime), gens(d, blob)))
+
+
+def do_manifest(blob, out):
+    if blob not in SHARED:
+        raise Fail('usage')
+    p = os.path.join(ROOT, '_shared', blob + '.json')
+    try:
+        with open(p, 'rb') as f:
+            data = f.read(65536)
+    except FileNotFoundError:
+        raise Fail('missing')
+    json.loads(data)
+    out.write(data)
+
+
+def main(argv, env, inp, out):
+    if len(argv) != 2 or not IDENT.match(argv[1]):
+        log(None, None, None, None, 'usage')
+        return EXIT['usage']
+    me = argv[1]
+    words = env.get('SSH_ORIGINAL_COMMAND', '').split()
+    verb = words[1] if len(words) > 1 else None
+    blob = None
+    size = None
+    try:
+        if len(words) < 3 or words[0] != 'v1':
+            raise Fail('usage')
+        router = words[2]
+        if not IDENT.match(router):
+            raise Fail('usage')
+        if router != me:
+            raise Fail('denied')
+        conf = config()
+        d = os.path.join(ROOT, me)
+        os.makedirs(d, mode=0o700, exist_ok=True)
+        if verb == 'ping' and len(words) == 3:
+            do_ping(d, out)
+        elif verb == 'stat' and len(words) == 3:
+            do_stat(d, conf, out)
+        elif verb == 'put' and len(words) == 6:
+            blob = words[3]
+            if not IDENT.match(blob) or not words[4].isdigit() or not HEX64.match(words[5]):
+                raise Fail('usage')
+            size = int(words[4])
+            if blob in SHARED or conf['publish'].get(blob, me) != me:
+                raise Fail('denied')
+            do_put(d, blob, size, words[5], conf, inp, out)
+        elif verb == 'get' and len(words) == 4:
+            blob = words[3]
+            if not IDENT.match(blob):
+                raise Fail('usage')
+            do_get(me, blob, conf, out)
+        elif verb == 'manifest' and len(words) == 4:
+            blob = words[3]
+            if not IDENT.match(blob):
+                raise Fail('usage')
+            do_manifest(blob, out)
+        else:
+            raise Fail('usage')
+    except Fail as e:
+        log(me, verb, blob, size, e.code)
+        if e.code == 'usage':
+            sys.stderr.write('usage\n')
+        else:
+            out.write(e.code.encode() + b'\n')
+        return EXIT[e.code]
+    except (OSError, ValueError):
+        log(me, verb, blob, size, 'bad')
+        return EXIT['bad']
+    log(me, verb, blob, size, 'ok')
+    return 0
+
+
+if __name__ == '__main__':
+    os.umask(0o077)
+    rc = main(sys.argv, os.environ, sys.stdin.buffer, sys.stdout.buffer)
+    sys.stdout.flush()
+    sys.exit(rc)

@@ -1,0 +1,9 @@
+{ "oldest": "2026-12-17T10:00:00Z", "data": [
+  { "time": "2026-12-17T15:30:02.500+05:30", "client": "192.0.2.1", "question": { "name": "www.example.com", "type": "A", "class": "IN" }, "elapsedMs": "1.2", "status": "NOERROR",
+    "answer": [ { "type": "CNAME", "value": "cdn.example.net", "ttl": 300 }, { "type": "A", "value": "198.51.100.7", "ttl": 60 } ] },
+  { "time": "2026-12-17T10:00:01Z", "client": "192.0.2.21", "question": { "name": "video.example.org", "type": "AAAA" },
+    "answer": [ { "type": "AAAA", "value": "2001:db8:ffff::1", "ttl": 120 } ] },
+  { "time": "2026-12-17T10:00:00Z", "client": "192.0.2.22", "question": { "name": "bad name", "type": "A" }, "answer": [ { "type": "A", "value": "198.51.100.66", "ttl": 1 } ] },
+  { "time": "not a time", "client": "192.0.2.22", "question": { "name": "x.example", "type": "A" } },
+  "junk"
+] }

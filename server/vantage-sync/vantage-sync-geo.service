@@ -1,0 +1,17 @@
+[Unit]
+Description=Vantage add-ons: build and publish the GeoIP database
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=vantage-sync
+Group=vantage-sync
+ExecStart=/usr/local/lib/vantage-sync/geo-update
+Nice=10
+IOSchedulingClass=idle
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/vantage-sync/_shared

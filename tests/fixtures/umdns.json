@@ -1,0 +1,3 @@
+{ "client-30.local": { "ipv4": "198.51.100.30" },
+  "printer.local": { "ipv4": "192.0.2.22" },
+  "printer-2.local": { "ipv4": "192.0.2.22" } }

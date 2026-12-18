@@ -1,0 +1,20 @@
+{
+	"luci-app-vantage-perf": {
+		"description": "Vantage add-ons: performance monitor (read-only CPU and memory by service group, 1 h and 24 h history, programs and restarts)",
+		"read": {
+			"ubus": {
+				"luci.vantage.perf": [ "status", "now", "history", "programs", "boots" ],
+				"luci.vantage.addons": [ "services" ],
+				"luci.vantage.sync": [ "status" ]
+			}
+		}
+	},
+	"luci-app-vantage-perf-admin": {
+		"description": "Vantage add-ons: switch performance monitoring on or off",
+		"write": {
+			"ubus": {
+				"luci.vantage.addons": [ "service" ]
+			}
+		}
+	}
+}

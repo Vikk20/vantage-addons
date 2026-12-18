@@ -1,0 +1,43 @@
+{
+	"luci-app-vantage-wifi": {
+		"description": "Vantage add-ons: Wi-Fi health (read-only radio, station, channel and walk test views)",
+		"read": {
+			"ubus": {
+				"luci.vantage.wifi": [
+					"status",
+					"radios",
+					"stations",
+					"station",
+					"channels",
+					"rooms",
+					"walk_status"
+				]
+			}
+		}
+	},
+	"luci-app-vantage-wifi-walk": {
+		"description": "Vantage add-ons: run Wi-Fi walk tests and edit saved rooms",
+		"write": {
+			"ubus": {
+				"luci.vantage.wifi": [
+					"room_add",
+					"room_rename",
+					"room_delete",
+					"result_delete",
+					"walk_start",
+					"walk_cancel"
+				]
+			}
+		}
+	},
+	"luci-app-vantage-wifi-admin": {
+		"description": "Vantage add-ons: trigger a Wi-Fi channel scan on local radios",
+		"write": {
+			"ubus": {
+				"luci.vantage.wifi": [
+					"scan"
+				]
+			}
+		}
+	}
+}

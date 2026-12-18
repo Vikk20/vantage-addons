@@ -1,0 +1,8 @@
+{
+	"phy0-ap0": [
+		{ "survey_info": { "frequency": 2437, "in_use": true, "noise": -94, "time": 110000, "time_busy": 22500, "time_tx": 6000, "time_rx": 11000 } }
+	],
+	"phy1-ap0": [
+		{ "survey_info": { "frequency": 5180, "in_use": true, "noise": -96, "time": 210000, "time_busy": 10000, "time_tx": 2000, "time_rx": 5000 } }
+	]
+}

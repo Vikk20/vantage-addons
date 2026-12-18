@@ -1,0 +1,19 @@
+{
+	"up": true,
+	"pending": false,
+	"available": true,
+	"autostart": true,
+	"dynamic": false,
+	"uptime": 86400,
+	"l3_device": "wan",
+	"proto": "dhcpv6",
+	"device": "wan",
+	"ipv4-address": [],
+	"ipv6-address": [
+		{ "address": "fe80::1", "mask": 64 },
+		{ "address": "2001:db8::2", "mask": 64 }
+	],
+	"ipv6-prefix": [
+		{ "address": "2001:db8:1::", "mask": 56 }
+	]
+}

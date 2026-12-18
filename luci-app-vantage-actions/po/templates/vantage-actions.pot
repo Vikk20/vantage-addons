@@ -1,0 +1,408 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8"
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "%d s remaining"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "%s packets"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "10 seconds"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "30 seconds"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "60 seconds"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/view/vantage/blocked.js
+msgid "Action"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "Action failed on the router."
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/view/vantage/blocked.js
+msgid "Alias"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "Also fix its IPv4 address"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "Also fix its address"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "Also fix its address to %s"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "Another packet capture is already running on the router."
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+#: luci-app-vantage-actions/htdocs/luci-static/resources/view/vantage/blocked.js
+msgid "Block"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/view/vantage/blocked.js
+msgid "Block a device"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/view/vantage/blocked.js
+msgid "Block a device..."
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "Block internet"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+#: luci-app-vantage-actions/htdocs/luci-static/resources/view/vantage/blocked.js
+msgid "Block internet for %s? It stays on your network but cannot reach the internet until you unblock it."
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/view/vantage/blocked.js
+msgid "Block list"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/view/vantage/blocked.js
+#: luci-app-vantage-actions/root/usr/share/luci/menu.d/luci-app-vantage-actions.json
+msgid "Blocked devices"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/view/vantage/blocked.js
+msgid "Blocked since"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+#: luci-app-vantage-actions/htdocs/luci-static/resources/view/vantage/blocked.js
+msgid "Cancel"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "Capture download started; temporary file removed from the router."
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "Capture duration"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "Capture rate limit reached. Try again later."
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "Capture ready: %s"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "Captures everything this device sends and receives through the router, including contents of unencrypted traffic."
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "Clear"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "Close"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "Controls"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/view/vantage/blocked.js
+msgid "Could not re-apply firewall rules."
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "Could not save Vantage name."
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/view/vantage/blocked.js
+msgid "Could not update the firewall table."
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/view/vantage/blocked.js
+msgid "DHCP"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "DHCP hostname"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "DHCP name"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "DHCP name removed."
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "DHCP name updated."
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/view/vantage/blocked.js
+msgid "Device"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/view/vantage/blocked.js
+msgid "Device blocked."
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "Device icon"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/view/vantage/blocked.js
+msgid "Device unblocked."
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "Discard"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "Download"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "Duration"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/view/vantage/blocked.js
+msgid "Enter MAC address manually"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/view/vantage/blocked.js
+msgid "Enter a MAC address or pick a known device."
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "Enter a valid IPv4 address."
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/view/vantage/blocked.js
+msgid "Enter a valid device MAC address (router and access point addresses cannot be blocked)."
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "Enter a valid hostname label (letters, digits, hyphens)."
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/view/vantage/blocked.js
+msgid "Filter devices"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/view/vantage/blocked.js
+msgid "Firewall rules applied."
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "Fixed IPv4 address"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "Icon"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "Install tcpdump-mini to capture traffic."
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "Internet access blocked."
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "Internet access unblocked."
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "Internet blocked since %s"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "Invalid value."
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "It stays connected to %s; only its internet is blocked (the router does the blocking)."
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/view/vantage/blocked.js
+msgid "Known device"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/view/vantage/blocked.js
+msgid "Last seen"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/view/vantage/blocked.js
+msgid "MAC address"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "Managed entry"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "Name"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/view/vantage/blocked.js
+msgid "No device is blocked."
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/view/vantage/blocked.js
+msgid "Note"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+#: luci-app-vantage-actions/htdocs/luci-static/resources/view/vantage/blocked.js
+msgid "Optional note"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+#: luci-app-vantage-actions/htdocs/luci-static/resources/view/vantage/blocked.js
+msgid "Optional note (up to 64 characters)"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "Packet capture"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/view/vantage/blocked.js
+msgid "Private address"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+#: luci-app-vantage-actions/htdocs/luci-static/resources/view/vantage/blocked.js
+msgid "Private address %s"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/view/vantage/blocked.js
+msgid "Re-apply"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "Record 30 s of traffic"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "Rename"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/view/vantage/blocked.js
+msgid "Router"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/view/vantage/blocked.js
+msgid "Rules active"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/view/vantage/blocked.js
+msgid "Rules missing: the firewall table was not found; press Re-apply"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "Save"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "Start"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/view/vantage/blocked.js
+msgid "Static lease"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "Stop now"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "Stopped early at the %s size limit."
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "That name or IP address is already used by another device."
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+#: luci-app-vantage-actions/htdocs/luci-static/resources/view/vantage/blocked.js
+msgid "The maximum number of blocked devices has been reached."
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "This device or its network interface is not available."
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "This device uses a private address; if it changes the address, the block no longer applies."
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "This name is set in DHCP and DNS settings."
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+#: luci-app-vantage-actions/htdocs/luci-static/resources/view/vantage/blocked.js
+msgid "This router"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "Traffic between two devices behind the same access point does not pass through this router and is not captured."
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+#: luci-app-vantage-actions/htdocs/luci-static/resources/view/vantage/blocked.js
+msgid "Unblock"
+msgstr ""
+
+#: luci-app-vantage-actions/root/usr/share/rpcd/acl.d/luci-app-vantage-actions.json
+msgid "Vantage actions: block or unblock devices from the internet (cuts off a device's internet access via firewall table vantage_block and /etc/config/vantage_addons; admin)"
+msgstr ""
+
+#: luci-app-vantage-actions/root/usr/share/rpcd/acl.d/luci-app-vantage-actions.json
+msgid "Vantage actions: record packet captures of a device's traffic in RAM and download the .pcap (runs tcpdump and reads traffic contents; admin)"
+msgstr ""
+
+#: luci-app-vantage-actions/root/usr/share/rpcd/acl.d/luci-app-vantage-actions.json
+msgid "Vantage actions: set or clear static DHCP hostnames and IP reservations (edits /etc/config/dhcp and reloads dnsmasq; admin)"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "Vantage name"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "Vantage name (leave empty to clear)"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
+msgid "Vantage name updated."
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/view/vantage/blocked.js
+msgid "Vendor"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/view/vantage/blocked.js
+msgid "mDNS"
+msgstr ""
+
+#: luci-app-vantage-actions/htdocs/luci-static/resources/view/vantage/blocked.js
+msgid "this device"
+msgstr ""
