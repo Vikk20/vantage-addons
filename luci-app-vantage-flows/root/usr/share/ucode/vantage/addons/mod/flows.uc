@@ -706,6 +706,7 @@ function init(ctx) {
 		return {
 			v: 1,
 			acct,
+			zeroed: !!s_stat.zeroed,
 			offload: offload_mode(s_stat),
 			events: s_stat.events ?? 'off',
 			table: {

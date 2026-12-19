@@ -763,7 +763,7 @@ export function start(D) {
 			want: (fn) => { push(st.ct_wants, fn); sampler_on(); },
 			flows: () => st.sampler ? ct.flows(st.sampler) : {},
 			closed: () => st.sampler ? ct.closed(st.sampler) : [],
-			status: () => st.sampler ? { ...ct.stats(st.sampler), events: st.events, job: budget.report(st.ct_job) } : null,
+			status: () => st.sampler ? { ...ct.stats(st.sampler), zeroed: ct.zeroed(st.sampler, budget.now_ms()), events: st.events, job: budget.report(st.ct_job) } : null,
 			focus
 		},
 		sync: {

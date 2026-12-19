@@ -786,6 +786,10 @@ msgstr ""
 msgid "start"
 msgstr ""
 
+#: luci-app-vantage-flows/htdocs/luci-static/resources/view/vantage/flows.js
+msgid "too low: another program resets the counters (nlbwmon?)"
+msgstr ""
+
 #: luci-app-vantage-flows/htdocs/luci-static/resources/vantage/addons/flowkit.js
 msgid "unknown"
 msgstr ""

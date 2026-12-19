@@ -310,6 +310,10 @@ return view.extend({
 					db.text
 				])
 			];
+			if (status.zeroed) items.push(E('span', { 'class': 'vx-pill is-warn' }, [
+				E('span', { 'class': 'vx-dot is-warn', 'aria-hidden': 'true' }),
+				_('Totals too low: another program resets the connection counters (nlbwmon?)')
+			]));
 			if (sn) items.push(E('span', { 'class': 'vx-muted' }, [ sn.text ]));
 			dom.content(headMeta, items);
 

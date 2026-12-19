@@ -358,6 +358,7 @@ function init(ctx) {
 			db: db_state,
 			home,
 			days: geo.days_bounds(st),
+			zeroed: !!ctx.sampler?.status?.()?.zeroed,
 			sync: {
 				last_ok: ss.last_ok ?? null,
 				last_err: ss.last_err ?? null,

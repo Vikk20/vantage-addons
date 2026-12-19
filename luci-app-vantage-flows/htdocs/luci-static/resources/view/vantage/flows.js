@@ -634,7 +634,8 @@ return view.extend({
 			if (cs.cpu_pct != null) costParts.push(_('%s %% CPU').format(String(cs.cpu_pct)));
 			if (cs.rss_kb) costParts.push(_('%d MB RAM').format(Math.round(cs.rss_kb / 1024)));
 			var kvs = [].concat(
-				kit.kv(_('Byte accounting'), st.acct === false ? _('off (nf_conntrack_acct=0)') : _('on')),
+				kit.kv(_('Byte accounting'), st.acct === false ? _('off (nf_conntrack_acct=0)')
+					: st.zeroed ? _('too low: another program resets the counters (nlbwmon?)') : _('on')),
 				kit.kv(_('Flow offload'), st.offload === 'hw' ? _('hardware') : st.offload === 'sw' ? _('software') : _('none')),
 				st.events ? kit.kv(_('Event stream'), evText) : [],
 				kit.kv(_('Connection table'), _('%s / %s entries · every %d s · last read %d ms').format(

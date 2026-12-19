@@ -37,10 +37,12 @@ export function create(o) {
 		t: {},              // line's tuple text -> entry (unchanged-line shortcut)
 		n: {}, nn: 0,       // tuple texts of lines not kept
 		closed: [],
+		gone: {},           // key -> entry closed by a read, its DESTROY still to come
 		pass: 0,            // completed full passes
 		offset: 0,          // line to resume a partial read at
 		baseline: true,     // the first full pass after start sets counters only
 		last_ms: null, pass_start: 0,
+		back: 0, back_at: null, reset_at: null,   // counters that went back
 		stats: { lines: 0, kept: 0, offload: 0, hw_offload: 0, partial: false, full: false }
 	};
 }
@@ -91,12 +93,36 @@ const PROTOS = { tcp: 1, udp: 1, icmp: 1, icmpv6: 1, udplite: 1, sctp: 1, dccp: 
 //     packets P bytes N [UNREPLIED] src C dst D sport .. [ASSURED] mark 0 zone 0 use 2
 const SEP = regexp('[ =]+');
 
+// One IPv6 address has two spellings: /proc/net/nf_conntrack writes all of
+// it (2001:0db8:0000:..., always 39 characters), conntrack -L and -E the
+// short form, as every other table here does. Unless both become the short
+// one, a connection is two entries, counted twice, and its device is not
+// found by the long one.
+const LONG6 = 39, ADDR_CACHE = 8192;
+let short6 = {}, nshort6 = 0;
+
+function addr(a) {
+	if (length(a) != LONG6)
+		return a;
+	let c = short6[a];
+	if (c == null) {
+		if (nshort6 >= ADDR_CACHE) {
+			short6 = {};
+			nshort6 = 0;
+		}
+		let b = iptoarr(a);
+		c = short6[a] = b ? arrtoip(b) : a;
+		nshort6++;
+	}
+	return c;
+}
+
 // one side starting at t[k] == 'src' -> next index, filling o
 function side(t, k, o) {
-	o.src = t[k + 1];
+	o.src = addr(t[k + 1]);
 	if (t[k + 2] != 'dst')
 		return -1;
-	o.dst = t[k + 3];
+	o.dst = addr(t[k + 3]);
 	k += 4;
 	let w = t[k];
 	if (w == 'sport') {
@@ -197,7 +223,7 @@ function peek(line) {
 		if (cp >= 0)
 			c = substr(c, 0, cp);
 	}
-	return [ substr(w, 0, sp), (dp < 0) ? d : substr(d, 0, dp), c ];
+	return [ addr(substr(w, 0, sp)), addr((dp < 0) ? d : substr(d, 0, dp)), (c != null) ? addr(c) : null ];
 }
 
 function to_flow(s, o, dir, now) {
@@ -246,6 +272,34 @@ function keep(s, k, e) {
 	s.nd[e.mac] = (s.nd[e.mac] ?? 0) + 1;
 }
 
+// let go of the n oldest closed entries
+function drop_closed(s, n) {
+	for (let i = 0; i < n; i++) {
+		let e = s.closed[i];
+		if (s.gone[e.key] === e)
+			delete s.gone[e.key];
+	}
+	s.closed = slice(s.closed, n);
+}
+
+// An expired entry is no longer in the table's listing, but its DESTROY
+// comes only when the kernel collects it, up to a minute or so later, with
+// the final counters: those bytes were counted already. So an entry that a
+// read found gone keeps its counters for that event (or for a later read,
+// if a shifting table had only hidden it). -> the entry, once, or null
+function take_gone(s, k) {
+	let g = s.gone[k];
+	if (g)
+		delete s.gone[k];
+	return g;
+}
+
+// what c holds beyond the counters already taken
+function beyond(c, o) {
+	let d = [ c[0] - o[0], c[1] - o[1], c[2] - o[2], c[3] - o[3] ];
+	return (d[0] < 0 || d[1] < 0 || d[2] < 0 || d[3] < 0) ? c : d;
+}
+
 // one line of the table: update the entry, push its delta
 function take(s, o, dir, now, batch, dt_ms, pass, quiet) {
 	let k = key(o), e = s.e[k];
@@ -271,14 +325,18 @@ function take(s, o, dir, now, batch, dt_ms, pass, quiet) {
 		e.at = now;
 		e.pass = pass;
 		keep(s, k, e);
+		let g = take_gone(s, k);
 		if (!quiet && !s.baseline)
-			push(batch, emit(e, c, dt_ms));
+			push(batch, emit(e, g ? beyond(c, g.o) : c, dt_ms));
 		return;
 	}
 	let d = [ c[0] - e.o[0], c[1] - e.o[1], c[2] - e.o[2], c[3] - e.o[3] ];
-	// a counter went back: the entry was replaced, its counters are new
-	if (d[0] < 0 || d[1] < 0 || d[2] < 0 || d[3] < 0)
+	// a counter went back: the entry was replaced or its counters were
+	// reset (see resets()), what they hold is new
+	if (d[0] < 0 || d[1] < 0 || d[2] < 0 || d[3] < 0) {
 		d = c;
+		s.back++;
+	}
 	e.o = c;
 	e.state = o.state ?? e.state;
 	e.pass = pass;
@@ -310,7 +368,7 @@ function close(s, e, now) {
 	e.closed = now;
 	push(s.closed, e);
 	if (length(s.closed) > MAX_CLOSED + CLOSED_SLACK)
-		s.closed = slice(s.closed, length(s.closed) - MAX_CLOSED);
+		drop_closed(s, length(s.closed) - MAX_CLOSED);
 }
 
 // rates (bit/s) from this read's batch; a flow still for two reads is 0
@@ -340,12 +398,31 @@ function rates(s, batch, now) {
 		}
 }
 
+// Another program that resets the kernel's counters as it reads them
+// (nlbwmon does, every 30 s) takes what moved since our last read with it:
+// totals come out too low and nothing here can tell by how much. Several
+// counters going back in one pass, twice within RESET_MS, is such a program.
+const RESET_MIN = 3, RESET_MS = 600000;
+
+function resets(s, now) {
+	if (s.back >= RESET_MIN) {
+		if (s.back_at != null && now - s.back_at < RESET_MS)
+			s.reset_at = now;
+		s.back_at = now;
+	}
+	s.back = 0;
+}
+
+export function zeroed(s, now) {
+	return s.reset_at != null && now - s.reset_at < RESET_MS;
+}
+
 function prune_closed(s, now) {
 	let cut = now - s.keep_s * 1000, i = 0;
 	while (i < length(s.closed) && s.closed[i].closed < cut)
 		i++;
 	if (i)
-		s.closed = slice(s.closed, i);
+		drop_closed(s, i);
 }
 
 // a read of the whole table (or what the budget allows of it).
@@ -415,8 +492,9 @@ export function read_table(s, next_line, now, o) {
 		s.pass = pass;
 		for (let k, e in s.e)
 			if ((e.pass != -1 && e.pass < seen) || (e.pass == -1 && e.first < s.pass_start))
-				close(s, e, now);
+				close(s, e, now), s.gone[k] = e;
 		s.baseline = false;
+		resets(s, now);
 	}
 	s.last_ms = now;
 	rates(s, batch, now);
@@ -475,12 +553,21 @@ export function event(s, line, now) {
 			return null;
 		f.first = now; f.last = now; f.o = [ 0, 0, 0, 0 ]; f.rs = 0; f.rr = 0; f.still = 0;
 		f.state = o.state;
+		take_gone(s, k);    // the same addresses and ports, a new connection
 		f.pass = -1;        // not seen by a table read yet: not "gone" either
 		keep(s, k, f);
 		return null;
 	}
 
 	let c = counters(o, dir);
+	let g = e ? null : take_gone(s, k);
+	if (g) {
+		// closed already: only what moved since
+		let item = emit(g, beyond(c, g.o), 0);
+		g.o = c;
+		item.closed = true;
+		return item;
+	}
 	if (!e) {
 		e = to_flow(s, o, dir, now);
 		if (!e)
@@ -489,8 +576,9 @@ export function event(s, line, now) {
 		keep(s, k, e);
 	}
 	let d = [ c[0] - e.o[0], c[1] - e.o[1], c[2] - e.o[2], c[3] - e.o[3] ];
+	// reset since the last read: what the counters hold is new
 	if (d[0] < 0 || d[1] < 0 || d[2] < 0 || d[3] < 0)
-		d = [ 0, 0, 0, 0 ];
+		d = c;
 	e.o = c;
 	e.last = now;
 	let item = emit(e, d, 0);

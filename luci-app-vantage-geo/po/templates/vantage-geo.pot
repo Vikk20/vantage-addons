@@ -261,6 +261,10 @@ msgid "Today"
 msgstr ""
 
 #: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "Totals too low: another program resets the connection counters (nlbwmon?)"
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
 msgid "Traffic"
 msgstr ""
 

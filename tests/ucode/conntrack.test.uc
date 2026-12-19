@@ -102,4 +102,69 @@ t.eq(length(filter(values(ct.flows(s3)), (f) => f.mac == 'router')), 1, 'router 
 	t.eq([ sc.nd['00:00:5e:00:53:01'], sc.stats.full ], [ 6000, true ], 'one device is capped');
 }
 
+// one IPv6 connection, spelled in full by /proc and short by conntrack
+let s6 = ct.create({ classify, mac_of: (a) => MAC[LAN[a]], egress_of: () => 'wan6' });
+let L = '2001:0db8:0000:0000:0000:0000:0000:0023', R = '2001:0db8:00ff:0000:0000:0000:0000:0001';
+let v6line = (a, b, up, down) => sprintf('src=%s dst=%s sport=50000 dport=443 packets=%d bytes=%d src=%s dst=%s sport=443 dport=50000 packets=%d bytes=%d', a, b, up / 100, up, b, a, down / 1000, down);
+let proc6 = (up, down) => 'ipv6     10 tcp      6 300 ESTABLISHED ' + v6line(L, R, up, down) + ' [ASSURED] mark=0 zone=0 use=2';
+let tool6 = (up, down) => 'tcp      6 300 ESTABLISHED ' + v6line('2001:db8::23', '2001:db8:ff::1', up, down) + ' [ASSURED] mark=0 use=1';
+let sum6 = 0, add6 = (b) => { for (let x in b ?? []) sum6 += x.d_recv; };
+add6(ct.read_table(s6, lines(''), 1000).batch);
+ct.event(s6, '[1765000000.1]\t    [NEW] tcp      6 120 SYN_SENT src=2001:db8::23 dst=2001:db8:ff::1 sport=50000 dport=443 [UNREPLIED] src=2001:db8:ff::1 dst=2001:db8::23 sport=443 dport=50000', 1500);
+let b6 = ct.read_table(s6, lines(proc6(1000, 50000)), 4000).batch;
+add6(b6);
+t.eq([ b6[0]?.mac, b6[0]?.dev, b6[0]?.remote, b6[0]?.d_recv ], [ MAC.c, '2001:db8::23', '2001:db8:ff::1', 50000 ], 'ipv6 from /proc: device found, short addresses');
+for (let i = 0; i < 4; i++) {
+	add6(ct.read_lines(s6, [ tool6(2000, 80000) ], 5000 + i * 1000));
+	add6(ct.read_table(s6, lines(proc6(2000, 80000)), 5500 + i * 1000).batch);
+}
+t.eq(length(keys(ct.flows(s6))), 1, 'ipv6: one entry for both spellings');
+t.eq(sum6, 80000, 'ipv6: focused and table reads count bytes once');
+add6([ ct.event(s6, '[1765000009.1]\t[DESTROY] tcp      6 ' + v6line('2001:db8::23', '2001:db8:ff::1', 2500, 90000) + ' [ASSURED]', 9900) ]);
+t.eq(sum6, 90000, 'ipv6: the close adds the rest only');
+t.eq(length(keys(ct.flows(s6))), 0, 'ipv6: nothing left open');
+
+// a program that resets the counters is noticed, one replaced entry is not
+let sz = ct.create({ classify, mac_of: (a) => MAC[LAN[a]] });
+let many = (n, bytes) => {
+	let o = [];
+	for (let i = 0; i < n; i++)
+		push(o, sprintf('ipv4     2 udp      17 100 src=192.0.2.21 dst=198.51.100.9 sport=%d dport=443 packets=9 bytes=%d src=198.51.100.9 dst=203.0.113.2 sport=443 dport=%d packets=9 bytes=%d [ASSURED] mark=0 zone=0 use=2', 40000 + i, bytes, 40000 + i, bytes));
+	return join('\n', o);
+};
+ct.read_table(sz, lines(many(4, 9000)), 1000);
+ct.read_table(sz, lines(many(4, 100)), 31000);
+t.ok(!ct.zeroed(sz, 31000), 'one reset is not a program');
+ct.read_table(sz, lines(many(4, 9000)), 60000);
+ct.read_table(sz, lines(many(4, 100)), 61000);
+t.ok(ct.zeroed(sz, 61000), 'resets again: noticed');
+t.ok(!ct.zeroed(sz, 61000 + 600000), 'and forgotten 10 minutes after the last');
+let dz = ct.event(sz, '[1765000009.1]\t[DESTROY] udp      17 src=192.0.2.21 dst=198.51.100.9 sport=40000 dport=443 packets=1 bytes=40 src=198.51.100.9 dst=203.0.113.2 sport=443 dport=40000 packets=1 bytes=60 [ASSURED]', 62000);
+t.eq([ dz.d_sent, dz.d_recv ], [ 40, 60 ], 'closed after a reset: what came since counts');
+
+// expired entries leave the listing before their DESTROY comes
+let sg = ct.create({ classify, mac_of: (a) => MAC[LAN[a]] });
+let one = (down) => sprintf('ipv4     2 udp      17 100 src=192.0.2.21 dst=198.51.100.9 sport=40000 dport=443 packets=9 bytes=900 src=198.51.100.9 dst=203.0.113.2 sport=443 dport=40000 packets=%d bytes=%d [ASSURED] mark=0 zone=0 use=2', down / 1000, down);
+let bye = (down) => '[1765000009.1]\t[DESTROY] ' + substr(one(down), 11);
+let got = 0, addg = (b) => { for (let x in b ?? []) got += x.d_recv; };
+addg(ct.read_table(sg, lines(''), 1000).batch);
+addg(ct.read_table(sg, lines(one(50000)), 4000).batch);
+addg(ct.read_table(sg, lines(''), 7000).batch);
+t.eq(length(ct.closed(sg)), 1, 'gone from the listing: closed');
+addg([ ct.event(sg, bye(52000), 40000) ]);
+t.eq(got, 52000, 'its DESTROY adds only what was not counted');
+t.eq([ length(ct.closed(sg)), length(keys(sg.gone)) ], [ 1, 0 ], 'closed once, nothing kept for it');
+addg(ct.read_table(sg, lines(one(60000)), 50000).batch);
+addg(ct.read_table(sg, lines(''), 53000).batch);
+addg(ct.read_table(sg, lines(one(61000)), 56000).batch);
+t.eq(got, 52000 + 61000, 'hidden for one read, then back: goes on from its counters');
+ct.read_table(sg, lines(''), 59000);
+ct.event(sg, '[1765000060.1]\t    [NEW] udp      17 60 src=192.0.2.21 dst=198.51.100.9 sport=40000 dport=443 [UNREPLIED] src=198.51.100.9 dst=203.0.113.2 sport=443 dport=40000', 60000);
+got = 0;
+addg(ct.read_table(sg, lines(one(70000)), 62000).batch);
+t.eq(got, 70000, 'same ports, new connection: counted in full');
+ct.read_table(sg, lines(''), 65000);
+ct.read_table(sg, lines(''), 65000 + 1801000);
+t.eq([ length(ct.closed(sg)), length(keys(sg.gone)) ], [ 0, 0 ], 'let go with the closed list');
+
 t.done();
