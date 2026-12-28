@@ -31,6 +31,8 @@ SHARED = {'geo-db', 'favicons'}
 MAX_PUT = 4 * 1024 * 1024
 QUOTA = 64 * 1024 * 1024
 KEEP = 2   # previous generations: .1.gz, .2.gz
+KEEP_DAYS = 14   # plus the last copy of each earlier day: .d-YYYY-MM-DD.gz
+OLDER = re.compile(r'\.(\d|d-\d{4}-\d{2}-\d{2})\.gz$')
 
 EXIT = {'ok': 0, 'bad': 2, 'quota': 3, 'denied': 4, 'missing': 5, 'usage': 64}
 
@@ -124,12 +126,30 @@ def do_ping(d, out):
     size = 0
     try:
         for e in os.scandir(d):
-            if e.name.endswith('.gz') and not e.name.endswith('.1.gz') and not e.name.endswith('.2.gz'):
+            if e.name.endswith('.gz') and not OLDER.search(e.name):
                 n += 1
                 size += e.stat().st_size
     except OSError:
         pass
     out.write(b'vantage-sync 1 %d %d\n' % (n, size))
+
+
+def keep_day(d, blob):
+    # the first put of a day keeps the copy it replaces, so that a router
+    # that lost its history cannot push the good copies out within hours
+    cur = os.path.join(d, blob + '.gz')
+    try:
+        day = time.strftime('%Y-%m-%d', time.localtime(os.stat(cur).st_mtime))
+    except OSError:
+        return
+    if day == time.strftime('%Y-%m-%d'):
+        return
+    dst = os.path.join(d, '%s.d-%s.gz' % (blob, day))
+    if not os.path.exists(dst):
+        os.link(cur, dst)
+    pat = re.compile(re.escape(blob) + r'\.d-\d{4}-\d{2}-\d{2}\.gz$')
+    for old in sorted(n for n in os.listdir(d) if pat.match(n))[:-KEEP_DAYS]:
+        os.unlink(os.path.join(d, old))
 
 
 def do_put(d, blob, size, sha, conf, inp, out):
@@ -150,6 +170,7 @@ def do_put(d, blob, size, sha, conf, inp, out):
         raise Fail('bad')
     tmp = cur + '.new'
     write_atomic(tmp, data)
+    keep_day(d, blob)
     # current -> .1 -> .2
     for i in range(KEEP, 1, -1):
         src = os.path.join(d, '%s.%d.gz' % (blob, i - 1))

@@ -20,9 +20,11 @@
 
 'use strict';
 
-// pull retries: 30 s, 1, 2, 5, 10 min, then every 10 min, for 2 h
+// pull retries: 30 s, 1, 2, 5, 10 min, then every 10 min until it works.
+// Never given up: a push without the pull would replace the history the
+// server keeps by the little counted since the boot.
 const PULL_RETRY = [ 30, 60, 120, 300, 600 ];
-const PULL_GIVE_UP = 7200;
+const PULL_RETRY_MAX = 600;
 const PUSH_RETRY_MIN = 60;
 const PUSH_RETRY_MAX = 600;
 // errors that will not go away by trying again soon
@@ -31,7 +33,7 @@ const FINAL = { denied: true, bad: true, quota: true, usage: true, invalid: true
 export const BLOBS = [ 'geo-days', 'perf-24h', 'perf-boots', 'wifi-rooms', 'sqm-tests', 'roam-log', 'wan' ];
 
 function blank() {
-	return { pull: 'off', tries: 0, first_try: null, next_try: 0, pushed_mtime: null, skip_mtime: null,
+	return { pull: 'off', tries: 0, next_try: 0, pushed_mtime: null, skip_mtime: null,
 		pushed: null, pulled: null, gen: null, size: null, error: null, force: false, push_wait: 0, push_backoff: 0 };
 }
 
@@ -42,7 +44,6 @@ export function pull_now(s, blob) {
 			continue;
 		b.pull = 'pending';
 		b.tries = 0;
-		b.first_try = now;
 		b.next_try = now;
 	}
 }
@@ -76,7 +77,7 @@ export function push_now(s, blob) {
 }
 
 function pushable(s, n, b, now) {
-	if (b.pull == 'pending' || b.pull == 'off')
+	if (b.pull != 'done')
 		return false;
 	if (now < b.push_wait)
 		return false;
@@ -89,7 +90,8 @@ function pushable(s, n, b, now) {
 // the next transfer, or null
 function next(s, now) {
 	for (let n, b in s.b)
-		if (b.pull == 'pending' && b.next_try <= now)
+		// a wait longer than any retry: the clock was set back meanwhile
+		if (b.pull == 'pending' && (b.next_try <= now || b.next_try - now > PULL_RETRY_MAX))
 			return [ 'get', n ];
 	for (let n, b in s.b)
 		if (pushable(s, n, b, now))
@@ -124,10 +126,6 @@ function done(s, verb, n, mtime, res) {
 				if (before != null && s.io.mtime(n) === before)
 					b.skip_mtime = before;
 			}
-		}
-		else if (FINAL[res.error] || now - (b.first_try ?? now) >= PULL_GIVE_UP) {
-			b.pull = 'failed';
-			b.error = res.error;
 		}
 		else {
 			let i = b.tries < length(PULL_RETRY) ? b.tries : length(PULL_RETRY) - 1;
@@ -230,10 +228,13 @@ export function restore(s, st) {
 		if (s.b[n] && type(b) == 'object')
 			for (let k in [ 'pull', 'pushed_mtime', 'pushed', 'pulled', 'gen', 'size', 'error' ])
 				s.b[n][k] = b[k];
-	// a pull that was under way when the daemon went: try it again
+	// a pull that was under way when the daemon went (or that an older
+	// version had given up): try it again
 	for (let n, b in s.b)
-		if (b.pull == 'pending')
+		if (b.pull == 'pending' || b.pull == 'failed') {
+			b.pull = 'pending';
 			b.next_try = 0;
+		}
 }
 
 export function status(s) {

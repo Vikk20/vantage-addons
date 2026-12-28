@@ -34,7 +34,8 @@ Python 3.9 or later. No extra packages, no open port beyond SSH.
 ## What is stored
 
 `/var/lib/vantage-sync/<router id>/<blob>.gz` and two previous
-generations (`.1.gz`, `.2.gz`). Limits (`/etc/vantage-sync.conf`): 64 MiB
+generations (`.1.gz`, `.2.gz`), plus the last copy of each of the 14
+previous days (`.d-YYYY-MM-DD.gz`). Limits (`/etc/vantage-sync.conf`): 64 MiB
 per router, 4 MiB per blob. Each request is logged as one line through
 sshd (journald): time, router, verb, blob, size, result; never content.
 

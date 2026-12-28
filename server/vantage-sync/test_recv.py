@@ -8,6 +8,7 @@ import importlib.util
 import io
 import os
 import tempfile
+import time
 import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -90,6 +91,20 @@ class Recv(unittest.TestCase):
         self.assertEqual(gzip.decompress(open(os.path.join(d, 'roam-log.1.gz'), 'rb').read()), b'{"n":2}')
         self.assertEqual(gzip.decompress(open(os.path.join(d, 'roam-log.2.gz'), 'rb').read()), b'{"n":1}')
         self.assertFalse(os.path.exists(os.path.join(d, 'roam-log.3.gz')))
+
+    def test_day_copies(self):
+        d = os.path.join(self.tmp.name, 'r1')
+        cur = os.path.join(d, 'geo-days.gz')
+        now = time.time()
+        for i in range(20, -1, -1):
+            self.assertEqual(self.put('r1', 'geo-days', b'{"n":%d}' % i)[0], 0)
+            os.utime(cur, (now - i * 86400, now - i * 86400))
+        for i in range(5):      # a day of pushes without the history
+            self.put('r1', 'geo-days', b'{"empty":%d}' % i)
+        days = sorted(n for n in os.listdir(d) if '.d-' in n)
+        self.assertEqual(len(days), self.r.KEEP_DAYS)
+        self.assertEqual(gzip.decompress(open(os.path.join(d, days[-1]), 'rb').read()), b'{"n":1}')
+        self.assertEqual(self.call('r1', 'v1 ping r1')[1].split()[2], b'1')
 
     def test_unknown_blob(self):
         self.assertEqual(self.put('r1', 'secrets', b'{}')[0], 4)

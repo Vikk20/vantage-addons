@@ -68,17 +68,59 @@ t.ok(sync.tick(s), 'retried after 60 s');
 answer({ ok: true });
 t.eq(saved.blobs['perf-24h'].pushed_mtime, 1300, 'state saved');
 
-// a pull that never succeeds is given up after 2 h; pushes then go ahead
+// a pull that keeps failing is retried for as long as it takes: a push
+// before it would overwrite the history the server keeps
 let s2 = sync.create({ enabled: true, interval: 60, blobs: [ 'roam-log' ] }, io);
 mtimes['roam-log'] = 5;
 sync.boot(s2);
 for (let i = 0; i < 40; i++) {
 	clock += 600;
-	if (sync.tick(s2))
-		answer({ error: 'connect' });
+	if (sync.tick(s2)) {
+		t.eq(runs[0].verb, 'get', 'still pulling, no push');
+		answer({ error: (i % 2) ? 'connect' : 'bad' });
+	}
 }
-t.eq(s2.b['roam-log'].pull, 'failed', 'pull given up');
-t.ok(length(runs) == 0 || runs[0].verb == 'put', 'pushes allowed after giving up');
+t.eq(s2.b['roam-log'].pull, 'pending', 'pull never given up');
+t.eq(length(runs), 0, 'no push before the pull');
+clock += 600;
+sync.tick(s2);
+answer({ ok: true });
+t.eq(s2.b['roam-log'].pull, 'done', 'pulled in the end');
+
+// a boot after a power cut: the clock is hours behind until NTP sets it
+{
+	let c = 1000000, r = [], m = { 'geo-days': '1.1' };
+	let b = sync.create({ enabled: true, interval: 60, blobs: [ 'geo-days' ] }, {
+		now: () => c, mtime: (x) => m[x], save: () => null, pulled: () => null,
+		run: (verb, blob, done) => push(r, { verb, blob, done })
+	});
+	sync.boot(b);
+	sync.tick(b);
+	shift(r).done({ error: 'connect' });
+	c += 9 * 3600;
+	sync.tick(b);
+	shift(r).done({ error: 'connect' });
+	c += 600;
+	sync.tick(b);
+	t.eq(r[0]?.verb, 'get', 'clock set forward: still a pull, not a push');
+	shift(r).done({ error: 'connect' });
+	c -= 9 * 3600;
+	sync.tick(b);
+	t.eq(r[0]?.verb, 'get', 'clock set back: the retry does not wait for hours');
+	shift(r).done({ ok: true });
+}
+
+// a daemon restarted after an older version had given up pulls again
+{
+	let r = [];
+	let b = sync.create({ enabled: true, interval: 60, blobs: [ 'geo-days' ] }, {
+		now: () => clock, mtime: (x) => '1.1', save: () => null, pulled: () => null,
+		run: (verb, blob, done) => push(r, { verb, blob, done })
+	});
+	sync.restore(b, { blobs: { 'geo-days': { pull: 'failed', error: 'connect' } } });
+	sync.tick(b);
+	t.eq(r[0]?.verb, 'get', 'a given-up pull is taken up again');
+}
 
 // disabled: nothing at all; enabling pulls first
 let s3 = sync.create({ enabled: false, blobs: [ 'sqm-tests' ] }, io);
