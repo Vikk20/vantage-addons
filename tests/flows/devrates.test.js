@@ -65,7 +65,7 @@ test('devrates pure helpers', () => {
 	assert.strictEqual(dr.step({ rx: 0, tx: 0, at: 0, src: 'x' }, { rx: 1000, tx: 2000, at: 2000, src: 'y' }), null, 'source changed');
 	assert.strictEqual(dr.step({ rx: 5000, tx: 0, at: 0, src: 'x' }, { rx: 1000, tx: 2000, at: 2000, src: 'x' }), null, 'counter went back');
 	assert.strictEqual(dr.step({ rx: 0, tx: 0, at: 0, src: 'x' }, { rx: 1, tx: 1, at: 500, src: 'x' }), null, 'under a second');
-	assert.strictEqual(dr.step({ rx: 0, tx: 0, at: 0, src: 'x' }, { rx: 1, tx: 1, at: 60000, src: 'x' }), null, 'a gap is no rate now');
+	assert.strictEqual(dr.step({ rx: 0, tx: 0, at: 0, src: 'x' }, { rx: 1, tx: 1, at: 90000, src: 'x' }), null, 'a gap is no rate now');
 
 	assert.strictEqual(dr.portCounter('lan3', { state: 'ok', ports: { lan3: { rx_bytes: 5, tx_bytes: 6, at: 100 } } }, null).src, 'chip lan3');
 	assert.strictEqual(dr.portCounter('lan3', { state: 'busy', ports: {} }, { lan3: { statistics: { rx_bytes: 5, tx_bytes: 6 } } }).src, 'dev lan3');

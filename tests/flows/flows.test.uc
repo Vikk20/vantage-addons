@@ -335,6 +335,31 @@ t.eq(call('luci.vantage.flows', 'set_dnsmasq_log', { on: true }).ok, true, 'set_
 t.eq(configs.dhcp.d.logqueries, '1', 'dhcp logqueries set to 1');
 t.ok(index(commits, 'dhcp') >= 0, 'dhcp committed');
 
+// "Only open": what a page shows and has closed since is named, in the same
+// second as the last answer too
+{
+	let live = (since) => inst.objects['luci.vantage.flows'].live.call({ args: { since, limit: 500, open_only: true } });
+	m_now_ms += 5000; m_now_s += 5;
+	let l1 = live(0), f = fake_flows[k_yt];
+	t.ok(f != null && length(l1.rows) > 1, 'open connections listed');
+	t.eq(l1.gone, [], 'a full answer names none');
+	delete fake_flows[k_yt];
+	push(fake_closed, f);
+	batch_cb([ { ...f, closed: true, d_sent: 0, d_recv: 0, d_ps: 0, d_pr: 0, dt_ms: 2000 } ]);
+	let l2 = live(l1.cursor);
+	t.eq(length(l2.gone), 1, 'the closed one is named');
+	t.ok(index(map(l1.rows, (r) => r.k), l2.gone[0]) >= 0, 'by the key the page knows');
+	t.ok(index(map(l2.rows, (r) => r.k), l2.gone[0]) < 0, 'and not listed');
+	// gone by a table read, its end event lost: no batch tells of it
+	m_now_ms += 60000; m_now_s += 60;
+	let k2 = keys(fake_flows)[0], f2 = fake_flows[k2];
+	let l3 = live(l2.cursor);
+	delete fake_flows[k2];
+	push(fake_closed, { ...f2, closed: m_now_ms });
+	m_now_ms += 2000; m_now_s += 2;
+	t.eq(length(live(l3.cursor).gone), 1, 'named without an end event');
+}
+
 // Cleanup
 inst.stop();
 geoip.close(fake_geo);

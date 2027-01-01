@@ -138,7 +138,7 @@ function syncBanner(sync) {
 	if (blob && blob.pending && sync.error)
 		return { kind: 'warn', text: _('History from before the restart is not loaded yet (storage server not reachable).') };
 	if (sync.error && sync.last_ok)
-		return { kind: 'warn', text: _('Not saved off-router since %s.').format(kit.clock(sync.last_ok)) };
+		return { kind: 'warn', text: _('Not saved off-router since %s.').format(kit.when(sync.last_ok)) };
 	return null;
 }
 
@@ -301,7 +301,7 @@ return view.extend({
 							p.after_nudge ? E('span', { 'class': 'vx-tag' }, [ _('after nudges') ]) : ''
 						]),
 						E('span', { 'class': 'vx-sens vx-muted' }, [
-							_('%s \u00b7 since %s').format((p.units || []).join(' \u21c4 '), kit.clock(Math.floor((p.since || 0) / 1000)))
+							_('%s \u00b7 since %s').format((p.units || []).join(' \u21c4 '), kit.when(Math.floor((p.since || 0) / 1000)))
 						])
 					]);
 				}))
@@ -313,7 +313,8 @@ return view.extend({
 			var list = (state.summary && state.summary.top_movers) || [];
 			var body = list.length
 				? [ E('ul', { 'class': 'vx-roam-list' }, list.map(function(r) {
-					var pair = (r.unit_a && r.unit_b) ? _('%s \u21c4 %s').format(r.unit_a, r.unit_b) : '';
+					var pair = r.unit_a && r.unit_a === r.unit_b ? _('%s, between its bands').format(r.unit_a)
+						: (r.unit_a && r.unit_b) ? _('%s \u21c4 %s').format(r.unit_a, r.unit_b) : '';
 					var who = E('div', { 'class': 'vx-roam-who' }, [
 						devicon.el({ mac: r.mac, name: r.name, vendor: r.vendor, icon: r.icon }, true),
 						kit.deviceLink({ mac: r.mac, name: r.name, src: r.src }, lb),
@@ -327,7 +328,7 @@ return view.extend({
 					}
 					return E('li', { 'class': 'vx-roam-item' }, [
 						E('div', { 'class': 'vx-roam-item-main' }, left),
-						E('span', { 'class': 'vx-num' }, [ _('%d moves').format(r.moves || 0) ])
+						E('span', { 'class': 'vx-num' }, [ N_(r.moves || 0, '%d move', '%d moves').format(r.moves || 0) ])
 					]);
 				})) ]
 				: [ kit.empty(_('No moves recorded for this period yet.')) ];
@@ -341,7 +342,7 @@ return view.extend({
 					label: _('Time'),
 					cls: 'vx-mono',
 					sort: function(r) { return r.t || 0; },
-					render: function(r) { return kit.clock(Math.floor((r.t || 0) / 1000)); }
+					render: function(r) { return kit.when(Math.floor((r.t || 0) / 1000)); }
 				},
 				{
 					key: 'name',

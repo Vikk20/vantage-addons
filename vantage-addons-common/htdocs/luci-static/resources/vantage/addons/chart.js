@@ -130,6 +130,15 @@ function nearest(t, frac) {
 	return best;
 }
 
+/* within the plot: on a phone the figures were cut off at its edge */
+function place(tip, share) {
+	var box = tip.parentNode, w = box && box.clientWidth, half = (tip.offsetWidth || 0) / 2;
+	if (w > 0 && half > 0)
+		tip.style.left = Math.round(Math.max(half, Math.min(w - half, share * w))) + 'px';
+	else
+		tip.style.left = Math.round(share * 100) + '%';
+}
+
 return baseclass.extend({
 	model: model,
 	niceMax: niceMax,
@@ -179,7 +188,7 @@ return baseclass.extend({
 			while (tip.firstChild) tip.removeChild(tip.firstChild);
 			lines.forEach(function(l) { if (l) tip.appendChild(E('div', {}, [ l ])); });
 			tip.removeAttribute('hidden');
-			tip.style.left = Math.round(x / W * 100) + '%';
+			place(tip, x / W);
 		});
 		plot.addEventListener('mouseleave', function() {
 			cross.setAttribute('visibility', 'hidden');

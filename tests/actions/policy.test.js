@@ -33,7 +33,8 @@ test('policy: ACL JSON groups, grants, and menu dependencies match spec', () => 
 	});
 	assert.deepStrictEqual(acl['luci-app-vantage-actions-capture'].read, {
 		ubus: { 'luci.vantage.actions': [ 'caps', 'capture_status' ] },
-		file: { '/var/run/vantage-capture/*.pcap': [ 'read' ] }
+		file: { '/var/run/vantage-capture/*.pcap': [ 'read' ] },
+		'cgi-io': [ 'download' ]
 	});
 	assert.deepStrictEqual(acl['luci-app-vantage-actions-capture'].write, {
 		ubus: { 'luci.vantage.actions': [ 'capture_start', 'capture_stop', 'capture_discard' ] }

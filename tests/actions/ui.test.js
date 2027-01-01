@@ -66,6 +66,7 @@ function makeEnv() {
 		bytes: (b) => b + ' B',
 		count: (n) => String(n),
 		clock: (u) => '21:04',
+		when: (u) => '21:04',
 		ago: (u) => '5 s ago',
 		displayName: (d) => (d && d.name) || '—',
 		deviceLink: (d) => E('a', { 'class': 'vx-dev', 'href': '/cgi-bin/luci/admin/status/vantage_device#mac=' + d.mac }, [ (d && d.name) || d.mac ]),

@@ -10,7 +10,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=luci-app-vantage-perf
-PKG_VERSION:=0.2.7
+PKG_VERSION:=0.2.8
 PKG_RELEASE:=1
 PKG_LICENSE:=GPL-3.0-or-later
 
@@ -23,7 +23,7 @@ LUCI_DESCRIPTION:=Shows router CPU and memory use by service group \
 	to flash except on explicit user action.
 LUCI_DEPENDS:=+luci-app-vantage +vantage-addons-common +rpcd +ucode \
 	+ucode-mod-fs +ucode-mod-ubus +ucode-mod-uloop +ucode-mod-uci
-LUCI_EXTRA_DEPENDS:=luci-app-vantage (>=1.3.9)
+LUCI_EXTRA_DEPENDS:=luci-app-vantage (>=1.3.9), vantage-addons-common (>=0.2.15)
 LUCI_PKGARCH:=all
 LUCI_MINIFY_CSS:=0
 

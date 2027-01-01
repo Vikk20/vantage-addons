@@ -77,6 +77,7 @@ function errorText(code) {
 	case 'no_target': return _('No test target is configured and no WAN gateway was found.');
 	case 'timeout': return _('The test timed out before finishing.');
 	case 'unreachable': return _('The test target did not reply to ping.');
+	case 'no_load': return _('The download or upload of the test failed: check the test URLs.');
 	case 'invalid': return _('Check the test target and URLs (http:// or https://, up to 300 characters).');
 	default: return _('Latency test failed (%s).').format(code || '?');
 	}
@@ -98,7 +99,9 @@ function statusBanners(st, now) {
 	var out = [];
 	if (st && st.sqm_installed === false)
 		out.push({ kind: 'warn', text: _('SQM is not installed.') });
-	else if (!now || !now.enabled)
+	else if (!now || !now.v)
+		out.push({ kind: 'err', text: _('The SQM monitor does not answer.') });
+	else if (!now.enabled)
 		out.push({ kind: 'warn', text: _('SQM is off.') });
 
 	if (now && now.warn) {
@@ -313,7 +316,7 @@ return view.extend({
 			dom.content(slot, [ kit.empty(_('Collecting samples...')) ]);
 			return;
 		}
-		var xFmt = function(ms) { return kit.clock(Math.round(ms / 1000)); };
+		var xFmt = function(ms) { return kit.when(Math.round(ms / 1000)); };
 		var rateChart = chart.render({
 			kind: 'line', t: data.t, series: data.rateSeries,
 			height: 150, yFmt: function(v) { return kit.bits(v); }, xFmt: xFmt,
@@ -615,10 +618,9 @@ return view.extend({
 				L.resolveDefault(callNow(), null),
 				L.resolveDefault(callHistory(asked), null)
 			]).then(function(r) {
-				if (r[0] && r[0].v) {
-					paintBanners(st, r[0]);
-					paintDirs(r[0]);
-				}
+				/* no answer: what is on the page is not now */
+				paintBanners(st, r[0]);
+				paintDirs(r[0]);
 				if (range === asked && r[1] && !r[1].error)
 					self.renderCharts(chartSlot, r[1]);
 			});

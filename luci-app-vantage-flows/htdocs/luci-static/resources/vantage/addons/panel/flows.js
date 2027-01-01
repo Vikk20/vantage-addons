@@ -10,8 +10,8 @@
    or within 60 s after ending), this device's Connections table, and
    recent Lookups (last 30 min) when a client-naming DNS source is active. */
 
-var callDevice = rpc.declare({ object: 'luci.vantage.flows', method: 'device', params: [ 'mac' ], expect: { '': {} } });
-var callLookups = rpc.declare({ object: 'luci.vantage.flows', method: 'lookups', params: [ 'mac' ], expect: { '': {} } });
+var callDevice = rpc.declare({ object: 'luci.vantage.flows', method: 'device', params: [ 'mac' ], expect: { '': {} }, reject: true });
+var callLookups = rpc.declare({ object: 'luci.vantage.flows', method: 'lookups', params: [ 'mac' ], expect: { '': {} }, reject: true });
 
 /* this page's counters (devrates), kept from one poll to the next */
 var sampler = null;
@@ -169,16 +169,22 @@ return baseclass.extend({
 			var tbody = E('tbody');
 			flows.forEach(function(f) {
 				var isOpen = self.expandedKey === f.k;
+				var toggle = function() {
+					self.expandedKey = isOpen ? null : f.k;
+					var parent = root.parentNode;
+					if (parent)
+						kit.redraw(parent, function() { parent.replaceChild(self.render(data, ctx), root); });
+				};
 				var tr = E('tr', {
 					'class': 'vx-flows-tr',
 					'aria-expanded': isOpen ? 'true' : 'false',
-					'click': function() {
-						self.expandedKey = isOpen ? null : f.k;
-						var parent = root.parentNode;
-						if (parent) {
-							var fresh = self.render(data, ctx);
-							parent.replaceChild(fresh, root);
-						}
+					'tabindex': '0',
+					'data-key': 'flow-' + f.k,
+					'click': toggle,
+					'keydown': function(ev) {
+						if (ev.target !== ev.currentTarget || (ev.key !== 'Enter' && ev.key !== ' ')) return;
+						ev.preventDefault();
+						toggle();
 					}
 				}, [
 					E('td', { 'class': 'vx-sens', 'title': f.rip || '' }, [ f.host || f.rip || '' ]),

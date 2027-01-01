@@ -325,7 +325,7 @@ function coverageBanner(st) {
 		return { kind: 'info', text: _('No name source: apps are recognised by network owner and port only. Set one up under Settings.') };
 	if (st.dns && st.dns.state === 'error')
 		return { kind: 'err', text: _('Name source not answering since %s: %s.').format(
-			st.dns.last_at ? kit.clock(st.dns.last_at) : _('start'), dnsErrorText(st.dns.error)) };
+			st.dns.last_at ? kit.when(st.dns.last_at) : _('start'), dnsErrorText(st.dns.error)) };
 	if (st.table && st.table.view_ms && st.table.every_ms > 2 * st.table.view_ms)
 		return { kind: 'info', text: _('The connection table is large; readings every %d s.').format(Math.round(st.table.every_ms / 1000)) };
 	return null;
@@ -379,8 +379,8 @@ function flowDetailNode(f) {
 		stateVal ? kit.kv(_('State'), stateVal) : [],
 		kit.kv(_('Packets'), _('%s sent · %s received').format(kit.count(f.pk_sent || 0), kit.count(f.pk_recv || 0))),
 		pktSizes.length ? kit.kv(_('Average packet size'), pktSizes.join(' · ')) : [],
-		f.first != null ? kit.kv(_('First seen'), kit.clock(f.first)) : [],
-		f.last != null ? kit.kv(_('Last seen'), kit.clock(f.last)) : [],
+		f.first != null ? kit.kv(_('First seen'), kit.when(f.first)) : [],
+		f.last != null ? kit.kv(_('Last seen'), kit.when(f.last)) : [],
 		kit.kv(_('App'), (f.app_name || f.app || _('Other')) + ' (' + howText(f) + ')'),
 		geoParts.length ? kit.kv(_('GeoIP'), geoParts.join(' · ')) : []
 	);

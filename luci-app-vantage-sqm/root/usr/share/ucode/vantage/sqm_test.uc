@@ -262,11 +262,14 @@ export function run_worker(argv, P, uloop, opts) {
 
 	let start_phase;
 
-	function complete_phase(phase, before, timed_out) {
+	function complete_phase(phase, before, timed_out, load) {
 		if (st.finished || st.phase != phase)
 			return;
 		st.phase_tm?.cancel();
 		st.phase_tm = null;
+		// every transfer failed (address, name, refused): an idle line was
+		// measured, not a loaded one
+		let no_load = load.n > 0 && load.failed >= load.n;
 		kill_procs(timed_out);
 		if (phase == 'upload')
 			fs.unlink(upload_file);
@@ -279,6 +282,9 @@ export function run_worker(argv, P, uloop, opts) {
 			return abort_test('timeout');
 		if (!length(parsed.rtts))
 			return abort_test('unreachable');
+
+		if (no_load)
+			return abort_test('no_load');
 
 		let dd = delta_stats(before, after, 'down');
 		let du = delta_stats(before, after, 'up');
@@ -349,21 +355,32 @@ export function run_worker(argv, P, uloop, opts) {
 
 		let before = snap_dirs();
 		st.procs = [];
+		let load = { n: 0, failed: 0 };
+		// 28: curl's own time limit, after a transfer that ran
+		let ended = (entry, code) => {
+			entry.done = true;
+			if (code != 0 && code != 28)
+				load.failed++;
+		};
 
 		if (phase == 'download' && argvs.down) {
 			for (let i = 0; i < DOWN_STREAMS; i++) {
 				let entry = { done: false, proc: null };
-				entry.proc = uloop.process(argvs.down[0], slice(argvs.down, 1), {}, () => { entry.done = true; });
-				if (entry.proc)
+				entry.proc = uloop.process(argvs.down[0], slice(argvs.down, 1), {}, (code) => ended(entry, code));
+				if (entry.proc) {
 					push(st.procs, entry);
+					load.n++;
+				}
 			}
 		}
 		else if (phase == 'upload' && argvs.up) {
 			for (let i = 0; i < UP_STREAMS; i++) {
 				let entry = { done: false, proc: null };
-				entry.proc = uloop.process(argvs.up[0], slice(argvs.up, 1), {}, () => { entry.done = true; });
-				if (entry.proc)
+				entry.proc = uloop.process(argvs.up[0], slice(argvs.up, 1), {}, (code) => ended(entry, code));
+				if (entry.proc) {
 					push(st.procs, entry);
+					load.n++;
+				}
 			}
 		}
 
@@ -374,11 +391,11 @@ export function run_worker(argv, P, uloop, opts) {
 			push(ping_cmd, a);
 
 		let p_timeout = (left < phase_ms) ? left : phase_ms;
-		st.phase_tm = uloop.timer(p_timeout, () => complete_phase(phase, before, true));
+		st.phase_tm = uloop.timer(p_timeout, () => complete_phase(phase, before, true, load));
 
 		ping_entry.proc = uloop.process(P.sh, ping_cmd, {}, (code) => {
 			ping_entry.done = true;
-			complete_phase(phase, before, false);
+			complete_phase(phase, before, false, load);
 		});
 		if (!ping_entry.proc)
 			return abort_test('launch_failed');

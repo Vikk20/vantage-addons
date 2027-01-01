@@ -85,13 +85,13 @@ export function advice_for(room, cfg, ssid_2g) {
 	if (r5 && r5.median < good && r2 && r2.median >= good) {
 		return {
 			kind: 'use_2g',
-			args: { dbm5: int(r5.median + 0.5), dbm2: int(r2.median + 0.5), ssid_2g: ssid_2g ?? null }
+			args: { dbm5: int(r5.median - 0.5), dbm2: int(r2.median - 0.5), ssid_2g: ssid_2g ?? null }
 		};
 	}
 
 	if (r5 && r2 && r5.median < good && r2.median < good) {
 		let best_band = (r2.median >= r5.median) ? '2g' : '5g';
-		let best_dbm = int(((best_band == '2g') ? r2.median : r5.median) + 0.5);
+		let best_dbm = int(((best_band == '2g') ? r2.median : r5.median) - 0.5);
 		return { kind: 'both_weak', args: { best_dbm, best_band } };
 	}
 
@@ -434,8 +434,8 @@ export function step_walk(w, obs, now) {
 		w.readings = [];
 		w.band = obs.band;
 		w.host = obs.host;
-		w.ifname = obs.ifname ?? w.ifname;
-		w.channel = obs.channel ?? w.channel;
+		w.ifname = obs.ifname ?? null;
+		w.channel = obs.channel ?? null;
 		w.source = obs.source ?? w.source;
 		w.last_ok_at = now;
 		w.last_ap_sig = null;
@@ -455,7 +455,8 @@ export function step_walk(w, obs, now) {
 	}
 	else {
 		// AP station: accept only when a fresh report arrives
-		if (obs.ap_sig != null && obs.ap_sig == w.last_ap_sig) {
+		// (ap_sig: when it was measured; its age is in whole seconds)
+		if (obs.ap_sig != null && (obs.ap_sig < w.started_at || (w.last_ap_sig != null && obs.ap_sig <= w.last_ap_sig + 1))) {
 			if (now - w.last_ok_at >= WALK_IDLE_TIMEOUT_S) {
 				w.state = 'error';
 				w.error = 'no_readings';

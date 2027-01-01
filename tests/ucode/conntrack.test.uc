@@ -167,4 +167,26 @@ ct.read_table(sg, lines(''), 65000);
 ct.read_table(sg, lines(''), 65000 + 1801000);
 t.eq([ length(ct.closed(sg)), length(keys(sg.gone)) ], [ 0, 0 ], 'let go with the closed list');
 
+// DNS to an outside server that the router answers itself: not internet
+{
+	let sr = ct.create({ classify, mac_of: (a) => MAC[LAN[a]] });
+	let port = 5000, line = (rsrc) => 'ipv4     2 udp      17 60 src=192.0.2.21 dst=198.51.100.8 sport=' + (++port) + ' dport=53 packets=1 bytes=60 src=' + rsrc + ' dst=' + (rsrc == '198.51.100.8' ? '203.0.113.2' : '192.0.2.21') + ' sport=53 dport=' + port + ' packets=1 bytes=90 mark=0 zone=0 use=2';
+	ct.read_table(sr, lines(line('192.0.2.1')), 1000);
+	t.eq(length(keys(ct.flows(sr))), 0, 'redirected to the router: left out');
+	ct.read_table(sr, lines(line('192.0.2.22')), 2000);
+	t.eq(length(keys(ct.flows(sr))), 0, 'redirected to a server at home: left out');
+	ct.read_table(sr, lines(line('198.51.100.8')), 3000);
+	t.eq(length(keys(ct.flows(sr))), 1, 'answered from outside: kept');
+}
+
+// a connection that ended around our start may be in the restored history
+{
+	let sb = ct.create({ classify, mac_of: (a) => MAC[LAN[a]] });
+	let gone = (i) => '[DESTROY] tcp      6 src=192.0.2.21 dst=198.51.100.9 sport=' + i + ' dport=443 packets=9 bytes=900 src=198.51.100.9 dst=203.0.113.2 sport=443 dport=' + i + ' packets=9 bytes=9000';
+	t.eq(ct.event(sb, gone(1), 500), null, 'before the first read');
+	ct.read_table(sb, lines(''), 1000);
+	t.eq(ct.event(sb, gone(2), 60000), null, 'a minute after');
+	t.eq(ct.event(sb, gone(3), 200000)?.d_recv, 9000, 'later: counted');
+}
+
 t.done();

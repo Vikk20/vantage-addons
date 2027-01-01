@@ -12,7 +12,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=luci-app-vantage-wan
-PKG_VERSION:=0.2.2
+PKG_VERSION:=0.2.3
 PKG_RELEASE:=1
 PKG_LICENSE:=GPL-3.0-or-later
 
@@ -24,7 +24,7 @@ LUCI_DESCRIPTION:=Shows the router's WAN IPv4 and IPv6 addresses on the \
 	back from off-router storage.
 LUCI_DEPENDS:=+luci-app-vantage +vantage-addons-common +ucode +ucode-mod-fs \
 	+ucode-mod-ubus +ucode-mod-uci
-LUCI_EXTRA_DEPENDS:=luci-app-vantage (>=1.3.9)
+LUCI_EXTRA_DEPENDS:=luci-app-vantage (>=1.3.9), vantage-addons-common (>=0.2.15)
 LUCI_PKGARCH:=all
 LUCI_MINIFY_CSS:=0
 

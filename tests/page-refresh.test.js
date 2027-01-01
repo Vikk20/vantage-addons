@@ -164,3 +164,21 @@ test('uplinks: a typed MAC address and an open list stay through the poll', asyn
 	assert.strictEqual(el.querySelector('select'), sel, 'not rebuilt while open');
 	document.activeElement = null;
 });
+
+test('kit.redraw: a button found by its key keeps the focus, long lists their place', () => {
+	const kit = load('vantage.addons.kit');
+	const slot = E('div');
+	const draw = () => {
+		while (slot.firstChild) slot.removeChild(slot.firstChild);
+		slot.appendChild(E('button', { 'data-key': 'one' }, [ '1' ]));
+		slot.appendChild(E('div', { 'class': 'vx-lp-pick-list' }));
+	};
+	draw();
+	slot.querySelector('button').focus();
+	slot.querySelector('.vx-lp-pick-list').scrollTop = 120;
+	const old = slot.querySelector('button');
+	kit.redraw(slot, draw);
+	assert.notEqual(slot.querySelector('button'), old);
+	assert.equal(document.activeElement, slot.querySelector('button'));
+	assert.equal(slot.querySelector('.vx-lp-pick-list').scrollTop, 120);
+});

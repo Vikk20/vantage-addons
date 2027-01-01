@@ -10,7 +10,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=luci-app-vantage-actions
-PKG_VERSION:=0.2.3
+PKG_VERSION:=0.2.4
 PKG_RELEASE:=1
 PKG_LICENSE:=GPL-3.0-or-later
 
@@ -21,7 +21,7 @@ LUCI_DESCRIPTION:=Per-device controls for Vantage: block internet access \
 	Admin-only ACL groups.
 # tcpdump-mini and conntrack (conntrack-tools) are optional at run time.
 LUCI_DEPENDS:=+vantage-addons-common +rpcd +ucode +ucode-mod-fs +ucode-mod-uci +nftables
-LUCI_EXTRA_DEPENDS:=luci-app-vantage (>=1.3.9)
+LUCI_EXTRA_DEPENDS:=luci-app-vantage (>=1.3.9), vantage-addons-common (>=0.2.15)
 LUCI_PKGARCH:=all
 LUCI_MINIFY_CSS:=0
 

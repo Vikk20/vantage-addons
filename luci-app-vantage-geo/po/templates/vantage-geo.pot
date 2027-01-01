@@ -193,6 +193,10 @@ msgid "No traffic by country recorded today."
 msgstr ""
 
 #: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
+msgid "None of the largest networks is in this country."
+msgstr ""
+
+#: luci-app-vantage-geo/htdocs/luci-static/resources/view/vantage/geo.js
 msgid "Not saved off-router since %s"
 msgstr ""
 

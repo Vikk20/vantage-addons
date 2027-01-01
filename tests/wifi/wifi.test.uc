@@ -315,4 +315,56 @@ t.eq(walk.normalize_store(srm).rooms[0].scan.aps[1].host, 'ap2', 'scan survives 
 	t.ok(!st9.sta_hist[gone], 'history dropped after a day');
 }
 
+// scan: asked as an access point must, and results kept past the kernel's 30 s
+{
+	let asked = null, heard = scan_fix, refuse = false;
+	let stub = { ...nl_stub, request: (cmd, flags, msg) => {
+		if (cmd == 33) { asked = msg; return refuse ? null : true; }
+		if (cmd == 32) return heard[msg?.dev] ?? [];
+		return nl_stub.request(cmd, flags, msg);
+	} };
+	cur_time = 200000;
+	let c = make_ctx(); c.uloop = null;
+	let w = core.create(c, { nl80211: stub, paths: { run: wifi_dir, rooms: wifi_dir + '/rooms.json', net: net_dir } });
+	let n0 = length(w.methods.channels.call({ args: { band: '2g' } }).neighbours);
+	t.ok(n0 > 0, 'neighbours heard');
+	let rid = filter(w.methods.radios.call({ args: {} }).radios, (r) => r.source == 'local')[0].id;
+	refuse = true;
+	t.eq(w.methods.scan.call({ args: { radio: rid } }), { error: 'unavailable' }, 'refused by the kernel: said');
+	refuse = false;
+	t.eq(w.methods.scan.call({ args: { radio: rid } }).ok, true, 'scan');
+	t.ok(asked.scan_flags == 4 && length(asked.scan_ssids) == 1, 'with the access point flag');
+	heard = {};
+	cur_time += 60;
+	w.sample_scan();
+	let ch = w.methods.channels.call({ args: { band: '2g' } });
+	t.eq(length(ch.neighbours), n0, 'still there a minute later');
+	t.ok(ch.neighbours[0].seen_s >= 60 && ch.neighbours[0].seen_at == null, 'with its age');
+	t.eq(ch.scan_at, cur_time - 60, 'time of the scan asked for');
+
+	// gone: said so, with the time of its last reading
+	let mac = '02:00:5e:00:53:0a', keep = cur_sta;
+	cur_sta = {};
+	cur_time += 100;
+	w.sample_local();
+	let so = w.methods.station.call({ args: { mac } });
+	t.eq([ so.gone, so.read_at ], [ true, 200000 ], 'left: not a reading of now');
+	cur_sta = keep;
+}
+
+// an access point's report counts once, and not one from before the start
+{
+	let w = walk.create_walk();
+	walk.start_walk(w, { room: 'r', mac: 'x', band: '5g', host: 'ap2', source: 'ap', n: 3, now: 1000 });
+	let o = (sig) => ({ source: 'ap', host: 'ap2', band: '5g', signal: -60, ap_sig: sig });
+	t.ok(walk.step_walk(w, o(990), 1001).waiting, 'from before');
+	t.eq(walk.step_walk(w, o(1005), 1010).got, 1, 'new');
+	t.ok(walk.step_walk(w, o(1005), 1020).waiting, 'the same again');
+	t.eq(walk.step_walk(w, o(1015), 1021).got, 2, 'the next');
+}
+t.eq(walk.advice_for({ results: { '5g': { median: -72.0 }, '2g': { median: -60.0 } } }, adv_cfg, 'x').args.dbm5, -72, 'advice names the measured signal');
+t.eq(core.compute_hints ? filter(core.compute_hints('2g', [ { ch: 1, enabled: true }, { ch: 6, enabled: true }, { ch: 11, enabled: true } ],
+	[ { host: 'router', primary: 1, from: 1, to: 1 }, { host: 'a', primary: 6, from: 6, to: 6 }, { host: 'b', primary: 11, from: 11, to: 11 } ],
+	[ { ch: 1 }, { ch: 1 }, { ch: 1 } ]), (h) => h.kind == 'crowded') : [], [], 'no advice to move onto our own access points');
+
 t.done();

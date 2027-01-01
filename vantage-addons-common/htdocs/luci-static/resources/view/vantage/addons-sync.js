@@ -2,6 +2,7 @@
 'require view';
 'require rpc';
 'require poll';
+'require vantage.addons.acl as acl';
 'require vantage.addons.kit as kit';
 'require vantage.addons.nav as nav';
 
@@ -51,17 +52,21 @@ function statusLine(s) {
 	if (pending.length && s.error)
 		return { kind: 'warn', text: _('History from before the restart is not loaded yet (storage server not reachable).') };
 	if (s.error && s.last_ok != null)
-		return { kind: 'err', text: _('Not saved off-router since %s.').format(kit.clock(s.last_ok)) + ' ' + errorText(s.error) };
+		return { kind: 'err', text: _('Not saved off-router since %s.').format(kit.when(s.last_ok)) + ' ' + errorText(s.error) };
 	if (s.error)
 		return { kind: 'err', text: errorText(s.error) };
 	if (s.last_ok != null)
-		return { kind: 'ok', text: _('Saved off-router, last at %s.').format(kit.clock(s.last_ok)) };
+		return { kind: 'ok', text: _('Saved off-router, last at %s.').format(kit.when(s.last_ok)) };
 	return { kind: 'info', text: _('Waiting for the first transfer.') };
 }
 
 return view.extend({
 	load: function() {
-		return Promise.all([ kit.css(), L.resolveDefault(callStatus(), null) ]).then(function(r) { return r[1]; });
+		var self = this;
+		return Promise.all([ kit.css(), L.resolveDefault(callStatus(), null), acl.load() ]).then(function(r) {
+			self.canWrite = acl.can('luci.vantage.sync', 'set');
+			return r[1];
+		});
 	},
 
 	field: function(label, input) {
@@ -75,10 +80,14 @@ return view.extend({
 
 	/* a button that waits for its call and says how it went */
 	act: function(label, fn, cls) {
+		var self = this;
+		if (this.canWrite === false) return '';
 		var btn = E('button', { 'type': 'button', 'class': 'btn cbi-button' + (cls ? ' ' + cls : '') }, [ label ]);
 		btn.addEventListener('click', function() {
 			btn.disabled = true;
-			Promise.resolve(fn()).catch(function() {}).then(function() { btn.disabled = false; });
+			Promise.resolve(fn()).catch(function() {
+				self.notify(self.msg, 'err', _('The router refused or did not answer.'));
+			}).then(function() { btn.disabled = false; });
 		});
 		return btn;
 	},
@@ -108,6 +117,7 @@ return view.extend({
 		var self = this;
 		s = s || {};
 		var top = E('div'), msg = E('div'), keySlot = E('div'), fpSlot = E('div'), testSlot = E('div');
+		this.msg = msg;
 		var root = E('div', { 'class': 'vx-app vx-sync' }, [ nav.head('sync') ]);
 		kit.applyPrivate(root);
 
@@ -198,6 +208,9 @@ return view.extend({
 			storePill.firstChild.className = 'vx-dot ' + (val ? 'is-ok' : '');
 			storePill.lastChild.nodeValue = val ? _('On') : _('Off');
 		};
+		var started = function(r) {
+			self.notify(msg, r && r.ok ? 'ok' : 'err', r && r.ok ? _('Started.') : errorText(r && r.error));
+		};
 		var switchCard = kit.card(null, [
 			E('div', { 'class': 'vx-card-head' }, [
 				E('h3', { 'class': 'vx-card-title' }, [ _('Storage') ]),
@@ -213,8 +226,8 @@ return view.extend({
 						self.notify(msg, r && r.ok ? 'ok' : 'err', r && r.ok ? _('Saved.') : errorText(r && r.error));
 					});
 				}, 'cbi-button-apply'),
-				this.act(_('Push now'), function() { return callNow(''); }),
-				this.act(_('Pull now'), function() { return callPull(); })
+				this.act(_('Push now'), function() { return callNow('').then(started); }),
+				this.act(_('Pull now'), function() { return callPull().then(started); })
 			]),
 			msg
 		]);
@@ -244,8 +257,8 @@ return view.extend({
 				if (n && n.v) {
 					setTrusted(!!n.trusted);
 					setEnabledPill(!!n.enabled);
+					paintBlobs(n);
 				}
-				paintBlobs(n);
 			});
 		}, kit.pollSeconds(15));
 

@@ -27,6 +27,7 @@ const CONFIG = 'vantage_addons';
 const SESSION = { ubus_rpc_session: '' };
 const SYNC_SAVE_S = 1800;
 const SIG_POLL_S = 30;
+const USTEER_SURE_MS = 60000;
 const USTEER_POLL_S = 30;
 
 function init(ctx) {
@@ -127,6 +128,7 @@ function init(ctx) {
 
 	let sig_timer = null;
 	let usteer_timer = null;
+	let usteer_seen = null;     // mac -> radio, of the last look; null: none yet
 	let sync_timer = null;
 	let stopped = false;
 
@@ -528,36 +530,47 @@ function init(ctx) {
 		let cl = ubus?.call?.('usteer', 'get_clients');
 		if (type(cl) != 'object')
 			return;
-		let t = now_ms();
+		let t = now_ms(), seen = {}, first = !usteer_seen;
 		for (let mac_raw, nodes in cl) {
 			let mac = roam.valid_mac(mac_raw);
 			if (!mac || type(nodes) != 'object')
 				continue;
-			let cur = eng.sta[mac]?.attach;
-			for (let node_key, st in nodes) {
-				if (type(st) != 'object' || st.connected !== true)
-					continue;
-				// Local hostapd.<iface> match
-				if (substr(node_key, 0, 8) == 'hostapd.') {
-					let ifn = roam.valid_iface(substr(node_key, 8));
-					if (!ifn)
-						continue;
-					let info = iface_map[ifn] ?? {};
-					let band = info.band ?? roam.band_of_freq(st.freq);
-					if (cur && cur.unit == cfg.unit && (!band || !cur.band || cur.band == band))
-						continue;
-					emit_agent_event({
-						t, unit: cfg.unit, mac, kind: 'join', iface: ifn,
-						...(info.bssid ? { bssid: info.bssid } : {}),
-						...(info.ssid ? { ssid: info.ssid } : {}),
-						...(band ? { band } : {}),
-						...(info.ch != null ? { ch: info.ch } : {}),
-						...(v.int_in(st.signal, -120, -1) != null ? { signal: st.signal } : {}),
-						src: 'usteer'
-					});
-				}
+			let sta = eng.sta[mac], cur = sta?.attach, left = sta?.pending_leave, here = [];
+			for (let node_key, st in nodes)
+				if (type(st) == 'object' && st.connected === true)
+					push(here, node_key);
+			// two nodes claim it: one still holds an entry the device left
+			if (length(here) != 1 || substr(here[0], 0, 8) != 'hostapd.')
+				continue;
+			let ifn = roam.valid_iface(substr(here[0], 8)), st = nodes[here[0]];
+			if (!ifn)
+				continue;
+			let info = iface_map[ifn] ?? {};
+			let band = info.band ?? roam.band_of_freq(st.freq);
+			if (cur && cur.unit == cfg.unit && (!band || !cur.band || cur.band == band))
+				continue;
+			let ev = {
+				t, unit: cfg.unit, mac, kind: 'join', iface: ifn,
+				...(info.bssid ? { bssid: info.bssid } : {}),
+				...(info.ssid ? { ssid: info.ssid } : {}),
+				...(band ? { band } : {}),
+				...(info.ch != null ? { ch: info.ch } : {}),
+				...(v.int_in(st.signal, -120, -1) != null ? { signal: st.signal } : {}),
+				src: 'usteer'
+			};
+			if (first) {
+				roam.engine_seed(eng, ev);
+				continue;
 			}
+			// the log has its say first: an entry outlives the device by 30 s
+			// and more, so only what holds for two looks a minute after counts
+			seen[mac] = ifn;
+			if (usteer_seen[mac] != ifn || (cur && t - cur.joined_at < USTEER_SURE_MS) ||
+			    (left && t - left.left_at < USTEER_SURE_MS))
+				continue;
+			emit_agent_event(ev);
 		}
+		usteer_seen = seen;
 	}
 
 	// ---- pairing helpers --------------------------------------------------
@@ -927,7 +940,7 @@ function init(ctx) {
 			args: {
 				_state: '', unit: '', ts: '', mac: '', kind: '', iface: '', bssid: '',
 				ssid: '', band: '', ch: 0, signal: 0, auth: '', reason: 0, by: '',
-				btm_status: 0, target: '', src: '', late: false
+				btm_status: 0, target: '', cands: [], src: '', late: false
 			}
 		}
 	};
@@ -991,6 +1004,9 @@ function init(ctx) {
 	log_start();
 	if (effective_role() == 'ap')
 		ssh_start();
+
+	if (cfg.enabled && cfg.usteer_poll > 0)
+		usteer_check();
 
 	if (uloop?.timer) {
 		sig_timer = uloop.timer(SIG_POLL_S * 1000, () => {

@@ -276,14 +276,16 @@ export function start(D) {
 		c.load('pbr');
 		if (c.get('pbr', pol) != 'policy')
 			return { error: 'not_found' };
-		let on = length(r.macs) ? '1' : '0';
 		let src = m.new_src(c.get('pbr', pol, 'src_addr'), r.macs);
+		// addresses and subnets set by hand stay, and with them the switch
+		let on = length(r.macs) ? '1' : (length(src) ? null : '0');
 		if (length(src))
 			c.set('pbr', pol, 'src_addr', src);
 		else
 			c.delete('pbr', pol, 'src_addr');
-		c.set('pbr', pol, 'enabled', on);
-		if (loc && c.get('pbr', loc) == 'policy')
+		if (on != null)
+			c.set('pbr', pol, 'enabled', on);
+		if (on != null && loc && c.get('pbr', loc) == 'policy')
 			c.set('pbr', loc, 'enabled', on);
 		if (!c.commit('pbr'))
 			return { error: 'unavailable' };
@@ -343,7 +345,9 @@ export function start(D) {
 		if (!ts_installed())
 			return { error: 'unavailable' };
 		ts_read();
-		if (!st.ts.status)
+		// routes and the exit-node offer are one list in the prefs: without
+		// the old one, setting either would drop the other
+		if (!st.ts.status || !st.ts.prefs)
 			return { error: 'unavailable' };
 		let r = m.ts_patch(args?.prefs, st.ts.status, st.ts.prefs);
 		if (r.error)

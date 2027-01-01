@@ -28,7 +28,7 @@ var PANELS = [
 	{ id: 'roam', object: 'luci.vantage.roam' },
 	{ id: 'geo', object: 'luci.vantage.geo' },
 	{ id: 'vpn', object: 'luci.vantage.vpn' },
-	{ id: 'linkpool', object: 'luci.vantage.linkpool' },
+	{ id: 'linkpool', object: 'linkpool' },
 	{ id: 'actions', object: 'luci.vantage.actions' }
 ];
 
@@ -127,10 +127,15 @@ return view.extend({
 		var paint = function() {
 			return Promise.resolve(p.mod.load(ctx)).then(function(data) {
 				var node = p.mod.render(data, ctx);
-				while (slot.firstChild) slot.removeChild(slot.firstChild);
-				if (node) slot.appendChild(node);
+				kit.redraw(slot, function() {
+					while (slot.firstChild) slot.removeChild(slot.firstChild);
+					if (node) slot.appendChild(node);
+				});
+				section.removeAttribute('hidden');
 			}).catch(function() {
-				section.setAttribute('hidden', 'hidden');
+				/* one missed answer: what it says is a poll old; the next
+				   one may come */
+				if (!slot.firstChild) section.setAttribute('hidden', 'hidden');
 			});
 		};
 		paint();

@@ -74,6 +74,8 @@ return baseclass.extend({
 		});
 
 		var kids = [ dl ];
+		if (data.gone)
+			kids.unshift(E('p', { 'class': 'vx-muted' }, [ _('Not on Wi-Fi now. Last reading: %s').format(kit.when(data.read_at)) ]));
 		var hour = Array.isArray(data.hour) ? data.hour : [];
 		var day = Array.isArray(data.day) ? data.day : [];
 		var charts = [];

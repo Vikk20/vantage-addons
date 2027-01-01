@@ -50,7 +50,8 @@ function addPoint(st, pt) {
 	if (!pt || typeof pt.t !== 'number' || typeof pt.signal !== 'number') return st;
 	var pts = st.points;
 	var prev = pts.length ? pts[pts.length - 1] : null;
-	if (prev && prev.t === pt.t && prev.signal === pt.signal && prev.band === pt.band && prev.host === pt.host)
+	/* the same reading again (an access point reports every few seconds) */
+	if (prev && pt.t <= prev.t && prev.t - pt.t < 300)
 		return st;
 	pts.push({
 		t: pt.t,
@@ -311,7 +312,7 @@ return baseclass.extend({
 			writeStore(st);
 		}
 		var bandName = (opts && opts.bandLabel) || function(b) { return b || ''; };
-		var marking = false;
+		var marking = false, markNode = null;
 		var wrap = E('div', { 'class': 'vx-tl-wrap' });
 		var markTable = table.create({
 			columns: [
@@ -355,7 +356,7 @@ return baseclass.extend({
 			btns.appendChild(E('button', {
 				'type': 'button',
 				'class': 'btn cbi-button',
-				'click': function() { marking = !marking; paint(); }
+				'click': function() { marking = !marking; markNode = null; paint(); }
 			}, [ _('Mark room') ]));
 
 			btns.appendChild(E('button', {
@@ -388,7 +389,9 @@ return baseclass.extend({
 			}, [ _('Clear') ]));
 
 			var markBar = '';
-			if (marking) {
+			if (marking && markNode)
+				markBar = markNode;      /* with what was typed */
+			else if (marking) {
 				var inp = E('input', {
 					'type': 'text',
 					'class': 'cbi-input-text',
@@ -399,7 +402,7 @@ return baseclass.extend({
 				var dl = E('datalist', { 'id': 'vx-tl-recent' }, (st.recent || []).map(function(nm) {
 					return E('option', { 'value': nm });
 				}));
-				markBar = E('div', { 'class': 'vx-actions' }, [
+				markBar = markNode = E('div', { 'class': 'vx-actions' }, [
 					inp, dl,
 					E('button', {
 						'type': 'button',
@@ -411,6 +414,7 @@ return baseclass.extend({
 							addMark(st, val, t);
 							writeStore(st);
 							marking = false;
+							markNode = null;
 							paint();
 						}
 					}, [ _('Save mark') ])
@@ -448,12 +452,13 @@ return baseclass.extend({
 			var mac = (opts && opts.getMac) ? opts.getMac() : st.mac;
 			if (!mac) return Promise.resolve();
 			return L.resolveDefault(callStation(mac), null).then(function(res) {
-				if (!res || !res.station) return;
+				/* gone: a gap, not its last signal again */
+				if (!res || !res.station || res.gone) return;
 				var s = res.station;
 				var sig = s.signal_avg != null ? s.signal_avg : s.signal;
 				if (sig == null) return;
 				addPoint(st, {
-					t: res.at || Math.floor(Date.now() / 1000),
+					t: res.read_at || res.at || Math.floor(Date.now() / 1000),
 					signal: sig,
 					band: s.band,
 					host: s.host === 'router' ? _('This router') : s.host,
@@ -461,7 +466,7 @@ return baseclass.extend({
 				});
 				writeStore(st);
 				if (opts && opts.onSample) opts.onSample(res);
-				paint();
+				if (!marking) paint();
 			});
 		}
 

@@ -340,6 +340,10 @@ msgstr ""
 msgid "That name or IP address is already used by another device."
 msgstr ""
 
+#: luci-app-vantage-actions/htdocs/luci-static/resources/view/vantage/blocked.js
+msgid "The blocking service does not answer."
+msgstr ""
+
 #: luci-app-vantage-actions/htdocs/luci-static/resources/vantage/addons/panel/actions.js
 #: luci-app-vantage-actions/htdocs/luci-static/resources/view/vantage/blocked.js
 msgid "The maximum number of blocked devices has been reached."

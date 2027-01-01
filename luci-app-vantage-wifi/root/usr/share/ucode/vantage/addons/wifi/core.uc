@@ -26,6 +26,8 @@ const SESSION = { ubus_rpc_session: '' };
 const MAX_RADIOS = 64;
 const MAX_STATIONS = 512;
 const SCAN_RATE_S = 60;
+const MAX_NEIGHBOURS = 128;
+const NEIGHBOUR_KEEP_S = 86400;
 const WIN_S = 60;
 const LIVE_S = 60;
 
@@ -121,6 +123,14 @@ export function compute_hints(band, channels, own, neighbours) {
 		}
 	}
 
+	// a channel our other radios do not use: moving there would only crowd it
+	let free = (me, from, to) => {
+		for (let o in own)
+			if (o != me && overlap(o.from ?? o.primary, o.to ?? o.primary, from, to))
+				return false;
+		return true;
+	};
+
 	// Crowded channel hints
 	if (band == '2g' && length(own) > 0) {
 		let counts = {};
@@ -139,14 +149,14 @@ export function compute_hints(band, channels, own, neighbours) {
 					cur_cnt++;
 			let min_cnt = null, better = [];
 			for (let c in BEST_2G) {
-				if (!enabled_ch[c] && length(channels) > 0)
+				if ((!enabled_ch[c] && length(channels) > 0) || !free(o, c - 2, c + 2))
 					continue;
 				if (min_cnt == null || counts[c] < min_cnt)
 					min_cnt = counts[c];
 			}
 			if (min_cnt != null && cur_cnt >= 2 && min_cnt < cur_cnt) {
 				for (let c in BEST_2G)
-					if ((enabled_ch[c] || !length(channels)) && counts[c] == min_cnt && c != o.primary)
+					if ((enabled_ch[c] || !length(channels)) && counts[c] == min_cnt && c != o.primary && free(o, c - 2, c + 2))
 						push(better, c);
 				if (length(better))
 					push(hints, { kind: 'crowded', args: { ch: o.primary, count: cur_cnt, better } });
@@ -165,11 +175,13 @@ export function compute_hints(band, channels, own, neighbours) {
 			push(blocks, { ch: blk[0], from: blk[0], to: blk[1], cnt });
 		}
 		if (length(blocks) >= 2) {
-			let best = blocks[0];
-			for (let b in blocks)
-				if (b.cnt < best.cnt)
-					best = b;
 			for (let o in own) {
+				let best = null;
+				for (let b in blocks)
+					if (free(o, b.from, b.to) && (!best || b.cnt < best.cnt))
+						best = b;
+				if (!best)
+					continue;
 				let cur_cnt = 0;
 				for (let nb in neighbours)
 					if (overlap(nb.from ?? nb.ch, nb.to ?? nb.ch, o.from ?? o.primary, o.to ?? o.primary))
@@ -202,7 +214,7 @@ export function create(ctx, deps) {
 		ap_radios: [],
 		ap_stations: [],
 		ap_byte_state: {},
-		aps_seq: 0,
+		ap_ids: {},        // neighbour ids of our own access points
 		// per-station rolling snapshots & history rings
 		sta_win: {},       // mac -> [ { t, tx_packets, tx_retries, tx_failed, tx_duration, rx_duration, rx_bytes, tx_bytes } ]
 		sta_hist: {},      // mac -> { live: [[t, sig]], hour: ring(60,60), day: ring(300,288), last: station }
@@ -211,6 +223,7 @@ export function create(ctx, deps) {
 		radio_hist: {},    // radio_id -> ring(60, 60)
 		// scan cache
 		neighbours: { '2g': [], '5g': [], '6g': [] },
+		heard: { '2g': {}, '5g': {}, '6g': {} },   // id -> neighbour, seen_at
 		scan_at: { '2g': null, '5g': null, '6g': null },
 		scan_req_at: {},   // radio_id -> unix s
 		// rooms + walk
@@ -291,6 +304,16 @@ export function create(ctx, deps) {
 			st.wiphy = nl.parse_wiphy(w_res);
 	}
 
+	// a radio came up (5 GHz waits for radar first), a channel or a name changed
+	function ifaces_moved() {
+		let C = nl80211?.const ?? {};
+		let res = nl_req(C.NL80211_CMD_GET_INTERFACE, C.NLM_F_DUMP ?? 0x300, null);
+		if (res == null)
+			return false;
+		let sig = (l) => join('\n', sort(map(l, (i) => i.ifname + '|' + i.freq + '|' + i.ssid)));
+		return sig(nl.parse_interfaces(res, C)) != sig(st.ifaces);
+	}
+
 	function build_local_map() {
 		// Map ifname -> { radio_name, cfg_radio, cfg_iface }
 		let by_if = {};
@@ -324,6 +347,7 @@ export function create(ctx, deps) {
 		}
 		h.last = sta;
 		h.seen = t;
+		h.read_at = t - (sta.age ?? 0);
 		if (sta.signal_avg != null || sta.signal != null) {
 			let sig = sta.signal_avg ?? sta.signal;
 			push(h.live, [ t, sig ]);
@@ -349,7 +373,7 @@ export function create(ctx, deps) {
 	function forget_gone(t) {
 		for (let mac in keys(st.sta_win)) {
 			let win = st.sta_win[mac];
-			if (!length(win) || t - win[length(win) - 1].t > WIN_S)
+			if (!length(win) || t - win[length(win) - 1].t > max(WIN_S, 2 * cfg.idle_every))
 				delete st.sta_win[mac];
 		}
 		for (let mac in keys(st.sta_hist))
@@ -361,7 +385,7 @@ export function create(ctx, deps) {
 		let t = now();
 		st.at = t;
 		forget_gone(t);
-		if (!length(st.ifaces))
+		if (!length(st.ifaces) || ifaces_moved())
 			refresh_wiphy_and_ifaces();
 		if (!nl80211) {
 			st.local_radios = [];
@@ -549,7 +573,6 @@ export function create(ctx, deps) {
 		}
 		st.aps_state = 'ok';
 		st.last_aps_at = t;
-		st.aps_seq++;
 		let res = aps_ad.adapt(rep, st.ap_byte_state, t, cfg);
 		st.ap_byte_state = res.next_state;
 		st.ap_radios = res.radios;
@@ -559,9 +582,16 @@ export function create(ctx, deps) {
 			s.src = id.src;
 			if (id.vendor) s.vendor = id.vendor;
 			if (id.icon) s.icon = id.icon;
-			update_station_history(s, t);
+			// the collector repeats an access point's last report until the next
+			let h = st.sta_hist[s.mac];
+			if (h?.last?.source != 'ap' || h.last.host != s.host || t - (s.age ?? 0) > h.read_at + 1)
+				update_station_history(s, t);
 		}
 		st.ap_stations = res.stations;
+		st.ap_ids = {};
+		for (let b in aps_ad.bssids(rep))
+			if (b.freq)
+				st.ap_ids[nl.hash_id(b.bssid + '|' + b.freq)] = true;
 	}
 
 	function sample_scan() {
@@ -573,8 +603,6 @@ export function create(ctx, deps) {
 			if (i.bssid)
 				own_bssids[i.bssid] = true;
 
-		let per_band = { '2g': {}, '5g': {}, '6g': {} };
-		let seen_min = { '2g': null, '5g': null, '6g': null };
 		let asked_wiphy = {};
 		let t = now();
 
@@ -585,27 +613,21 @@ export function create(ctx, deps) {
 			let res = nl_req(C.NL80211_CMD_GET_SCAN, C.NLM_F_DUMP ?? 0x300, { dev: i.ifname });
 			if (res == null)
 				continue;
-			let parsed = nl.parse_scan(res, own_bssids, 128);
-			for (let nb in parsed.neighbours) {
-				let cur = per_band[nb.band]?.[nb.id];
-				if (!cur || nb.signal > cur.signal)
-					per_band[nb.band][nb.id] = nb;
-			}
-			if (parsed.min_seen_s != null) {
-				for (let nb in parsed.neighbours) {
-					if (seen_min[nb.band] == null || nb.seen_s < seen_min[nb.band])
-						seen_min[nb.band] = nb.seen_s;
-				}
-			}
+			// the kernel forgets what it has not heard for 30 s, and an access
+			// point only listens elsewhere when asked to: kept here
+			for (let nb in nl.parse_scan(res, own_bssids, MAX_NEIGHBOURS).neighbours)
+				st.heard[nb.band][nb.id] = { ...nb, seen_at: t - nb.seen_s };
 		}
 
 		for (let b in BANDS) {
-			let arr = values(per_band[b]);
+			let arr = filter(values(st.heard[b]), (x) => t - x.seen_at < NEIGHBOUR_KEEP_S);
 			sort(arr, (a, c) => (c.signal - a.signal) || ((a.id < c.id) ? -1 : 1));
-			if (length(arr) > 128)
-				arr = slice(arr, 0, 128);
+			if (length(arr) > MAX_NEIGHBOURS)
+				arr = slice(arr, 0, MAX_NEIGHBOURS);
+			st.heard[b] = {};
+			for (let x in arr)
+				st.heard[b][x.id] = x;
 			st.neighbours[b] = arr;
-			st.scan_at[b] = (seen_min[b] != null) ? (t - seen_min[b]) : null;
 		}
 	}
 
@@ -627,12 +649,23 @@ export function create(ctx, deps) {
 		return out;
 	}
 
+	// A device that left without a word stays listed where it was for a
+	// while: it is where it connected last
+	function later(a, b) {
+		return b == null || (a.connected_s ?? 1e9) < (b.connected_s ?? 1e9);
+	}
+
 	function all_stations(band, host) {
-		let combined = [];
-		for (let s in st.local_stations)
-			push(combined, s);
-		for (let s in st.ap_stations)
-			push(combined, s);
+		let combined = [], at = {};
+		for (let l in [ st.local_stations, st.ap_stations ])
+			for (let s in l) {
+				if (at[s.mac] == null) {
+					at[s.mac] = length(combined);
+					push(combined, s);
+				}
+				else if (later(s, combined[at[s.mac]]))
+					combined[at[s.mac]] = s;
+			}
 
 		let filtered = [];
 		for (let s in combined) {
@@ -649,77 +682,72 @@ export function create(ctx, deps) {
 	}
 
 	function find_station_for_walk(mac) {
-		for (let s in st.local_stations)
-			if (s.mac == mac)
-				return s;
+		let found = null;
+		for (let l in [ st.local_stations, st.ap_stations ])
+			for (let s in l)
+				if (s.mac == mac && later(s, found))
+					found = s;
+		return found;
+	}
+
+	// the device on this router's own radios, asked of the kernel now
+	function walk_local(mac) {
+		if (!nl80211)
+			return null;
+		let C = nl80211.const ?? {}, best = null;
+		let order = [ ...filter(st.ifaces, (i) => i.ifname == st.walk.ifname),
+			...filter(st.ifaces, (i) => i.ifname != st.walk.ifname) ];
+		for (let iface in order) {
+			for (let s in nl.parse_stations(nl_req(C.NL80211_CMD_GET_STATION, C.NLM_F_DUMP ?? 0x300, { dev: iface.ifname }))) {
+				if (s.mac != mac || !later(s, best))
+					continue;
+				best = {
+					source: 'local',
+					host: 'router',
+					band: iface.band ?? st.walk.band,
+					ifname: iface.ifname,
+					channel: iface.channel ?? st.walk.channel,
+					signal: s.signal_avg ?? s.signal,
+					inactive_ms: s.inactive_ms,
+					connected_s: s.connected_s,
+					tx_rate: s.tx_rate,
+					tx_packets: s.tx_packets,
+					tx_retries: s.tx_retries
+				};
+			}
+			// still where it was, and talking: no need to ask the others
+			if (best && iface.ifname == st.walk.ifname && best.inactive_ms != null && best.inactive_ms <= 1000)
+				break;
+		}
+		return best;
+	}
+
+	// the device in the access points' last reports
+	function walk_ap(mac, t) {
+		sample_aps();
+		let best = null;
 		for (let s in st.ap_stations)
-			if (s.mac == mac)
-				return s;
-		return null;
+			if (s.mac == mac && later(s, best))
+				best = s;
+		if (!best)
+			return null;
+		let r = filter(st.ap_radios, (x) => x.id == best.radio)[0];
+		return {
+			source: 'ap', host: best.host, band: best.band, channel: r?.channel ?? null, signal: best.signal,
+			tx_rate: best.tx_rate, connected_s: best.connected_s,
+			ap_sig: t - (best.age ?? 0)     // when it was measured
+		};
 	}
 
 	function poll_walk_tick() {
 		if (st.walk.state != 'measuring')
 			return;
-		let t = now(), obs = null;
-		if (st.walk.source == 'local' && nl80211) {
-			let C = nl80211.const ?? {};
-			// Find current interface for mac (check pinned interface first, then all local AP interfaces)
-			let found = null;
-			for (let s in nl.parse_stations(nl_req(C.NL80211_CMD_GET_STATION, C.NLM_F_DUMP ?? 0x300, { dev: st.walk.ifname }))) {
-				if (s.mac == st.walk.mac) {
-					found = { sta: s, ifname: st.walk.ifname };
-					break;
-				}
-			}
-			if (!found) {
-				for (let iface in st.ifaces) {
-					if (iface.ifname == st.walk.ifname)
-						continue;
-					for (let s in nl.parse_stations(nl_req(C.NL80211_CMD_GET_STATION, C.NLM_F_DUMP ?? 0x300, { dev: iface.ifname }))) {
-						if (s.mac == st.walk.mac) {
-							found = { sta: s, ifname: iface.ifname, band: iface.band, channel: iface.channel };
-							break;
-						}
-					}
-					if (found) break;
-				}
-			}
-			if (found) {
-				let cur_iface = null;
-				for (let i in st.ifaces) if (i.ifname == found.ifname) { cur_iface = i; break; }
-				obs = {
-					source: 'local',
-					host: 'router',
-					band: cur_iface?.band ?? st.walk.band,
-					ifname: found.ifname,
-					channel: cur_iface?.channel ?? st.walk.channel,
-					signal: found.sta.signal_avg ?? found.sta.signal,
-					inactive_ms: found.sta.inactive_ms,
-					tx_rate: found.sta.tx_rate,
-					tx_packets: found.sta.tx_packets,
-					tx_retries: found.sta.tx_retries
-				};
-			}
-			else {
-				// Check if phone moved to a paired AP
-				sample_aps();
-				for (let s in st.ap_stations) {
-					if (s.mac == st.walk.mac) {
-						obs = { source: 'ap', host: s.host, band: s.band, signal: s.signal, tx_rate: s.tx_rate, ap_sig: st.aps_seq };
-						break;
-					}
-				}
-			}
-		}
-		else {
-			sample_aps();
-			for (let s in st.ap_stations) {
-				if (s.mac == st.walk.mac) {
-					obs = { source: 'ap', host: s.host, band: s.band, signal: s.signal, tx_rate: s.tx_rate, ap_sig: st.aps_seq };
-					break;
-				}
-			}
+		let t = now(), obs = walk_local(st.walk.mac);
+		// silent here for 5 s: it may have moved
+		if (st.walk.source != 'local' || !obs || obs.inactive_ms == null || obs.inactive_ms > 5000) {
+			let a = walk_ap(st.walk.mac, t);
+			if (a && later(a, obs))
+				obs = a;
 		}
 
 		let step_res = walk.step_walk(st.walk, obs, t);
@@ -857,12 +885,14 @@ export function create(ctx, deps) {
 		if (!cur && !h)
 			return { error: 'not_found' };
 
-		let t = now();
+		let t = now(), gone = !cur;
 		// If currently measuring this station locally, also do a fresh 1s sample on poll
 		if (st.walk.state != 'measuring' && cur?.source == 'local' && nl80211 && cur.ifname) {
-			let C = nl80211.const ?? {};
-			for (let s in nl.parse_stations(nl_req(C.NL80211_CMD_GET_STATION, C.NLM_F_DUMP ?? 0x300, { dev: cur.ifname }))) {
+			let C = nl80211.const ?? {}, res = nl_req(C.NL80211_CMD_GET_STATION, C.NLM_F_DUMP ?? 0x300, { dev: cur.ifname });
+			gone = (res != null);
+			for (let s in nl.parse_stations(res)) {
 				if (s.mac == m) {
+					gone = false;
 					cur.signal = s.signal;
 					cur.signal_avg = s.signal_avg;
 					cur.tx_rate = s.tx_rate ?? cur.tx_rate;
@@ -898,6 +928,8 @@ export function create(ctx, deps) {
 			v: 1,
 			at: t,
 			station: sta,
+			gone,                            // not connected: the last that was read
+			read_at: h?.read_at ?? t,
 			live: h ? slice(h.live) : [],
 			hour,
 			day
@@ -939,7 +971,14 @@ export function create(ctx, deps) {
 			});
 		}
 
-		let neighbours = st.neighbours[b] ?? [];
+		let neighbours = [];
+		for (let nb in st.neighbours[b] ?? []) {
+			if (st.ap_ids[nb.id])
+				continue;
+			let o = { ...nb, seen_s: max(0, t - nb.seen_at) };
+			delete o.seen_at;
+			push(neighbours, o);
+		}
 		let hints = compute_hints(b, channels, own, neighbours);
 		return {
 			v: 1,
@@ -1181,16 +1220,25 @@ export function create(ctx, deps) {
 				if (!nl80211)
 					return { error: 'unavailable' };
 				let C = nl80211.const ?? {};
-				let ok = nl_req(C.NL80211_CMD_TRIGGER_SCAN, 0, { dev: target._ifaces[0] });
-				if (ok === false)
+				let ok = nl_req(C.NL80211_CMD_TRIGGER_SCAN, 0, {
+					dev: target._ifaces[0],
+					scan_flags: C.NL80211_SCAN_FLAG_AP ?? 4,     // refused on an access point without
+					scan_ssids: [ '' ]
+				});
+				// false or, with the kernel's refusal, null
+				if (!ok)
 					return { error: 'unavailable' };
 				st.scan_req_at[rid] = t;
+				let collect = () => {
+					sample_scan();
+					st.scan_at[target.band] = now();
+				};
 				if (ctx.uloop?.timer) {
 					let tm;     // kept by uloop until cancelled
-					tm = ctx.uloop.timer(4000, () => { tm.cancel(); sample_scan(); });
+					tm = ctx.uloop.timer(4000, () => { tm.cancel(); collect(); });
 				}
 				else
-					sample_scan();
+					collect();
 				return { ok: true };
 			},
 			args: { radio: '', ...SESSION }

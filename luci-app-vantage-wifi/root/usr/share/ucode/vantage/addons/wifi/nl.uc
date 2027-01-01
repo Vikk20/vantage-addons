@@ -274,11 +274,12 @@ export function parse_survey(res) {
 		let s = (type(m?.survey_info) == 'object') ? m.survey_info : null;
 		if (!s || !s.in_use)
 			continue;
+		let busy = s.time_busy ?? s.busy;       // ucode's name for it
 		cur = {
 			freq: (type(s.frequency) == 'int') ? s.frequency : null,
 			noise: (type(s.noise) == 'int' && s.noise != 0) ? s.noise : null,
 			time: (type(s.time) == 'int' && s.time >= 0) ? s.time : null,
-			time_busy: (type(s.time_busy) == 'int' && s.time_busy >= 0) ? s.time_busy : null,
+			time_busy: (type(busy) == 'int' && busy >= 0) ? busy : null,
 			time_tx: (type(s.time_tx) == 'int' && s.time_tx >= 0) ? s.time_tx : null,
 			time_rx: (type(s.time_rx) == 'int' && s.time_rx >= 0) ? s.time_rx : null
 		};

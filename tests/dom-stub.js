@@ -83,6 +83,7 @@ class Element extends Node {
 	all() { const out = []; (function rec(n) { n.children.forEach(c => { out.push(c); rec(c); }); })(this); return out; }
 	/* '.class', 'tag', 'tag.class', '[attr=value]' only */
 	matches(sel) {
+		if (sel.includes(',')) return sel.split(',').some(x => this.matches(x.trim()));
 		const m = /^([a-z0-9]*)(?:\.([\w-]+))?(?:\[([\w-]+)(?:="([^"]*)")?\])?$/i.exec(sel);
 		if (!m) throw new Error('selector not supported by the stub: ' + sel);
 		if (m[1] && this.tagName !== m[1].toUpperCase()) return false;

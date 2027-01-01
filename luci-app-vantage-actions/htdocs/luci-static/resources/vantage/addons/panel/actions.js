@@ -177,10 +177,13 @@ return baseclass.extend({
 		var msgBox = E('div');
 		var row = E('div', { 'class': 'vx-actions' });
 		var dialogSlot = E('div');
+		/* of its own: a running capture is drawn again every second */
+		var capSlot = E('div');
 		root.appendChild(statusBox);
 		root.appendChild(row);
 		root.appendChild(msgBox);
 		root.appendChild(dialogSlot);
+		root.appendChild(capSlot);
 
 		function clearNode(n) {
 			while (n.firstChild) n.removeChild(n.firstChild);
@@ -276,26 +279,26 @@ return baseclass.extend({
 				E('input', { 'type': 'hidden', 'name': 'filename', 'value': fields.filename }),
 				E('input', { 'type': 'hidden', 'name': 'mimetype', 'value': fields.mimetype })
 			]);
-			dialogSlot.appendChild(form);
+			capSlot.appendChild(form);
 			if (typeof form.submit === 'function')
 				form.submit();
 			setTimeout(function() {
 				L.resolveDefault(callCaptureDiscard(id), null).then(function() {
 					state.capId = null;
-					clearNode(dialogSlot);
+					clearNode(capSlot);
 					showMsg('info', _('Capture download started; temporary file removed from the router.'));
 				});
 			}, 5000);
 		}
 
 		function paintCaptureStatus(id, st) {
-			clearNode(dialogSlot);
+			clearNode(capSlot);
 			if (!st || st.error && st.state !== 'error') {
 				stopCapPoll();
-				dialogSlot.appendChild(E('div', { 'class': 'vx-dialog' }, [
+				capSlot.appendChild(E('div', { 'class': 'vx-dialog' }, [
 					ctx.kit.banner('err', errorMessage(st && st.error)),
 					E('div', { 'class': 'vx-actions' }, [
-						E('button', { 'type': 'button', 'class': 'btn cbi-button', 'click': function() { clearNode(dialogSlot); } }, [ _('Close') ])
+						E('button', { 'type': 'button', 'class': 'btn cbi-button', 'click': function() { clearNode(capSlot); } }, [ _('Close') ])
 					])
 				]));
 				return;
@@ -309,7 +312,7 @@ return baseclass.extend({
 				});
 				var fill = E('div', { 'class': 'vx-progress-fill' });
 				fill.style.width = pct + '%';
-				dialogSlot.appendChild(E('div', { 'class': 'vx-dialog', 'role': 'status' }, [
+				capSlot.appendChild(E('div', { 'class': 'vx-dialog', 'role': 'status' }, [
 					E('p', {}, [ _('%d s remaining').format(st.left_s || 0) + ' · ' + ctx.kit.bytes(st.bytes || 0) ]),
 					E('div', { 'class': 'vx-progress' }, [ fill ]),
 					E('div', { 'class': 'vx-actions' }, [ stopBtn ])
@@ -322,10 +325,10 @@ return baseclass.extend({
 				closeErrBtn.addEventListener('click', function() {
 					L.resolveDefault(callCaptureDiscard(id), null).then(function() {
 						state.capId = null;
-						clearNode(dialogSlot);
+						clearNode(capSlot);
 					});
 				});
-				dialogSlot.appendChild(E('div', { 'class': 'vx-dialog' }, [
+				capSlot.appendChild(E('div', { 'class': 'vx-dialog' }, [
 					ctx.kit.banner('err', errorMessage(st.error)),
 					E('div', { 'class': 'vx-actions' }, [ closeErrBtn ])
 				]));
@@ -341,7 +344,7 @@ return baseclass.extend({
 				discardBtn.disabled = true;
 				L.resolveDefault(callCaptureDiscard(id), null).then(function() {
 					state.capId = null;
-					clearNode(dialogSlot);
+					clearNode(capSlot);
 				});
 			});
 			var summary = ctx.kit.bytes(st.bytes || 0);
@@ -352,7 +355,7 @@ return baseclass.extend({
 				kids.push(ctx.kit.banner('warn', _('Stopped early at the %s size limit.').format(ctx.kit.bytes(st.bytes || 0))));
 			kids.push(E('p', {}, [ _('Capture ready: %s').format(summary) ]));
 			kids.push(E('div', { 'class': 'vx-actions' }, [ dlBtn, discardBtn ]));
-			dialogSlot.appendChild(E('div', { 'class': 'vx-dialog', 'role': 'dialog', 'aria-label': _('Packet capture') }, kids));
+			capSlot.appendChild(E('div', { 'class': 'vx-dialog', 'role': 'dialog', 'aria-label': _('Packet capture') }, kids));
 		}
 
 		function openCaptureDialog() {
@@ -381,6 +384,7 @@ return baseclass.extend({
 						return;
 					}
 					state.capId = res.id;
+					clearNode(dialogSlot);
 					paintCaptureStatus(res.id, { state: 'running', bytes: 0, left_s: secs });
 					stopCapPoll();
 					state.capTimer = setInterval(function() {
@@ -456,6 +460,12 @@ return baseclass.extend({
 						if (!res || !res.ok) {
 							errLine.appendChild(ctx.kit.banner('err', _('Could not save Vantage name.')));
 							return;
+						}
+						if (ctx.device) {
+							var saved = nameIn.value.trim();
+							if (saved) ctx.device.name = saved;
+							ctx.device.src = saved ? 'alias' : null;
+							ctx.device.icon = chosenIcon || null;
 						}
 						clearNode(dialogSlot);
 						showMsg('ok', _('Vantage name updated.'));
@@ -588,7 +598,7 @@ return baseclass.extend({
 
 			if (p.block && c.nft) {
 				if (bRow) {
-					var sinceText = _('Internet blocked since %s').format(ctx.kit.clock(bRow.since));
+					var sinceText = _('Internet blocked since %s').format(ctx.kit.when(bRow.since));
 					statusBox.appendChild(ctx.kit.banner('warn', bRow.note ? sinceText + ' — ' + bRow.note : sinceText));
 					var unblockBtn = E('button', { 'type': 'button', 'class': 'btn cbi-button' }, [ _('Unblock') ]);
 					unblockBtn.addEventListener('click', function() {

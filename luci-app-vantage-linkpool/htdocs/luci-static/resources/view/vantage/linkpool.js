@@ -15,7 +15,7 @@
    see status without editable controls. */
 
 var callStatus = rpc.declare({ object: 'linkpool', method: 'status', expect: { '': {} }, reject: true });
-var callSet = rpc.declare({ object: 'linkpool', method: 'set', params: [ 'enabled', 'scope', 'balance', 'hosts' ], expect: { '': {} } });
+var callSet = rpc.declare({ object: 'linkpool', method: 'set', params: [ 'enabled', 'scope', 'balance', 'hosts' ], expect: { '': {} }, reject: true });
 var callHostHints = rpc.declare({ object: 'luci-rpc', method: 'getHostHints', expect: { '': {} } });
 
 var POLL_S = 5;
@@ -93,18 +93,21 @@ function healthDetail(h) {
 	return parts.length ? parts.join(' · ') : null;
 }
 
+/* not known is not nothing */
+function mbit(v) { return v != null ? String(v) : kit.DASH; }
+
 function capacityText(l) {
 	if (!l) return kit.DASH;
 	var hasEst = l.capacity_est != null || l.capacity_up_est != null;
 	var hasCfg = l.capacity != null || l.capacity_up != null;
-	var est = hasEst ? _('↓ %d / ↑ %d Mbit/s').format(l.capacity_est != null ? l.capacity_est : 0, l.capacity_up_est != null ? l.capacity_up_est : 0) : null;
+	var est = hasEst ? _('↓ %s / ↑ %s Mbit/s').format(mbit(l.capacity_est), mbit(l.capacity_up_est)) : null;
 	if (est) {
 		if (hasCfg && (l.capacity_est !== l.capacity || l.capacity_up_est !== l.capacity_up))
-			return est + ' (' + _('configured %d / %d').format(l.capacity || 0, l.capacity_up || 0) + ')';
+			return est + ' (' + _('configured %s / %s').format(mbit(l.capacity), mbit(l.capacity_up)) + ')';
 		return est;
 	}
 	if (hasCfg)
-		return _('↓ %d / ↑ %d Mbit/s').format(l.capacity || 0, l.capacity_up || 0);
+		return _('↓ %s / ↑ %s Mbit/s').format(mbit(l.capacity), mbit(l.capacity_up));
 	return kit.DASH;
 }
 
@@ -117,7 +120,13 @@ function mtuText(l) {
 	return kit.DASH;
 }
 
-function buildHostList(selectedMacs, hints) {
+/* first: the devices to put first (those saved), so that a row does not move
+   under the pointer as it is ticked; else the selected ones */
+function buildHostList(selectedMacs, hints, first) {
+	var lead = Object.create(null);
+	(Array.isArray(first) ? first : Array.isArray(selectedMacs) ? selectedMacs : []).forEach(function(m) {
+		lead[kit.normMac(m)] = true;
+	});
 	var selected = Object.create(null);
 	var byMac = Object.create(null);
 	(Array.isArray(selectedMacs) ? selectedMacs : []).forEach(function(m) {
@@ -139,7 +148,7 @@ function buildHostList(selectedMacs, hints) {
 		byMac[norm] = cur;
 	});
 	return Object.keys(byMac).map(function(m) { return byMac[m]; }).sort(function(a, b) {
-		if (a.selected !== b.selected) return a.selected ? -1 : 1;
+		if (!!lead[a.mac] !== !!lead[b.mac]) return lead[a.mac] ? -1 : 1;
 		var an = (a.name || a.mac).toLowerCase(), bn = (b.name || b.mac).toLowerCase();
 		return an < bn ? -1 : an > bn ? 1 : (a.mac < b.mac ? -1 : a.mac > b.mac ? 1 : 0);
 	});
@@ -210,6 +219,8 @@ return view.extend({
 			hints: hints,
 			busySet: false,
 			draftHosts: null,
+			saved: [],      /* the devices of the last good answer */
+			gen: 0,         /* counts what was set: an answer from before it is old */
 			macText: '',
 			macError: ''
 		};
@@ -218,19 +229,26 @@ return view.extend({
 			state.draftHosts = (s && Array.isArray(s.hosts) ? s.hosts : [])
 				.map(function(m) { return kit.normMac(m); }).filter(Boolean);
 		}
+		function draftDirty() { return !!state.draftHosts && !sameMacSet(state.draftHosts, state.saved); }
+		function take(s, force) {
+			if (force || !draftDirty()) setDraftFromStatus(s);
+			state.saved = s.hosts || [];
+			state.st = s;
+		}
+		if (st) state.saved = st.hosts || [];
 		if (st) setDraftFromStatus(st);
 
 		function applySet(args) {
 			if (state.busySet || !canWrite) return;
 			state.busySet = true;
+			state.gen++;
 			notifyError(errBox, null);
 			paint();
 			callSet(args.enabled, args.scope, args.balance, args.hosts).then(function(r) {
 				if (r && r.status && Array.isArray(r.status.links)) {
-					state.st = r.status;
-					setDraftFromStatus(r.status);
-				} else if (r && r.ok === false) {
-					notifyError(errBox, _('Load balancing: %s').format(r.error || '?'));
+					take(r.status, !!args.hosts);
+				} else if (!r || !r.ok) {
+					notifyError(errBox, _('Load balancing: %s').format((r && r.error) || _('no answer')));
 				}
 			}).catch(function(e) {
 				notifyError(errBox, _('Load balancing: %s').format((e && e.message) || e || '?'));
@@ -340,7 +358,7 @@ return view.extend({
 
 			if (s.scope === 'hosts') {
 				var curDraft = state.draftHosts || [];
-				var rows = buildHostList(curDraft, state.hints);
+				var rows = buildHostList(curDraft, state.hints, s.hosts || []);
 				var dirty = !sameMacSet(curDraft, s.hosts || []);
 
 				var listEl = E('div', { 'class': 'vx-lp-pick-list' }, rows.length ? rows.map(function(row) {
@@ -475,7 +493,7 @@ return view.extend({
 			if (!s || !Array.isArray(s.events) || !s.events.length) return;
 			var items = s.events.slice(-10).reverse().map(function(ev) {
 				return E('li', {}, [
-					E('span', { 'class': 'vx-lp-ev-t' }, [ kit.clock(ev.t) ]),
+					E('span', { 'class': 'vx-lp-ev-t' }, [ kit.when(ev.t) ]),
 					E('span', {}, [ String(ev.msg || '') ])
 				]);
 			});
@@ -494,11 +512,11 @@ return view.extend({
 
 		poll.add(function() {
 			if (document.hidden) return Promise.resolve();
+			var gen = state.gen;
 			return L.resolveDefault(callStatus(), null).then(function(next) {
-				var fresh = next && Array.isArray(next.links) ? next : null;
-				var wasDirty = state.st && state.draftHosts && !sameMacSet(state.draftHosts, state.st.hosts || []);
-				state.st = fresh;
-				if (fresh && !wasDirty) setDraftFromStatus(fresh);
+				if (gen !== state.gen || state.busySet) return;
+				if (next && Array.isArray(next.links)) take(next);
+				else state.st = null;
 				paint(true);
 			});
 		}, kit.pollSeconds(POLL_S));

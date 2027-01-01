@@ -605,7 +605,7 @@ function renderChannelAxis(chData, hostRadios, onScan, canScan, scanBusy) {
 
 	var scanRow = E('div', { 'class': 'vx-actions', 'style': 'justify-content:space-between' }, [
 		E('span', { 'class': 'vx-muted' }, [
-			chData.scan_at != null ? _('Last scan: %s').format(kit.ago(chData.scan_at)) : _('No scan results kept by the driver.')
+			chData.scan_at != null ? _('Last scan: %s').format(kit.ago(chData.scan_at)) : _('Not scanned yet.')
 		])
 	]);
 
@@ -1439,7 +1439,9 @@ return view.extend({
 			if (Date.now() >= holdUntil) paintTab();
 		}
 
-		function paintTab() {
+		function paintTab() { kit.redraw(body, drawTab); }
+
+		function drawTab() {
 			holdUntil = 0;
 			while (body.firstChild) body.removeChild(body.firstChild);
 			var nodes = state.tab === 'radios' ? renderRadiosTab()
@@ -1489,7 +1491,7 @@ return view.extend({
 				var jobs = [];
 				if (state.walkMac) {
 					jobs.push(L.resolveDefault(callStation(state.walkMac), null).then(function(r) {
-						if (r && r.station) state.walkStation = r.station;
+						if (r && r.station) state.walkStation = r.gone ? null : r.station;
 					}));
 				}
 				if (state.walk && (state.walk.state === 'measuring' || (state.walk.scan && state.walk.scan.state === 'running'))) {

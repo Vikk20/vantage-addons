@@ -865,10 +865,22 @@ function init(ctx) {
 			if (proto == 'other' && (f.proto == 'tcp' || f.proto == 'udp')) continue;
 			let fst = ensure_flow_state(f, t_s, f.dev);
 			let first_s = fl.mono_to_unix(f.first, m_now, t_s);
-			if (since > 0 && first_s <= since && (fst.changed_at ?? 0) <= since)
+			// "<": more may have changed in the second of the last answer
+			if (since > 0 && first_s < since && (fst.changed_at ?? 0) < since)
 				continue;
 			push(rows, [ f, fst, true ]);
 		}
+		// the rows a page shows that closed since its last call
+		let gone = [];
+		if (open_only && since > 0)
+			for (let f in ctx.sampler?.closed?.() ?? []) {
+				let fst = fst_map[f.key];
+				// by its own time too: one that a table read found gone has no
+				// last change when the kernel's end event was lost
+				let at = max(fst?.changed_at ?? 0, (f.closed != null) ? fl.mono_to_unix(f.closed, m_now, t_s) + 1 : 0);
+				if (fst?.k && at >= since && !flows_tbl[f.key])
+					push(gone, fst.k);
+			}
 		if (!open_only) {
 			for (let f in ctx.sampler?.closed?.() ?? []) {
 				if (mac != '' && f.mac != mac) continue;
@@ -877,7 +889,7 @@ function init(ctx) {
 				if (proto == 'other' && (f.proto == 'tcp' || f.proto == 'udp')) continue;
 				let fst = ensure_flow_state(f, t_s, f.dev);
 				let first_s = fl.mono_to_unix(f.first, m_now, t_s);
-				if (since > 0 && first_s <= since && (fst.changed_at ?? 0) <= since)
+				if (since > 0 && first_s < since && (fst.changed_at ?? 0) < since)
 					continue;
 				push(rows, [ f, fst, false ]);
 			}
@@ -888,7 +900,7 @@ function init(ctx) {
 		if (total > limit)
 			rows = slice(rows, 0, limit);
 		rows = map(rows, (r) => fl.format_flow(r[0], r[1], dev_name_of(r[0].mac), t_s, m_now, r[2]));
-		return { v: 1, at: t_s, cursor: t_s, rows, total };
+		return { v: 1, at: t_s, cursor: t_s, rows, total, gone };
 	}
 
 	function api_lookups(mac) {

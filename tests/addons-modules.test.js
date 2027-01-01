@@ -2,12 +2,22 @@
 /* the shared browser modules: kit, acl, chart, table */
 const test = require('node:test');
 const assert = require('node:assert');
+const fs = require('fs'), path = require('path');
 const { load, DOM, flush } = require('./luci-stub');
 
 const kit = load('vantage.addons.kit');
 const acl = load('vantage.addons.acl');
 const chart = load('vantage.addons.chart');
 const table = load('vantage.addons.table');
+
+test('kit: a time of another day carries its date', () => {
+	const now = new Date(2027, 0, 2, 12, 0).getTime();
+	const at = (d, h) => new Date(2027, 0, d, h, 5).getTime() / 1000;
+	assert.equal(kit.when(at(2, 9), now), kit.clock(at(2, 9)));
+	assert.match(kit.when(at(1, 9), now), /\b1\b/);
+	assert.notEqual(kit.when(at(1, 9), now), kit.clock(at(1, 9)));
+	assert.equal(kit.when(null), kit.clock(null));
+});
 
 test('kit: hash parameters, MACs, links', () => {
 	assert.deepStrictEqual(kit.hashParams('#mac=00%3A00%3A5e%3A00%3A53%3A01&x=1'), { mac: '00:00:5e:00:53:01', x: '1' });
@@ -109,4 +119,20 @@ test('table: search, sort, stable order, windows', () => {
 	assert.ok(t.el.querySelectorAll('tr').length < 120, 'only a window is drawn');
 	t.update([]);
 	assert.strictEqual(t.el.querySelector('td').textContent, 'None');
+});
+
+test('the daemons keep a stop that comes while they start', () => {
+	const dirs = fs.readdirSync(path.join(__dirname, '..')).filter(d => /vantage/.test(d) && fs.existsSync(path.join(__dirname, '..', d, 'root/usr/libexec/vantage-addons')));
+	let n = 0;
+	for (const d of dirs) {
+		const dir = path.join(__dirname, '..', d, 'root/usr/libexec/vantage-addons');
+		for (const f of fs.readdirSync(dir)) {
+			const src = fs.readFileSync(path.join(dir, f), 'utf8');
+			if (!/^uloop\.run\(\);/m.test(src))
+				continue;
+			n++;
+			assert.match(src, /^uloop\.init\(\);\n(\/\/.*\n)*let stop_on = .*SIGTERM.*uloop\.end/m, f);
+		}
+	}
+	assert.ok(n >= 5);
 });

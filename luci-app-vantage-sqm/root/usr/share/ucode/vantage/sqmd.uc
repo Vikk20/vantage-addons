@@ -169,6 +169,8 @@ export function start(D) {
 	}
 
 	function tick() {
+		// the shaper's settings change under a running service
+		load_cfg();
 		budget.run(st.job, sample_once);
 		st.timer?.set(budget.every(st.job, viewing() && !low_power()));
 	}
@@ -348,6 +350,10 @@ export function start(D) {
 			thresholds: st.cfg.thresholds
 		};
 
+		// the files of the tests before: their results are in tests.json
+		for (let f in fs.lsdir(P.run) ?? [])
+			if (match(f, /\.(req|state)$/))
+				fs.unlink(P.run + '/' + f);
 		if (!atomic(P.run + '/' + id + '.req', sprintf('%J\n', req)))
 			return { error: 'unavailable' };
 		atomic(P.run + '/' + id + '.state', sprintf('%J\n', { v: 1, id, state: 'running', phase: 'idle', started_at: t, elapsed_s: 0 }));

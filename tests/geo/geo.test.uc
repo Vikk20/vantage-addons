@@ -170,4 +170,27 @@ t.eq([ su.asn_rest_share, su.asn_none_share ], [ 0.0, 0.5 ], 'rest 0, unknown ha
 t.eq(st_u.days[geo.local_date(now_ts)].dev['00:00:5e:00:53:01'].cc.US, [ 100, 900 ], 'device placed');
 t.eq(geo.replace_unplaced(st_u, (ip) => null), 0, 'idempotent');
 
+// one device: its own bytes per destination, unplaced ones, and an idle minute
+{
+	let A = '00:00:5e:00:53:01', B = '00:00:5e:00:53:02', g = geo.create ? geo.create() : geo.create_state();
+	geo.record_batch(g, now_ts, [
+		{ mac: A, remote: '203.0.113.9', cc: 'US', asn: 64501, sent: 10, recv: 90 },
+		{ mac: B, remote: '203.0.113.9', cc: 'US', asn: 64501, sent: 100, recv: 9900 },
+		{ mac: A, remote: '198.51.100.99', sent: 0, recv: 50 }
+	]);
+	let sm = geo.build_summary(g, { period: 'today', mac: A }, now_ts, 'IN', null);
+	t.eq([ sm.total, sm.unplaced ], [ [ 10, 140 ], [ 0, 50 ] ], 'device total with what has no country');
+	let row = () => filter(geo.build_destinations(g, { period: 'today', mac: A }, now_ts).rows, (r) => r.ip == '203.0.113.9')[0];
+	t.eq([ row().sent, row().recv ], [ 10, 90 ], 'not what the other one moved');
+	let env = json(sprintf('%J', geo.export_days(g)));
+	g = geo.create ? geo.create() : geo.create_state();
+	geo.merge_inbox(g, { data: env }, now_ts);
+	t.eq([ row().sent, row().recv ], [ 10, 90 ], 'kept over a restart');
+	g = geo.create ? geo.create() : geo.create_state();
+	geo.record_batch(g, now_ts, [ { mac: A, remote: '203.0.113.9', cc: 'US', sent: 0, recv: 60000, dt_ms: 60000 } ]);
+	let at = (x) => geo.build_destinations(g, { period: 'live', mac: A }, x).rows[0]?.recv ?? 0;
+	t.eq(at(now_ts), 60000, 'an idle minute: all in the window');
+	t.ok(at(now_ts + 30) <= 40000 && at(now_ts + 30) >= 20000, 'half a minute on, about half: ' + at(now_ts + 30));
+}
+
 t.done();

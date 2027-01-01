@@ -359,6 +359,10 @@ msgid "The kernel moving packets and handling interrupts"
 msgstr ""
 
 #: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
+msgid "The router could not switch monitoring."
+msgstr ""
+
+#: luci-app-vantage-perf/htdocs/luci-static/resources/view/vantage/perf.js
 msgid "These add-ons and the access point collector"
 msgstr ""
 

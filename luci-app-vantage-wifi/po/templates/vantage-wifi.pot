@@ -408,11 +408,11 @@ msgid "No scan of all access points yet. It runs with every room test."
 msgstr ""
 
 #: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
-msgid "No scan results kept by the driver."
+msgid "Not measured yet."
 msgstr ""
 
-#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
-msgid "Not measured yet."
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/vantage/addons/panel/wifi.js
+msgid "Not on Wi-Fi now. Last reading: %s"
 msgstr ""
 
 #: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
@@ -425,6 +425,10 @@ msgstr ""
 
 #: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
 msgid "Not reporting: timeout"
+msgstr ""
+
+#: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
+msgid "Not scanned yet."
 msgstr ""
 
 #: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js

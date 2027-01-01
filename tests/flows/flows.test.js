@@ -124,6 +124,8 @@ test('flows view: Using now, Live, Settings and pure filters', async () => {
 	assert.strictEqual(filtered.length, 1, 'quiet devices hidden by default');
 	assert.strictEqual(filtered[0].name, 'TV');
 
+	assert.deepEqual(view.dropLiveRows([ { k: 'a' }, { k: 'b' } ], [ 'a' ]).map((r) => r.k), [ 'b' ]);
+	assert.equal(view.dropLiveRows([ { k: 'a' } ], undefined).length, 1);
 	const merged = view.mergeLiveRows([ { k: 'a', first: 10, last: 10 } ], [ { k: 'a', first: 10, last: 15 }, { k: 'b', first: 20, last: 20 } ], 2);
 	assert.strictEqual(merged.length, 2);
 	assert.strictEqual(merged[0].k, 'b');

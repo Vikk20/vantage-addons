@@ -262,6 +262,12 @@ let api = act.create({
 });
 
 t.eq(act.collect_wan_ifs({ paths: base_paths(), uci: make_uci(store1), ubus: ubus1 }), [ 'pppoe-wan', 'wg0' ], 'wan_ifs from masq zones only');
+{
+	// WAN not up yet, as at boot: the name its tunnel will get is in the set
+	let ifs = act.collect_wan_ifs({ paths: base_paths(), uci: make_uci(store1),
+		ubus: make_ubus({ 'network.interface.wan status': { up: false, proto: 'pppoe', device: 'eth9' } }) });
+	t.ok(index(ifs, 'pppoe-wan') >= 0, 'pppoe-wan while it is down: ' + join(',', ifs));
+}
 t.eq(act.collect_blocked_uci({ paths: base_paths(), uci: make_uci(store1) }), [ { sec: 'bad_note', mac: '00:00:5e:00:53:06', note: '', since: 100 } ], 'a bad MAC is ignored; a bad note is dropped, its device stays blocked');
 
 // Refuses router MAC, AP MAC, multicast, broadcast

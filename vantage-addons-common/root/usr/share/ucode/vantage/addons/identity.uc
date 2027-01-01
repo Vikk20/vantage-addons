@@ -34,7 +34,10 @@ import * as v from 'vantage.addons.validate';
 
 export const DEFAULT_OUI = '/usr/share/vantage-addons/oui.bin';
 const OUI_MAX_SIZE = 4 * 1024 * 1024;
-const KEEP_S = 86400;        // a device stays listed this long after it was last seen
+const KEEP_S = 86400;        // a device stays listed this long after a source last named it
+const OLD_IP_S = 3600;       // an address no source has named for this long is not shown
+const ATTACH_S = 120;        // where a device is attached, without news of it
+const NUD_REACHABLE = 0x02;
 const CLAIM_S = 60;          // two MACs claiming one IPv4 within this: neither
 const NUD_OK = 0x02 | 0x04 | 0x08 | 0x10 | 0x80;   // reachable, stale, delay, probe, permanent
 const LIST_MAX = 512;
@@ -284,7 +287,10 @@ export function parse_neigh(dump, lan) {
 		let ip = v.ip(n.dst);
 		if (!ip)
 			continue;
-		push(out, { mac, ip, v6: index(ip, ':') >= 0, net: lan[n.dev] });
+		// how long ago the device itself was last heard; an entry stays listed
+		// for hours after that
+		let age = (!(n.state & NUD_REACHABLE) && type(n.cacheinfo?.confirmed) == 'int') ? int(n.cacheinfo.confirmed / 100) : 0;
+		push(out, { mac, ip, v6: index(ip, ':') >= 0, net: lan[n.dev], ...(age > 0 ? { age } : {}) });
 	}
 	return out;
 }
@@ -292,7 +298,8 @@ export function parse_neigh(dump, lan) {
 function rec(t, mac, now) {
 	let d = t.dev[mac];
 	if (!d)
-		d = t.dev[mac] = { mac, ip4: {}, ip6: {}, seen: now, first: now };
+		d = t.dev[mac] = { mac, ip4: {}, ip6: {}, seen: null, first: now };
+	d.listed = now;
 	return d;
 }
 
@@ -373,13 +380,13 @@ export function update(t, src, now) {
 		}
 	}
 
-	// sources that say a device is there now
+	// a lease lists a device, it does not say the device is there: it outlives
+	// the device by hours
 	if (src.leases != null) {
 		for (let d in values(t.dev))
 			d.host = null;
 		for (let l in src.leases) {
 			let d = rec(t, l.mac, now);
-			d.seen = now;
 			d.host = l.host;
 			claim(t, l.ip4, l.mac, now);
 			d.ip4[l.ip4] = now;
@@ -390,7 +397,6 @@ export function update(t, src, now) {
 		if (!l.mac)
 			continue;
 		let d = rec(t, l.mac, now);
-		d.seen = now;
 		if (l.host && !d.host)
 			d.host = l.host;
 		for (let ip in l.ip6) {
@@ -411,7 +417,7 @@ export function update(t, src, now) {
 		}
 		for (let n in src.neigh) {
 			let d = rec(t, n.mac, now);
-			d.seen = now;
+			d.seen = max(d.seen ?? 0, now - (n.age ?? 0));
 			d.net = n.net ?? d.net;
 			claim(t, n.ip, n.mac, now);
 			(n.v6 ? d.ip6 : d.ip4)[n.ip] = now;
@@ -489,6 +495,7 @@ export function update(t, src, now) {
 		let d = rec(t, mac, now);
 		d.seen = now;
 		d.attach = { kind: 'wifi', radio: s.radio, band: s.band, signal: s.signal };
+		d.attach_at = now;
 	}
 
 	for (let a in src.aps?.aps ?? []) {
@@ -505,6 +512,7 @@ export function update(t, src, now) {
 				continue;
 			let d = rec(t, mac, now), ss = ssids[s.ifname];
 			d.seen = now;
+			d.attach_at = now;
 			d.attach = {
 				kind: 'ap', ap: nm,
 				ssid: (type(ss?.ssid) == 'string') ? v.display(ss.ssid) : null,
@@ -515,7 +523,7 @@ export function update(t, src, now) {
 
 	// forget what nobody has listed for a day, and stale claims
 	for (let mac, d in t.dev)
-		if (now - d.seen > KEEP_S)
+		if (now - d.listed > KEEP_S)
 			delete t.dev[mac];
 	for (let ip, c in t.ip4)
 		if (now - c.at > KEEP_S || !t.dev[c.mac])
@@ -539,10 +547,20 @@ export function update(t, src, now) {
 	}
 }
 
+// the newest claim first: a lease that moved leaves its old address behind
+// for a day, which is no address of the device an hour later
+function addresses4(d) {
+	let newest = 0;
+	for (let ip, at in d.ip4)
+		newest = max(newest, at);
+	return sort(filter(keys(d.ip4), (ip) => newest - d.ip4[ip] < OLD_IP_S),
+		(a, b) => (d.ip4[b] - d.ip4[a]) || ((a < b) ? -1 : 1));
+}
+
 function answer(t, d) {
 	let a = {
 		mac: d.mac, name: d.name, src: d.src,
-		ip4: sort(keys(d.ip4)), ip6: sort(keys(d.ip6)),
+		ip4: addresses4(d), ip6: sort(keys(d.ip6)),
 		seen: d.seen
 	};
 	if (d.icon)
@@ -552,7 +570,8 @@ function answer(t, d) {
 		a.vendor = vd;
 	if (d.net)
 		a.net = d.net;
-	if (d.attach)
+	// reports of the access points come only while someone looks
+	if (d.attach && t.at - d.attach_at <= ATTACH_S)
 		a.attach = d.attach;
 	return a;
 }
@@ -572,7 +591,7 @@ export function name(t, mac) {
 }
 
 export function list(t, limit) {
-	let all = sort(values(t.dev), (a, b) => b.seen - a.seen || ((a.mac < b.mac) ? -1 : 1));
+	let all = sort(values(t.dev), (a, b) => (b.seen ?? 0) - (a.seen ?? 0) || ((a.mac < b.mac) ? -1 : 1));
 	let out = [];
 	for (let i = 0; i < length(all) && i < (limit ?? LIST_MAX); i++)
 		push(out, answer(t, all[i]));

@@ -142,8 +142,8 @@ export function adapt(raw, state, now, cfg) {
 			let sig = (type(st.signal) == 'int' && st.signal < 0) ? st.signal : null;
 			let tx_rate = num_or_null(st.tx_rate ?? st.txRate);
 			let rx_rate = num_or_null(st.rx_rate ?? st.rxRate);
-			let tx_phy = st.tx_phy ?? null;
-			let rx_phy = st.rx_phy ?? null;
+			let tx_phy = st.tx_phy ?? st.txPhy ?? null;
+			let rx_phy = st.rx_phy ?? st.rxPhy ?? null;
 
 			let rate = null;
 			if (st.rx != null || st.tx != null) {
@@ -165,6 +165,25 @@ export function adapt(raw, state, now, cfg) {
 
 			let ret = num_or_null(st.retries);
 			let fail = num_or_null(st.failed);
+			let pk = num_or_null(st.txPackets), re = num_or_null(st.txRetries), fa = num_or_null(st.txFailed);
+			if (ret == null && pk != null) {
+				// counters since it connected: over 50 packets and more, as for
+				// this router's own devices
+				let ck = 'tx|' + (ap.id ?? host) + '|' + mac, b = state?.[ck];
+				let part = (x, y) => (x != null && y != null && x >= y) ? nl.round1(min(x - y, pk - b.pk) * 100.0 / (pk - b.pk)) : null;
+				if (!b || pk < b.pk || now - b.t > 300)
+					next_state[ck] = { t: now, pk, re, fa };
+				else if (pk - b.pk < 50) {
+					next_state[ck] = b;
+					ret = b.ret;
+					fail = b.fail;
+				}
+				else {
+					ret = part(re, b.re);
+					fail = part(fa, b.fa);
+					next_state[ck] = { t: now, pk, re, fa, ret, fail };
+				}
+			}
 			r.clients++;
 			if (sig != null) {
 				push(r._sigs, sig);
@@ -238,7 +257,7 @@ export function bssids(raw) {
 				host: v.display(ap.name) ?? ('ap-' + ai),
 				band: (index([ '2g', '5g', '6g' ], s.band) >= 0) ? s.band : nl.freq_to_band(freq),
 				channel: (type(s.channel) == 'int') ? s.channel : nl.freq_to_chan(freq),
-				bssid, ssid: s.ssid
+				bssid, ssid: s.ssid, freq
 			});
 		}
 	}

@@ -266,11 +266,15 @@ return view.extend({
 		});
 	},
 
-	setMacs: function(macs) {
+	/* change: the list of now -> the new one; the whole list is written, so
+	   never from the one a dialog was opened with */
+	setMacs: function(change) {
 		var self = this;
-		if (!macs)
-			return Promise.resolve(notify({ error: 'too_large' }));
-		return callWgSet(macs).then(function(r) {
+		return callWgGet().then(function(cur) {
+			if (!cur || cur.v !== 1 || !Array.isArray(cur.macs)) return { error: 'unavailable' };
+			var macs = change(cur.macs);
+			return macs ? callWgSet(macs) : { error: 'too_large' };
+		}).then(function(r) {
 			notify(r, _('Saved. Routing is being applied (a few seconds).'));
 			return self.refreshWg(0);
 		});
@@ -290,7 +294,7 @@ return view.extend({
 				admin ? E('button', {
 					'type': 'button', 'class': 'vx-linkbtn',
 					'aria-label': _('Stop sending %s through the tunnel').format(h.name || h.mac),
-					'click': ui.createHandlerFn(self, function() { return self.setMacs(model.toggled(d.macs, h.mac, false)); })
+					'click': ui.createHandlerFn(self, function() { return self.setMacs(function(m) { return model.toggled(m, h.mac, false); }); })
 				}, [ _('Remove') ]) : ''
 			]);
 		})) : E('div', { 'class': 'vx-emptybox' }, [
@@ -339,7 +343,7 @@ return view.extend({
 			rows.length ? E('button', { 'type': 'button', 'class': 'btn cbi-button cbi-button-action', 'click': function() {
 				var pick = Object.keys(chosen).filter(function(m) { return chosen[m]; });
 				ui.hideModal();
-				if (pick.length) return self.setMacs(model.added(d.macs, pick));
+				if (pick.length) return self.setMacs(function(m) { return model.added(m, pick); });
 			} }, [ _('Add') ]) : ''
 		]);
 		var body = E('div', { 'class': 'vx-app vx-pick' }, rows.length

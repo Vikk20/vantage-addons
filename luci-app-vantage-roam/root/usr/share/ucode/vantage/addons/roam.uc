@@ -1137,6 +1137,16 @@ export function engine_ingest(eng, raw, now_ms) {
 			return null;
 		}
 
+		// hostapd drops what it still holds of a device 5 to 30 s after the
+		// device went: with the device on another radio, or its departure from
+		// this one known already, that is no second departure
+		let other = s.attach && (s.attach.unit != ev.unit ||
+			(ev.iface && s.attach.iface && ev.iface != s.attach.iface));
+		let known = !s.attach && s.last_leave && s.last_leave.unit == ev.unit &&
+			(!ev.iface || !s.last_leave.iface || ev.iface == s.last_leave.iface);
+		if (other || known)
+			return null;
+
 		let a = (s.attach && s.attach.unit == ev.unit) ? s.attach : null;
 		let leave_ev = {
 			t: ev.t, unit: ev.unit, mac: ev.mac, kind: 'leave',
@@ -1162,6 +1172,8 @@ export function engine_ingest(eng, raw, now_ms) {
 			signal: leave_ev.signal, left_at: leave_ev.t,
 			reason: leave_ev.reason, by: leave_ev.by, ev_id: leave_ev.id
 		};
+		// kept past the 10 s of pending_leave: the cleanup comes later
+		s.last_leave = { unit: leave_ev.unit, iface: leave_ev.iface };
 		if (a && (!ev.band || !a.band || ev.band == a.band))
 			s.attach = null;
 		engine_prune(eng, t_now);
@@ -1169,6 +1181,21 @@ export function engine_ingest(eng, raw, now_ms) {
 	}
 
 	return null;
+}
+
+// a device found connected at the daemon's start: it joined before, so this is
+// where it is, not an event
+export function engine_seed(eng, ev) {
+	let s = (eng.sta[ev.mac] ??= {});
+	if (s.attach)
+		return false;
+	s.seen = ev.t;
+	s.attach = {
+		unit: ev.unit, iface: ev.iface, bssid: ev.bssid, ssid: ev.ssid,
+		band: ev.band, ch: ev.ch, signal_first: ev.signal, signal_last: ev.signal,
+		auth: null, joined_at: ev.t
+	};
+	return true;
 }
 
 // ---- sync blob serialisation & restore ------------------------------------

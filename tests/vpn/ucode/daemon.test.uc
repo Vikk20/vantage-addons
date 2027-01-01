@@ -66,10 +66,8 @@ function writes(log) {
 	eq(b.vpn.wg_set.call({ args: { macs: [] } }), { ok: true, macs: [] }, 'emptied');
 	eq(slice(writes(b.log.uci), 4), [
 		[ 'set', 'pbr', 'vpn', 'src_addr', '192.0.2.99' ],
-		[ 'set', 'pbr', 'vpn', 'enabled', '0' ],
-		[ 'set', 'pbr', 'vpnlocal', 'enabled', '0' ],
 		[ 'commit', 'pbr' ]
-	], 'policies off when empty');
+	], 'an address set by hand keeps its route');
 }
 {
 	let b = boot();

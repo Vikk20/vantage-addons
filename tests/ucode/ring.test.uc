@@ -37,4 +37,13 @@ t.eq(ring.merge_older(mine, old, 1200), 1, 'one bucket merged');
 let m = ring.series(mine, 1200);
 t.eq(m[9].cpu, 1, 'own bucket kept');
 t.eq(m[4].cpu, 9, 'old bucket taken');
+// our oldest bucket is from a clock that was behind: history still comes in
+{
+	let now = 1700000000, r = ring.create(300, 288), o = ring.create(300, 288);
+	for (let i = 200; i > 0; i--)
+		ring.add(o, now - i * 300, { x: 1 });
+	ring.add(r, now - 30 * 3600, { x: 9 });
+	t.eq(ring.merge_older(r, o, now), 200, 'all of it');
+}
+
 t.done();

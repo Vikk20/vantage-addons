@@ -19,6 +19,12 @@ msgid "%d events shown"
 msgstr ""
 
 #: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "%d move"
+msgid_plural "%d moves"
+msgstr[0] ""
+msgstr[1] ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
 msgid "%d moves"
 msgstr ""
 
@@ -61,6 +67,10 @@ msgstr ""
 
 #: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
 msgid "%s ⇄ %s"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "%s, between its bands"
 msgstr ""
 
 #: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js

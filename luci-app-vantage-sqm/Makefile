@@ -9,7 +9,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=luci-app-vantage-sqm
-PKG_VERSION:=0.2.4
+PKG_VERSION:=0.2.5
 PKG_RELEASE:=1
 PKG_LICENSE:=GPL-3.0-or-later
 
@@ -18,7 +18,7 @@ LUCI_DESCRIPTION:=Shows SQM/cake queue rates, drops, ECN marks, backlog, \
 	per-tin delay, 10-minute/24-hour history, a dashboard provider tile, \
 	and an admin-only latency-under-load test with saved results.
 LUCI_DEPENDS:=+vantage-addons-common +tc
-LUCI_EXTRA_DEPENDS:=luci-app-vantage (>=1.3.9)
+LUCI_EXTRA_DEPENDS:=luci-app-vantage (>=1.3.9), vantage-addons-common (>=0.2.15)
 LUCI_PKGARCH:=all
 LUCI_MINIFY_CSS:=0
 

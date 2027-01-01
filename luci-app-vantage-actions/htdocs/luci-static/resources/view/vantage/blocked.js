@@ -74,6 +74,8 @@ function pickableDevices(blockedRes, devicesRes) {
 }
 
 function statusInfo(caps) {
+	if (!caps || caps.error)
+		return { kind: 'err', text: _('The blocking service does not answer.'), missing: true, silent: true };
 	if (caps && caps.table === 'ok')
 		return { kind: 'ok', text: _('Rules active'), missing: false };
 	return { kind: 'warn', text: _('Rules missing: the firewall table was not found; press Re-apply'), missing: true };
@@ -186,7 +188,7 @@ return view.extend({
 					key: 'since',
 					label: _('Blocked since'),
 					num: true,
-					render: function(r) { return r.since ? kit.clock(r.since) : ''; }
+					render: function(r) { return r.since ? kit.when(r.since) : ''; }
 				},
 				{
 					key: 'seen',
@@ -312,7 +314,7 @@ return view.extend({
 				var row = E('div', { 'class': 'vx-status-row' }, [
 					kit.banner(st.kind, st.text)
 				]);
-				if (canReapply) {
+				if (canReapply && !st.silent) {
 					var reapplyBtn = E('button', { 'type': 'button', 'class': 'btn cbi-button' }, [ _('Re-apply') ]);
 					reapplyBtn.addEventListener('click', function() {
 						reapplyBtn.disabled = true;
@@ -330,6 +332,8 @@ return view.extend({
 				}
 				statusBox.appendChild(row);
 			}
+			/* no answer is not an empty list */
+			tableSlot.hidden = !state.blocked || !Array.isArray(state.blocked.rows);
 			tableView.update(mergeRows(state.blocked, state.devices));
 		}
 

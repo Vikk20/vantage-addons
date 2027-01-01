@@ -264,6 +264,59 @@ t.eq(fs.readfile(fake_db + '/authorized_keys'), existing_auth, 'authorized_keys 
 	t.eq(e.sta[MAC1].attach, null, 'and the device is gone');
 }
 
+// hostapd's own cleanup, 5 to 30 s after the device went, is no second departure
+{
+	let e = roam.engine_create({}), b = { mac: MAC1, src: 'log' };
+	let leaves = () => { let n = 0; for (let d, r in e.days) n += r.leaves; return n; };
+	let in_ = (t, unit, iface) => roam.engine_ingest(e, { ...b, t, unit, iface, kind: 'join', band: '5g' }, t);
+	let out = (t, unit, iface) => roam.engine_ingest(e, { ...b, t, unit, iface, kind: 'leave' }, t);
+	in_(1000000, 'router', 'phy1-ap0');
+	in_(1100000, 'ap-upstairs', 'phy1-ap0');
+	t.eq(out(1125000, 'router', 'phy1-ap0'), null, 'moved on: the old unit drops it 25 s later');
+	t.eq(leaves(), 0, 'not counted');
+	t.ok(e.sta[MAC1].attach?.unit == 'ap-upstairs', 'and it stays where it is');
+	t.eq(out(1200000, 'ap-upstairs', 'phy1-ap0')?.kind, 'leave', 'a real departure');
+	t.eq(out(1206000, 'ap-upstairs', 'phy1-ap0'), null, 'cleanup 6 s later');
+	// another device's event in between prunes what is pending
+	roam.engine_ingest(e, { mac: MAC2, src: 'log', t: 1215000, unit: 'router', iface: 'phy0-ap0', kind: 'join', band: '2g' }, 1215000);
+	t.eq(out(1230000, 'ap-upstairs', 'phy1-ap0'), null, 'cleanup 30 s later');
+	t.eq(leaves(), 1, 'one departure');
+	in_(1300000, 'ap-upstairs', 'phy1-ap0');
+	t.eq(out(1400000, 'ap-upstairs', 'phy1-ap0')?.kind, 'leave', 'the next one counts again');
+}
+
+// usteer: what is connected at the start joined before; later, only what holds
+{
+	let on = { connected: true, freq: 5745, signal: -60 };
+	let i2, now0 = cur_ms, evn = () => length(i2.objects['luci.vantage.roam'].events.call({ args: { limit: 100 } }).events);
+	let tms = [];
+	inbox_data = null;
+	usteer_res = { [MAC1]: { 'hostapd.phy1-ap0': on } };
+	i2 = mod_roam.init({
+		...ctx_r,
+		config: () => ({ enabled: '1', role: 'router', unit: 'router', usteer_poll: '30' }),
+		uloop: { timer: (ms, cb) => { let x = { ms, cb, set: () => null, cancel: () => null }; push(tms, x); return x; } }
+	});
+	t.eq(evn(), 0, 'no join made up at the start');
+	// the 30 s timers are the signal poll and, after it, usteer
+	let look = () => { cur_ms += 30000; filter(tms, (x) => x.ms == 30000)[1].cb(); };
+	look();
+	t.eq(evn(), 0, 'and none on the next look');
+	usteer_res[MAC2] = { 'hostapd.phy1-ap0': on };
+	look();
+	t.eq(evn(), 0, 'a new one: first look');
+	look();
+	t.eq(evn(), 1, 'second look: a join');
+	usteer_res['02:00:5e:00:53:77'] = { 'hostapd.phy1-ap0': on, 'hostapd.phy0-ap0': { ...on, freq: 2437 } };
+	look(); look(); look();
+	t.eq(evn(), 1, 'claimed by two radios: no guess');
+	i2.stop();
+	cur_ms = now0;
+	usteer_res = {};
+}
+
+t.ok(type(rd.ingest.args.cands) == 'array', 'ingest takes the candidates of an AP\'s nudge');
+
 // Login frames from made-up addresses do not fill the memory
 {
 	let e = roam.engine_create({}), a = roam.agent_create('router');

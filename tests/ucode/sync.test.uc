@@ -68,6 +68,16 @@ t.ok(sync.tick(s), 'retried after 60 s');
 answer({ ok: true });
 t.eq(saved.blobs['perf-24h'].pushed_mtime, 1300, 'state saved');
 
+// written again while the push ran: still owed, not an interval later
+mtimes['perf-24h'] = 1400;
+sync.push_now(s, 'perf-24h');
+sync.tick(s);
+mtimes['perf-24h'] = 1401;
+answer({ ok: true });
+t.eq([ runs[0]?.verb, runs[0]?.blob ], [ 'put', 'perf-24h' ], 'the newer copy goes at once');
+answer({ ok: true });
+t.ok(!length(runs) && !sync.tick(s), 'then it is done');
+
 // a pull that keeps failing is retried for as long as it takes: a push
 // before it would overwrite the history the server keeps
 let s2 = sync.create({ enabled: true, interval: 60, blobs: [ 'roam-log' ] }, io);

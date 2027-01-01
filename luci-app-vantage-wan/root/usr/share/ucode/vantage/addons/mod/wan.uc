@@ -115,7 +115,12 @@ function init(ctx) {
 
 	load_cfg();
 	refresh_state(false);
-	ctx.sync.on_pulled('wan', () => refresh_state(false));
+	// on a router what it pulls is its own copy of before the boot, and sync
+	// does not send what was written ahead of the pull: write it again
+	ctx.sync.on_pulled('wan', () => {
+		last_pushed.sent = false;
+		refresh_state(false);
+	});
 	timer = ctx.uloop.timer(IDLE_MS, tick);
 
 	return {

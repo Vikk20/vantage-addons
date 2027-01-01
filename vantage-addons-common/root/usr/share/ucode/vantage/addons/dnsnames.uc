@@ -59,7 +59,7 @@ function put(c, ip, e) {
 export function add(c, x) {
 	let ip = x.ip, now = x.at, e = c.byip[ip];
 	if (!e || e.name != x.name)
-		e = { name: x.name, chain: x.chain ?? [], at: now, end: now + (x.ttl ?? 0), clients: {} };
+		e = { name: x.name, chain: x.chain ?? [], at: now, end: now + (x.ttl ?? 0), clients: e?.clients ?? {} };
 	else {
 		e.at = now;
 		let end = now + (x.ttl ?? 0);
@@ -69,7 +69,8 @@ export function add(c, x) {
 			e.chain = x.chain;
 	}
 	if (x.client) {
-		e.clients[x.client] = now;
+		delete e.clients[x.client];
+		e.clients[x.client] = { at: now, name: e.name, chain: e.chain };
 		let ks = keys(e.clients);
 		if (length(ks) > MAX_CLIENTS)
 			delete e.clients[ks[0]];
@@ -95,7 +96,9 @@ export function lookup(c, device_ip, remote_ip, now) {
 	if (!e || !alive(e, now))
 		return null;
 	let mine = device_ip ? e.clients[device_ip] : null;
-	return { name: e.name, chain: e.chain, own: (mine != null && now - mine < CLIENT_FRESH_S) };
+	if (mine && now - mine.at < CLIENT_FRESH_S)
+		return { name: mine.name, chain: mine.chain, own: true };
+	return { name: e.name, chain: e.chain, own: false };
 }
 
 export function touch(c, ip, now) {
@@ -257,7 +260,7 @@ export function adguard_items(c, obj, cursor, is_router) {
 	if (type(obj) != 'object' || type(obj.data) != 'array')
 		return { error: 'not_json' };
 	cursor ??= { t: 0, seen: {} };
-	let added = 0, fresh = 0, old = 0, newest = cursor.t, newest_seen = {}, total = length(obj.data);
+	let added = 0, fresh = 0, old = 0, newest = cursor.t, newest_seen = {}, total = length(obj.data), todo = [];
 
 	for (let it in obj.data) {
 		if (type(it) != 'object')
@@ -298,10 +301,13 @@ export function adguard_items(c, obj, cursor, is_router) {
 		}
 		let own = is_router(client) ? null : client, at = int(t / 1000);
 		for (let a in addrs) {
-			add(c, { ip: a[0], name, chain, client: own, at, ttl: a[1] });
+			push(todo, { ip: a[0], name, chain, client: own, at, ttl: a[1] });
 			added++;
 		}
 	}
+	// the page is newest first: the newest lookup must be the last one in
+	for (let x in reverse(todo))
+		add(c, x);
 
 	if (newest == cursor.t)
 		for (let k in keys(cursor.seen))

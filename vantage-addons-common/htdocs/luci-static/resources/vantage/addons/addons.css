@@ -37,8 +37,8 @@
 .vx-app .vx-card-sub { color: var(--vt-text-3, #666); font-weight: var(--vt-fw-medium, 500); margin-left: var(--vt-sp-1-5, .375rem); }
 
 /* key / value: the dashboard's label over value */
-.vx-app .vx-kvs { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--vt-sp-2, .5rem) var(--vt-sp-4, 1rem); margin: 0; }
-.vx-app .vx-kvs dt { color: var(--vt-text-3, #666); }
+.vx-app .vx-kvs { display: grid; grid-template-columns: fit-content(40%) minmax(0, 1fr); gap: var(--vt-sp-2, .5rem) var(--vt-sp-4, 1rem); margin: 0; }
+.vx-app .vx-kvs dt { color: var(--vt-text-3, #666); min-width: 0; overflow-wrap: anywhere; }
 .vx-app .vx-kvs dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 .vx-app .vx-kvgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: var(--vt-sp-3, .75rem) var(--vt-sp-5, 1.25rem); margin: 0; }
 .vx-app .vx-kvgrid > div { min-width: 0; }
@@ -262,6 +262,7 @@
 .vx-app .vx-chart-line:is(.vx-chart-1, .vx-chart-2, .vx-chart-3, .vx-chart-4, .vx-chart-5) { fill: none; }
 .vx-app .vx-chart-tip {
 	position: absolute; top: 0; transform: translateX(-50%); pointer-events: none; z-index: var(--vt-z-over, 4);
+	width: max-content; max-width: 100%; box-sizing: border-box; overflow: hidden; text-overflow: ellipsis;
 	padding: var(--vt-sp-1, .25rem) var(--vt-sp-2, .5rem); border-radius: var(--vt-r-sm, .375rem); font-size: var(--vt-fs-sm, .75rem);
 	background: var(--vt-pop, #333); color: var(--vt-text, #fff); box-shadow: var(--vt-shadow-pop, none); white-space: nowrap;
 }

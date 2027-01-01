@@ -336,6 +336,10 @@ msgstr ""
 msgid "Something went wrong (%s)."
 msgstr ""
 
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "Started."
+msgstr ""
+
 #: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-device.js
 msgid "Static lease"
 msgstr ""
@@ -358,6 +362,10 @@ msgstr ""
 
 #: vantage-addons-common/htdocs/luci-static/resources/vantage/addons/nav.js
 msgid "The main router's internet addresses"
+msgstr ""
+
+#: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js
+msgid "The router refused or did not answer."
 msgstr ""
 
 #: vantage-addons-common/htdocs/luci-static/resources/view/vantage/addons-sync.js

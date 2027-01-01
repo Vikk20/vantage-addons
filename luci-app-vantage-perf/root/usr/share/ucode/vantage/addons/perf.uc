@@ -1151,7 +1151,6 @@ export function start(D) {
 	take_snap();
 	let ram_saved = null;
 	try { ram_saved = json(fs.readfile(P.run + '/state.json', 4 * 1024 * 1024)); } catch (e) { ram_saved = null; }
-	fs.unlink(P.run + '/state.json');
 	// same boot: by its id (the boot time moves when NTP sets the clock)
 	let same = (type(ram_saved) == 'object') &&
 		((eng.boot_id != null && ram_saved.boot_id != null) ? ram_saved.boot_id == eng.boot_id : ram_saved.boot_at == eng.boot_at);
@@ -1160,6 +1159,18 @@ export function start(D) {
 		if (r1) eng.r1 = r1;
 		if (r24) eng.r24 = r24;
 		if (type(ram_saved.boots) == 'array') eng.boots = ram_saved.boots;
+	}
+	// our own copies of this boot (the directory is in RAM): the one saved at
+	// the last stop is kept, as a start may be cut short by the next one, and
+	// the one for the storage server is newer after a crash
+	let kept = null;
+	try { kept = ring.load(json(fs.readfile(P.sync_run + '/out/perf-24h.json', 4 * 1024 * 1024))); } catch (e) { kept = null; }
+	if (kept) {
+		let newer = (newest_t(kept) ?? 0) > (newest_t(eng.r24) ?? 0);
+		let old = newer ? eng.r24 : kept;
+		if (newer)
+			eng.r24 = kept;
+		ring.merge_older(eng.r24, old, now());
 	}
 
 	for (let b in [ 'perf-boots', 'perf-24h' ]) {

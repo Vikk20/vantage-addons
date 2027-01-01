@@ -36,6 +36,8 @@ function inside(slot, n) {
 	return false;
 }
 
+function nameOf(n) { return n.getAttribute('data-key') || n.getAttribute('aria-label'); }
+
 function list(slot, sel) { return Array.prototype.slice.call(slot.querySelectorAll(sel)); }
 
 function readPrivate() {
@@ -85,6 +87,13 @@ return baseclass.extend({
 		if (unix == null || !isFinite(+unix)) return fmt.DASH;
 		return fmt.ago(Math.max(0, (nowMs != null ? nowMs : Date.now()) - unix * 1000));
 	},
+	/* the time, with the date in front when it is not today's */
+	when: function(unix, nowMs) {
+		if (unix == null || !isFinite(+unix)) return fmt.DASH;
+		var d = new Date(unix * 1000), n = new Date(nowMs != null ? nowMs : Date.now());
+		var day = d.toDateString() === n.toDateString() ? '' : d.toLocaleDateString([], { day: 'numeric', month: 'short' }) + ' ';
+		return day + this.clock(unix);
+	},
 	clock: function(unix) {
 		if (unix == null || !isFinite(+unix)) return fmt.DASH;
 		return new Date(unix * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -108,23 +117,28 @@ return baseclass.extend({
 		return Date.now() - heldAt < HOLD_MS;
 	},
 
-	/* draw() rebuilds what is in `slot`. The text field being typed in
-	   (found again by its aria-label) keeps focus, text and cursor, and
-	   wide tables stay scrolled where they were. */
+	/* draw() rebuilds what is in `slot`. What has the focus (found again by
+	   its aria-label or data-key) keeps it, a text field its text and
+	   cursor too, and wide tables and long lists stay scrolled where they
+	   were. A list does not get the focus back: heldOpen would take it for
+	   an open one. */
 	redraw: function(slot, draw) {
-		var a = document.activeElement;
-		var label = a && a.tagName === 'INPUT' && /^(text|search)$/.test(a.getAttribute('type') || 'text') && inside(slot, a)
-			? a.getAttribute('aria-label') : null;
-		var from = label ? a.selectionStart : null, to = label ? a.selectionEnd : null;
-		var left = list(slot, '.vx-table-wrap').map(function(w) { return w.scrollLeft; });
+		var a = document.activeElement, sel = '.vx-table-wrap, .vx-lp-pick-list';
+		var name = a && a !== slot && a.tagName !== 'SELECT' && inside(slot, a) ? nameOf(a) : null;
+		var text = name && a.tagName === 'INPUT' && /^(text|search)$/.test(a.getAttribute('type') || 'text');
+		var from = text ? a.selectionStart : null, to = text ? a.selectionEnd : null;
+		var at = list(slot, sel).map(function(w) { return [ w.scrollLeft, w.scrollTop ]; });
 		draw();
-		list(slot, '.vx-table-wrap').forEach(function(w, i) { if (left[i]) w.scrollLeft = left[i]; });
-		if (!label) return;
-		var next = list(slot, 'input').filter(function(n) { return n.getAttribute('aria-label') === label; })[0];
-		if (!next || next === a || next.disabled) return;
-		next.value = a.value;
+		list(slot, sel).forEach(function(w, i) {
+			if (at[i] && at[i][0]) w.scrollLeft = at[i][0];
+			if (at[i] && at[i][1]) w.scrollTop = at[i][1];
+		});
+		if (!name) return;
+		var next = list(slot, a.tagName.toLowerCase()).filter(function(n) { return nameOf(n) === name; })[0];
+		if (!next || next.disabled || document.activeElement === next) return;
+		if (text) next.value = a.value;
 		next.focus({ preventScroll: true });
-		try { next.setSelectionRange(from, to); } catch (e) {}
+		if (text) try { next.setSelectionRange(from, to); } catch (e) {}
 	},
 
 	deviceUrl: function(mac) {

@@ -68,7 +68,7 @@ function summarizeDevice(mac, lp, fl) {
 			var link = matchLink(eg, links);
 			byEgress[eg] = {
 				egress: eg,
-				label: link ? (link.label || link.name || eg) : eg,
+				label: link ? (link.label || link.name || eg) : (f.egress || _('Line not known')),
 				role: link ? link.role : null,
 				main: link ? !!link.main : false,
 				flows: 0,

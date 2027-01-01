@@ -339,7 +339,8 @@ function init(ctx) {
 				owner_name: info?.owner_name ?? null,
 				flags: info?.flags ?? 0,
 				sent: f.d_sent,
-				recv: f.d_recv
+				recv: f.d_recv,
+				dt_ms: f.dt_ms
 			});
 		}
 		geo.record_batch(st, t, items);

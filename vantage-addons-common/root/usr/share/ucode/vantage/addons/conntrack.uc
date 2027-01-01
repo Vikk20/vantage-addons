@@ -82,6 +82,7 @@ function texts(line) {
 	return [ substr(line, 9, 12) + substr(line, i, j - i), substr(line, j) ];
 }
 
+const START_MS = 120000;
 const PROTOS = { tcp: 1, udp: 1, icmp: 1, icmpv6: 1, udplite: 1, sctp: 1, dccp: 1, gre: 1, unknown: 1 };
 
 // the whole line -> fields; null if it is not a flow we can read
@@ -197,6 +198,10 @@ function key(o) {
 // orig src / dst classes -> null (skip) or [ dir, device addr, remote addr ]
 function side_of(s, osrc, odst, rsrc) {
 	let cs = cls(s, osrc), cd = cls(s, odst);
+	// meant for the internet, answered at home: a redirect, such as of DNS
+	// queries to the router's own resolver. Nothing of it left the house.
+	if (cd == 'i' && rsrc != null && cls(s, rsrc) != 'i')
+		return null;
 	if (cs == 'l' && cd == 'i')
 		return 'out';
 	if (cs == 'r' && cd == 'i')
@@ -493,6 +498,8 @@ export function read_table(s, next_line, now, o) {
 		for (let k, e in s.e)
 			if ((e.pass != -1 && e.pass < seen) || (e.pass == -1 && e.first < s.pass_start))
 				close(s, e, now), s.gone[k] = e;
+		if (s.baseline)
+			s.based_at = now;
 		s.baseline = false;
 		resets(s, now);
 	}
@@ -569,6 +576,10 @@ export function event(s, line, now) {
 		return item;
 	}
 	if (!e) {
+		// closed around our start: never seen by a read, or no longer listed
+		// then, and its bytes may be in the restored history already
+		if (s.baseline || now - (s.based_at ?? 0) < START_MS)
+			return null;
 		e = to_flow(s, o, dir, now);
 		if (!e)
 			return null;

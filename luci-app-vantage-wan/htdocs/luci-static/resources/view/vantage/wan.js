@@ -174,7 +174,10 @@ return view.extend({
 					var bn = statusBanner(st, sync);
 					self.notify(top, bn.kind, bn.text);
 					self.paintSummary(summaryBox, st, sync);
+					self.notify(msg, null, null);
 				}
+				else
+					self.notify(msg, 'err', _('The router refused or did not answer.'));
 			});
 		}) : '';
 
@@ -183,7 +186,8 @@ return view.extend({
 				E('h3', { 'class': 'vx-card-title', 'style': 'margin-right:auto' }, [ _('Addresses') ]),
 				refreshBtn
 			]),
-			summaryBox
+			summaryBox,
+			canSet ? '' : msg
 		]);
 
 		root.appendChild(top);
@@ -228,7 +232,11 @@ return view.extend({
 
 		poll.add(function() {
 			return Promise.all([ L.resolveDefault(callStatus(), null), L.resolveDefault(callSyncStatus(), null) ]).then(function(res) {
-				if (!res[0] || !res[0].v) return;
+				if (!res[0] || !res[0].v) {
+					var off = statusBanner(null);
+					self.notify(top, off.kind, off.text);
+					return;
+				}
 				st = res[0];
 				sync = res[1];
 				var bn = statusBanner(st, sync);

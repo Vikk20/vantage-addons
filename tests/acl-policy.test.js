@@ -278,7 +278,7 @@ function acls(pkg, allowFile) {
 			for (const kind of [ 'read', 'write' ]) {
 				if (!j[g][kind]) continue;
 				const k = Object.keys(j[g][kind]);
-				const extra = allowFile && allowFile.includes(g) && kind === 'read' ? [ 'file' ] : [];
+				const extra = allowFile && allowFile.includes(g) && kind === 'read' ? [ 'file', 'cgi-io' ] : [];
 				assert.deepStrictEqual(k.filter(x => x !== 'ubus' && !extra.includes(x)), [], `${g} ${kind}: only ubus grants (no file, uci or cgi-io)`);
 				out[g][kind] = j[g][kind].ubus;
 			}

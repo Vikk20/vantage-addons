@@ -81,9 +81,9 @@ export function load(o) {
 export function merge_older(r, other, now) {
 	if (other == null || other.step != r.step)
 		return 0;
-	let first = oldest(r) ?? slot(r, now) + r.step, from = slot(r, now) - (r.size - 1) * r.step, n = 0;
+	let from = slot(r, now) - (r.size - 1) * r.step, n = 0;
 	for (let b in other.b) {
-		if (b == null || b.t >= first || b.t < from)
+		if (b == null || b.t < from)
 			continue;
 		let i = int(b.t / r.step) % r.size;
 		if (r.b[i] == null || r.b[i].t < b.t) {

@@ -14,6 +14,9 @@ import * as socket from 'socket';
 import { start } from 'vantage.addons.netd';
 
 uloop.init();
+// uloop's own handler forgets a stop that comes before run(), as when
+// packages restart us one after the other; procd then had to kill us
+let stop_on = map([ 'SIGTERM', 'SIGINT' ], (n) => uloop.signal(n, () => uloop.end()));
 
 // 5 s, not 30: a service that hangs must not hang every page with it
 let conn = ubusmod.connect(null, 5);

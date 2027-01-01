@@ -264,16 +264,49 @@ export function live_prune(st, now) {
 	st.live = keep;
 }
 
+// into the live bucket of second t, keyed by mac + remote
+function live_add(st, buckets, t, it, s, r) {
+	let bucket = buckets[t];
+	if (!bucket) {
+		for (let b in st.live)
+			if (b.t == t)
+				bucket = b;
+		if (!bucket)
+			push(st.live, bucket = { t, items: {} });
+		buckets[t] = bucket;
+	}
+	let mac = it.mac ?? '', remote = it.remote ?? '', lk = mac + '|' + remote, li = bucket.items[lk];
+	if (!li)
+		li = bucket.items[lk] = {
+			mac, remote, host: it.host ?? null, app: it.app ?? null,
+			cc: it.cc ?? null, asn: (it.asn != null) ? ('' + it.asn) : null, asn_name: it.asn_name ?? null,
+			cc_reg: it.cc_reg ?? null,
+			owner: it.owner ?? null, owner_name: it.owner_name ?? null,
+			flags: int(it.flags ?? 0), sent: 0, recv: 0
+		};
+	else {
+		if (it.host && !li.host) li.host = it.host;
+		if (it.app && !li.app) li.app = it.app;
+	}
+	li.sent += s;
+	li.recv += r;
+}
+
+// what one device moved with a destination: [ sent, recv ], or true where
+// only that it did is known (a day stored before this was kept)
+function mac_add(macs, m, p) {
+	if (type(p) != 'array') {
+		macs[m] ??= true;
+		return;
+	}
+	let c = macs[m];
+	macs[m] = (type(c) == 'array') ? [ c[0] + int(p[0] ?? 0), c[1] + int(p[1] ?? 0) ] : [ int(p[0] ?? 0), int(p[1] ?? 0) ];
+}
+
 export function record_batch(st, ts, items) {
 	if (!length(items))
 		return;
-	let bucket = null;
-	if (length(st.live) && st.live[length(st.live) - 1].t == ts)
-		bucket = st.live[length(st.live) - 1];
-	else {
-		bucket = { t: ts, items: {} };
-		push(st.live, bucket);
-	}
+	let buckets = {};
 	let date = local_date(ts);
 	let day = ensure_day(st, date, ts);
 	st.dirty = true;
@@ -290,24 +323,14 @@ export function record_batch(st, ts, items) {
 		let app = it.app;
 		let host = it.host;
 
-		// live bucket keyed by mac + remote
-		let lk = mac + '|' + remote;
-		let li = bucket.items[lk];
-		if (!li) {
-			li = bucket.items[lk] = {
-				mac, remote, host: host ?? null, app: app ?? null,
-				cc: cc ?? null, asn, asn_name: it.asn_name ?? null,
-				cc_reg: it.cc_reg ?? null,
-				owner: owner ?? null, owner_name: it.owner_name ?? null,
-				flags: int(it.flags ?? 0), sent: 0, recv: 0
-			};
+		// a read after an idle minute holds that minute's bytes: spread over
+		// it, or the live window would show up to two minutes as one
+		let dt = int((it.dt_ms ?? 0) / 1000), n = (dt < 10) ? 1 : ((dt > 60) ? 6 : int(dt / 10));
+		for (let i = 0; i < n; i++) {
+			let ps = int(s * (i + 1) / n) - int(s * i / n), pr = int(r * (i + 1) / n) - int(r * i / n);
+			if (ps || pr)
+				live_add(st, buckets, ts - int(dt * i / n), it, ps, pr);
 		}
-		else {
-			if (host && !li.host) li.host = host;
-			if (app && !li.app) li.app = app;
-		}
-		li.sent += s;
-		li.recv += r;
 
 		// daily totals
 		if (cc)
@@ -348,8 +371,13 @@ export function record_batch(st, ts, items) {
 				dv = day.dev[mac] = { cc: {}, owner: {}, apps: {} };
 			if (cc)
 				add_pair(dv.cc, cc, s, r);
-			if (owner)
-				add_pair(dv.owner, owner, s, r);
+			else {
+				dv.un ??= [ 0, 0 ];
+				dv.un[0] += s;
+				dv.un[1] += r;
+			}
+			if (owner || asn)
+				add_pair(dv.owner, owner ?? ('as' + asn), s, r);
 			if (app) {
 				add_pair(dv.apps, app, s, r);
 				if (cc) {
@@ -376,8 +404,13 @@ export function record_batch(st, ts, items) {
 		}
 		ds.sent += s;
 		ds.recv += r;
+		if (!cc) {
+			ds.un ??= [ 0, 0 ];
+			ds.un[0] += s;
+			ds.un[1] += r;
+		}
 		if (mac)
-			ds.macs[mac] = true;
+			mac_add(ds.macs, mac, [ s, r ]);
 	}
 
 	// bound per-day maps immediately if huge
@@ -392,12 +425,13 @@ export function replace_unplaced(st, lookup) {
 	let moved = 0;
 	for (let dt, day in st.days) {
 		for (let ip, ds in day.dest) {
-			if (ds.cc || !ds.ip)
+			if (!ds.ip || (ds.cc && !ds.un))
 				continue;
 			let r = lookup(ds.ip);
 			if (!r?.cc)
 				continue;
-			let s = int(ds.sent ?? 0), rv = int(ds.recv ?? 0);
+			let s = int(ds.un ? ds.un[0] : ds.sent ?? 0), rv = int(ds.un ? ds.un[1] : ds.recv ?? 0);
+			delete ds.un;
 			// a destination placed by network but not country already counts under its network
 			let had_asn = (ds.asn != null);
 			ds.cc = r.cc;
@@ -419,8 +453,14 @@ export function replace_unplaced(st, lookup) {
 				day.own_meta[oid] ??= { name: r.owner_name ?? r.asn_name ?? ('AS' + asn), flags: int(r.flags ?? 0) };
 			}
 			let macs = keys(ds.macs ?? {});
-			if (length(macs) == 1 && day.dev[macs[0]])
-				add_pair(day.dev[macs[0]].cc, r.cc, us, ur);
+			if (length(macs) == 1 && day.dev[macs[0]]) {
+				let dv = day.dev[macs[0]];
+				add_pair(dv.cc, r.cc, us, ur);
+				if (dv.un) {
+					dv.un[0] = max(0, dv.un[0] - us);
+					dv.un[1] = max(0, dv.un[1] - ur);
+				}
+			}
 			moved += us + ur;
 		}
 	}
@@ -482,7 +522,10 @@ export function compact_days(st, max_days, cap_bytes) {
 
 export function export_days(st) {
 	compact_days(st, DAYS_MAX, DAYS_CAP);
-	let out = {};
+	let out = {}, newest = '';
+	for (let dt in keys(st.days))
+		if (dt > newest)
+			newest = dt;
 	for (let dt, d in st.days) {
 		let dest_list = [];
 		for (let k, ds in d.dest) {
@@ -491,7 +534,9 @@ export function export_days(st) {
 				owner: ds.owner, owner_name: ds.owner_name,
 				asn: ds.asn, asn_name: ds.asn_name,
 				sent: ds.sent, recv: ds.recv,
-				macs: keys(ds.macs)
+				macs: keys(ds.macs), un: ds.un,
+				// per device, asked for of today only
+				...((dt == newest) ? { by: ds.macs } : {})
 			});
 		}
 		sort(dest_list, (a, b) => (b.sent + b.recv) - (a.sent + a.recv));
@@ -530,8 +575,8 @@ export function merge_inbox(st, env, now) {
 			for (let ds in ind.dest ?? []) {
 				if (!ds?.ip) continue;
 				let mm = {};
-				for (let m in ds.macs ?? []) mm[m] = true;
-				d.dest[ds.ip] = { ...ds, macs: mm };
+				for (let m in ds.macs ?? []) mac_add(mm, m, ds.by?.[m]);
+				d.dest[ds.ip] = { ...ds, macs: mm, by: null };
 			}
 			st.days[dt] = d;
 		}
@@ -555,6 +600,11 @@ export function merge_inbox(st, env, now) {
 					dv = d.dev[mac] = { cc: {}, owner: {}, apps: {} };
 				merge_pair_map(dv.cc, idv.cc);
 				merge_pair_map(dv.owner, idv.owner);
+				if (idv.un) {
+					dv.un ??= [ 0, 0 ];
+					dv.un[0] += int(idv.un[0]);
+					dv.un[1] += int(idv.un[1]);
+				}
 				merge_pair_map(dv.apps, idv.apps);
 				for (let cc, am in idv.cc_apps ?? {}) {
 					dv.cc_apps ??= {};
@@ -567,13 +617,19 @@ export function merge_inbox(st, env, now) {
 				let curds = d.dest[ds.ip];
 				if (!curds) {
 					let mm = {};
-					for (let m in ds.macs ?? []) mm[m] = true;
-					d.dest[ds.ip] = { ...ds, macs: mm };
+					for (let m in ds.macs ?? []) mac_add(mm, m, ds.by?.[m]);
+					d.dest[ds.ip] = { ...ds, macs: mm, by: null };
 				}
 				else {
 					curds.sent += int(ds.sent ?? 0);
 					curds.recv += int(ds.recv ?? 0);
-					for (let m in ds.macs ?? []) curds.macs[m] = true;
+					let un = ds.un ?? (ds.cc ? null : [ ds.sent, ds.recv ]);
+					if (un) {
+						curds.un ??= [ 0, 0 ];
+						curds.un[0] += int(un[0] ?? 0);
+						curds.un[1] += int(un[1] ?? 0);
+					}
+					for (let m in ds.macs ?? []) mac_add(curds.macs, m, ds.by?.[m]);
 				}
 			}
 		}
@@ -585,7 +641,8 @@ export function merge_inbox(st, env, now) {
 // ---- query builders -----------------------------------------------------
 
 function date_shift(now, days_ago) {
-	return local_date(now - days_ago * 86400);
+	let lt = localtime(now);
+	return local_date(timelocal({ ...lt, mday: lt.mday - days_ago, hour: 12, isdst: -1 }));
 }
 
 function period_dates(period, now) {
@@ -659,6 +716,7 @@ export function build_summary(st, args, now, home_cc, dev_name) {
 			for (let dmac, dv in d.dev) {
 				let ds = 0, dr = 0;
 				for (let k, p in dv.cc) { ds += p[0]; dr += p[1]; }
+				ds += dv.un?.[0] ?? 0; dr += dv.un?.[1] ?? 0;
 				add_pair(dev_map, dmac, ds, dr);
 			}
 			if (mac) {
@@ -669,6 +727,8 @@ export function build_summary(st, args, now, home_cc, dev_name) {
 					add_pair(cc_map, k, p[0], p[1]);
 					total[0] += p[0]; total[1] += p[1];
 				}
+				unplaced[0] += dv.un?.[0] ?? 0; unplaced[1] += dv.un?.[1] ?? 0;
+				total[0] += dv.un?.[0] ?? 0; total[1] += dv.un?.[1] ?? 0;
 				for (let k, p in dv.owner) {
 					add_pair(own_map, k, p[0], p[1]);
 					own_meta[k] ??= d.own_meta[k] ?? { name: k, flags: 0 };
@@ -840,10 +900,11 @@ export function build_destinations(st, args, now) {
 			for (let ip, ds in d.dest) {
 				if (mac && !ds.macs[mac])
 					continue;
+				let p = (mac && type(ds.macs[mac]) == 'array' && length(ds.macs) > 1) ? ds.macs[mac] : [ ds.sent, ds.recv ];
 				push(rows, {
 					host: ds.host, ip: ds.ip, app: ds.app, cc: ds.cc,
 					owner: ds.owner_name ?? ds.owner, asn: ds.asn, asn_name: ds.asn_name,
-					sent: ds.sent, recv: ds.recv,
+					sent: p[0], recv: p[1],
 					macs: keys(ds.macs)
 				});
 			}

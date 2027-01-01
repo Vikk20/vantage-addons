@@ -39,11 +39,16 @@ return baseclass.extend({
 		var sel = E('select', {
 			'id': 'vx-vpn-dev', 'class': 'cbi-input-select', 'disabled': (wg.busy || !wg.pbr.found) ? '' : null,
 			'change': function(ev) {
-				var macs = model.toggled(wg.macs, mac, ev.target.value === 'wg');
-				if (!macs) return;
+				var on = ev.target.value === 'wg';
 				ev.target.disabled = true;
 				status.textContent = _('Applying…');
-				return callWgSet(macs).then(function(r) {
+				/* the whole list is written: from the one of now, not of when
+				   this page was opened */
+				return callWgGet().then(function(cur) {
+					if (!cur || cur.v !== 1 || !Array.isArray(cur.macs)) return null;
+					var macs = model.toggled(cur.macs, mac, on);
+					return macs ? callWgSet(macs) : null;
+				}).then(function(r) {
 					if (!r || r.error) {
 						ev.target.value = choice;
 						status.textContent = _('Could not change the routing.');

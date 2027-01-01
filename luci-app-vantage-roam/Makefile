@@ -10,7 +10,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=luci-app-vantage-roam
-PKG_VERSION:=0.3.6
+PKG_VERSION:=0.3.7
 PKG_RELEASE:=1
 PKG_LICENSE:=GPL-3.0-or-later
 
@@ -24,7 +24,7 @@ LUCI_DESCRIPTION:=Tracks Wi-Fi device joins, leaves, moves, fast \
 LUCI_DEPENDS:=+luci-app-vantage +vantage-addons-common +rpcd +ucode \
 	+ucode-mod-fs +ucode-mod-ubus +ucode-mod-uloop +ucode-mod-uci \
 	+ucode-mod-socket
-LUCI_EXTRA_DEPENDS:=luci-app-vantage (>=1.3.9)
+LUCI_EXTRA_DEPENDS:=luci-app-vantage (>=1.3.9), vantage-addons-common (>=0.2.15)
 LUCI_PKGARCH:=all
 LUCI_MINIFY_CSS:=0
 

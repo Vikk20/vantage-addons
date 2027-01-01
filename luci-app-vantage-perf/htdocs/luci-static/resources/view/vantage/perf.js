@@ -205,7 +205,7 @@ function syncBanner(sync) {
 	if (sync.enabled && b && b.pending && sync.error)
 		return { kind: 'warn', text: _('History from before the restart is not loaded yet (storage server not reachable).') };
 	if (sync.enabled && sync.error && sync.last_ok != null)
-		return { kind: 'err', text: _('Not saved off-router since %s.').format(kit.clock(sync.last_ok)) };
+		return { kind: 'err', text: _('Not saved off-router since %s.').format(kit.when(sync.last_ok)) };
 	if (!sync.enabled)
 		return { kind: 'info', text: _('Off-router storage is off: history is lost at restart.') };
 	return null;
@@ -272,6 +272,7 @@ return view.extend({
 
 		var syncSlot = E('div');
 		var warnSlot = E('div');
+		var monSlot = E('div');
 		var headSlot = E('div');
 		var chartsSlot = E('div');
 		var svcSlot = E('div');
@@ -292,7 +293,12 @@ return view.extend({
 		}
 
 		function switchMonitoring(on) {
-			return callServiceSet('perf', !!on).then(function() {
+			while (monSlot.firstChild) monSlot.removeChild(monSlot.firstChild);
+			var failed = function() {
+				monSlot.appendChild(kit.banner('err', _('The router could not switch monitoring.')));
+			};
+			return callServiceSet('perf', !!on).then(function(res) {
+				if (!res || res.error) return failed();
 				return self.load().then(function(next) {
 					state.mon = next.mon;
 					state.sync = next.sync;
@@ -303,7 +309,7 @@ return view.extend({
 					state.crash = next.crash;
 					drawAll();
 				});
-			});
+			}, failed);
 		}
 
 		function loadRange(range) {
@@ -311,7 +317,8 @@ return view.extend({
 			return L.resolveDefault(callHistory(range), null).then(function(h) {
 				/* another range was chosen meanwhile: its own answer draws */
 				if (state.range !== range) return;
-				if (h && !h.error) state.history = h;
+				/* no answer: not the other range under this one's name */
+				state.history = h && !h.error ? h : null;
 				drawHeader();
 				drawCharts();
 				drawServices();
@@ -358,7 +365,18 @@ return view.extend({
 			]));
 		}
 
-		function drawHeader() {
+		/* drawn again at every poll: what was opened stays open */
+		var opened = {};
+		function expander(id) {
+			return {
+				'class': 'vx-perf-exp', 'open': opened[id] ? '' : null,
+				'toggle': function(ev) { opened[id] = !!ev.target.open; }
+			};
+		}
+
+		function drawHeader() { kit.redraw(headSlot, paintHeader); }
+
+		function paintHeader() {
 			while (headSlot.firstChild) headSlot.removeChild(headSlot.firstChild);
 			if (state.mon && state.mon.off) {
 				var msgText = state.mon.enabled ? _('Monitoring is off (service is not running).') : _('Monitoring is off.');
@@ -424,8 +442,8 @@ return view.extend({
 					cnt ? E('div', { 'class': 'vx-perf-sub' }, [ _('Range avg %s %%').format(Math.round(lastAvg / cnt * 10) / 10) ]) : ''
 				]);
 			});
-			var coreExp = E('details', { 'class': 'vx-perf-exp' }, [
-				E('summary', {}, [ _('Per core') ]),
+			var coreExp = E('details', expander('cores'), [
+				E('summary', { 'data-key': 'exp-cores' }, [ _('Per core') ]),
 				E('div', { 'class': 'vx-perf-cores' }, coreBoxes)
 			]);
 
@@ -442,8 +460,8 @@ return view.extend({
 			);
 			if (m.swap_total > 0)
 				kvs = kvs.concat(kit.kv(_('Swap'), _('%s of %s').format(fmtMb(m.swap_total - (m.swap_free || 0)), fmtMb(m.swap_total))));
-			var memExp = E('details', { 'class': 'vx-perf-exp' }, [
-				E('summary', {}, [ _('More memory figures') ]),
+			var memExp = E('details', expander('mem'), [
+				E('summary', { 'data-key': 'exp-mem' }, [ _('More memory figures') ]),
 				E('dl', { 'class': 'vx-kvs' }, kvs)
 			]);
 
@@ -492,7 +510,7 @@ return view.extend({
 			var cm = cpuChartModel(h, state.now && state.now.groups);
 			var memTotal = (state.now && state.now.mem && state.now.mem.total) || (state.status && state.status.mem_total) || 0;
 			var mm = memChartModel(h, memTotal);
-			var xFmt = function(ms) { return kit.clock(Math.round(ms / 1000)); };
+			var xFmt = function(ms) { return kit.when(Math.round(ms / 1000)); };
 			var gapFmt = function(g) {
 				if (!g) return _('No reading');
 				var f = xFmt(g.from), t = xFmt(g.to);
@@ -553,7 +571,9 @@ return view.extend({
 			]));
 		}
 
-		function drawServices() {
+		function drawServices() { kit.redraw(svcSlot, paintServices); }
+
+		function paintServices() {
 			while (svcSlot.firstChild) svcSlot.removeChild(svcSlot.firstChild);
 			if (state.mon && state.mon.off) return;
 			var n = state.now;
@@ -584,7 +604,13 @@ return view.extend({
 
 				var tr = E('tr', {
 					'class': 'vx-perf-svc-row', 'aria-expanded': isOpen ? 'true' : 'false',
-					'click': function() { toggleGroup(g.id); }
+					'tabindex': '0', 'data-key': 'svc-' + g.id,
+					'click': function() { toggleGroup(g.id); },
+					'keydown': function(ev) {
+						if (ev.target !== ev.currentTarget || (ev.key !== 'Enter' && ev.key !== ' ')) return;
+						ev.preventDefault();
+						toggleGroup(g.id);
+					}
 				}, [
 					E('td', {}, [
 						E('span', { 'class': 'vx-dot ' + meta.cls, 'aria-hidden': 'true' }),
@@ -714,7 +740,7 @@ return view.extend({
 				return;
 			}
 			var items = list.map(function(m) {
-				var txt = _('%s · %s · %s %% of the processor').format(kit.clock(m.t), groupLabel(m.group), m.cpu);
+				var txt = _('%s · %s · %s %% of the processor').format(kit.when(m.t), groupLabel(m.group), m.cpu);
 				return E('li', {}, [
 					E('button', {
 						'type': 'button', 'class': 'vx-perf-peak-btn',
@@ -818,6 +844,7 @@ return view.extend({
 			E('h2', {}, [ _('Performance') ]),
 			syncSlot,
 			warnSlot,
+			monSlot,
 			headSlot,
 			chartsSlot,
 			svcSlot,

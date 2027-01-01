@@ -298,6 +298,14 @@ msgid "Testing upload under load..."
 msgstr ""
 
 #: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "The SQM monitor does not answer."
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
+msgid "The download or upload of the test failed: check the test URLs."
+msgstr ""
+
+#: luci-app-vantage-sqm/htdocs/luci-static/resources/view/vantage/sqm.js
 msgid "The shaper is full: the line may be faster than configured, or simply busy."
 msgstr ""
 

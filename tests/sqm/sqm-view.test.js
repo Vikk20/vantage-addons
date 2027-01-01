@@ -67,7 +67,7 @@ test('sqm view: pure model helpers', () => {
 	const dm = page.dirModel({ rate: 100000000, conf_rate: 200000000, saturated: false, is_cake: true, tins: [] });
 	assert.strictEqual(dm.pct, 50);
 
-	const b = page.statusBanners({ sqm_installed: true }, { enabled: true, warn: { kind: 'drops', args: { dir: 'down', value: 75, limit: 50 } }, dirs: { down: { saturated: true }, up: { saturated: false } } });
+	const b = page.statusBanners({ sqm_installed: true }, { v: 1, enabled: true, warn: { kind: 'drops', args: { dir: 'down', value: 75, limit: 50 } }, dirs: { down: { saturated: true }, up: { saturated: false } } });
 	assert.strictEqual(b.length, 2);
 	assert.ok(b[0].text.includes('75/s'));
 	assert.ok(b[1].text.includes('shaper is full'));

@@ -66,4 +66,23 @@ id.update(tb, { leases: [] }, 1000 + 86401);
 t.eq(id.device(tb, '00:00:5e:00:53:01'), null, 'gone after 24 h');
 t.eq(id.device(tb, 'router').name, 'This router', 'router pseudo-device');
 t.eq(id.list(tb).total, 1, 'list');
+// seen: from the device itself, not from its lease; the newest address first
+{
+	let ti = id.create({ oui: null }), m1 = '00:00:5e:00:53:01';
+	id.update(ti, { leases: [ { mac: m1, ip4: '192.0.2.100', host: 'tv' } ] }, 1000);
+	t.eq(id.device(ti, m1).seen, null, 'a lease alone: not seen');
+	let nb = id.parse_neigh([ { dev: 'br-lan', state: 4, dst: '192.0.2.100', lladdr: m1, cacheinfo: { confirmed: 50000 } } ], { 'br-lan': 'lan' });
+	t.eq(nb[0].age, 500, 'a stale entry tells when it was last heard');
+	id.update(ti, { leases: [ { mac: m1, ip4: '192.0.2.100', host: 'tv' } ], neigh: nb }, 1000);
+	t.eq(id.device(ti, m1).seen, 500, 'seen then');
+	id.update(ti, { leases: [ { mac: m1, ip4: '192.0.2.20', host: 'tv' } ] }, 1060);
+	t.eq(id.device(ti, m1).ip4, [ '192.0.2.20', '192.0.2.100' ], 'the lease of now first');
+	id.update(ti, { leases: [ { mac: m1, ip4: '192.0.2.20', host: 'tv' } ] }, 1000 + 7200);
+	t.eq(id.device(ti, m1).ip4, [ '192.0.2.20' ], 'the old one goes after an hour');
+	id.update(ti, { stations: [ { mac: m1, radio: 'r', band: '5g', signal: -50 } ] }, 9000);
+	t.ok(id.device(ti, m1).attach, 'attached');
+	id.update(ti, { leases: [] }, 9300);
+	t.eq(id.device(ti, m1).attach, null, 'no news of it for 5 min: not shown as now');
+}
+
 t.done();

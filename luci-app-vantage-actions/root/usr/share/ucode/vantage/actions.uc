@@ -378,6 +378,12 @@ export function collect_wan_ifs(D) {
 	if (d.ubus) {
 		for (let n in sort(keys(nets))) {
 			let st = d.ubus.call('network.interface.' + n, 'status');
+			// a tunnel over the port is known by netifd only while it is up:
+			// its name is, so the block waits for it rather than follows it
+			let tun = (index([ 'pppoe', 'pptp', 'l2tp' ], st?.proto) >= 0)
+				? validate_ifname(st.proto + '-' + n) : null;
+			if (tun)
+				devs[tun] = true;
 			let dev = validate_ifname(st?.l3_device ?? st?.device);
 			if (dev)
 				devs[dev] = true;
@@ -519,8 +525,9 @@ function table_status(d) {
 	return (rc == 0) ? 'ok' : 'missing';
 }
 
-function current_allow_ips(d) {
-	let p = d.fs.popen(d.P.nft + ' -j list set inet vantage_block allow4 2>/dev/null', 'r');
+// the strings of one of the table's sets; name: a constant
+function current_set(d, name) {
+	let p = d.fs.popen(d.P.nft + ' -j list set inet vantage_block ' + name + ' 2>/dev/null', 'r');
 	if (!p)
 		return [];
 	let txt = p.read('all'), doc = null;
@@ -532,29 +539,12 @@ function current_allow_ips(d) {
 	return [];
 }
 
-export function block_apply(action, D) {
-	let d = mk_deps(D);
-	if (!d.fs.access(d.P.nft, 'x'))
-		return false;
-	if (action == 'stop') {
-		run_quiet(d, [ d.P.nft, 'delete', 'table', 'inet', 'vantage_block' ], 5000);
-		return true;
-	}
-	let rows = collect_blocked_uci(d);
-	let macs = map(rows, (r) => r.mac);
-	let wans = collect_wan_ifs(d);
-	let rules = [];
-	for (let row in rows)
-		for (let a in (row.allow ?? []))
-			push(rules, { mac: row.mac, proto: a.proto, port: a.port });
-	let script = generate_nft_script(macs, wans,
-		length(rules) ? { rules, ips: current_allow_ips(d) } : null);
-	let p = d.fs.popen(d.P.nft + ' -f - >/dev/null 2>&1', 'w');
-	if (!p)
-		return false;
-	p.write(script);
-	let rc = p.close();
-	return rc == 0;
+function current_allow_ips(d) {
+	return current_set(d, 'allow4');
+}
+
+function current_wan_ifs(d) {
+	return current_set(d, 'wan_ifs');
 }
 
 function device_ips(d, mac) {
@@ -597,6 +587,39 @@ function flush_conntrack(d, mac) {
 	for (let addr in device_ips(d, mac))
 		for (let side in [ '-s', '-r' ])
 			run_quiet(d, [ d.P.conntrack, '-D', side, addr ], 5000);
+}
+
+export function block_apply(action, D) {
+	let d = mk_deps(D);
+	if (!d.fs.access(d.P.nft, 'x'))
+		return false;
+	if (action == 'stop') {
+		run_quiet(d, [ d.P.nft, 'delete', 'table', 'inet', 'vantage_block' ], 5000);
+		return true;
+	}
+	let rows = collect_blocked_uci(d);
+	let macs = map(rows, (r) => r.mac);
+	let wans = collect_wan_ifs(d);
+	let rules = [];
+	for (let row in rows)
+		for (let a in (row.allow ?? []))
+			push(rules, { mac: row.mac, proto: a.proto, port: a.port });
+	let had = current_wan_ifs(d);
+	let script = generate_nft_script(macs, wans,
+		length(rules) ? { rules, ips: current_allow_ips(d) } : null);
+	let p = d.fs.popen(d.P.nft + ' -f - >/dev/null 2>&1', 'w');
+	if (!p)
+		return false;
+	p.write(script);
+	let rc = p.close();
+	if (rc != 0)
+		return false;
+	// the block's chain never sees what is offloaded already: what blocked
+	// devices opened while it was not there (boot), or did not name this WAN
+	if (action == 'start' && length(filter(wans, (w) => index(had, w) < 0)))
+		for (let m in macs)
+			flush_conntrack(d, m);
+	return true;
 }
 
 // ---- capture helpers ------------------------------------------------------

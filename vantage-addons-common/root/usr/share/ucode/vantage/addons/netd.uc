@@ -125,6 +125,10 @@ export function start(D) {
 
 	function viewer(kind) {
 		let was = (kind == 'flows' || kind == 'geo') && viewing(kind);
+		// the first look after a while: who is where is up to a minute old,
+		// and what the access points know much older
+		if (!viewing())
+			st.id_timer?.set?.(50);
 		st.viewed[kind ?? 'any'] = now();
 		if ((kind == 'flows' || kind == 'geo') && !was && st.ct_timer)
 			st.ct_timer.set(50);
@@ -720,8 +724,14 @@ export function start(D) {
 	// (it holds the pulled data merged with what came since)
 	function latest(blob) {
 		let o = inbox(blob);
-		if (!o)
-			return null;
+		if (!o) {
+			// the server had none at boot (a new setup): ours is all there is,
+			// and starting empty would send an empty one over it
+			if (sync?.b?.[blob]?.pull != 'done')
+				return null;
+			try { o = json(fs.readfile(P.sync_run + '/out/' + blob + '.json', 16 * 1024 * 1024)); } catch (e) { o = null; }
+			return (type(o) == 'object') ? o : null;
+		}
 		let si = fs.stat(P.sync_run + '/in/' + blob + '.json'), so = fs.stat(P.sync_run + '/out/' + blob + '.json');
 		if (si && so && so.mtime > si.mtime) {
 			let x = null;

@@ -73,4 +73,13 @@ t.eq(dn.lookup(d, '192.0.2.21', '198.51.100.7', 2000), { name: 'www.example.com'
 t.eq(dn.lookup(d, '192.0.2.22', '2001:db8:ffff::2', 2000).own, true, 'cached answer, client');
 t.eq(dn.lookup(d, '192.0.2.23', '203.0.113.80', 2000).name, 'chat.example.com', 'log-queries=extra format');
 t.eq(dn.lookup(d, '192.0.2.1', '198.51.100.99', 2000).own, false, 'router query is network-wide');
+// a shared address: each device's own lookup, and the newest one for others
+{
+	let cn = dn.create();
+	dn.add(cn, { ip: '203.0.113.5', name: 'a.example', client: '192.0.2.5', at: 1000, ttl: 300 });
+	dn.add(cn, { ip: '203.0.113.5', name: 'b.example', client: '192.0.2.6', at: 1010, ttl: 300 });
+	t.eq(dn.lookup(cn, '192.0.2.5', '203.0.113.5', 1020).name, 'a.example', 'its own lookup');
+	t.eq(dn.lookup(cn, '192.0.2.7', '203.0.113.5', 1020).name, 'b.example', 'the newest for another device');
+}
+
 t.done();

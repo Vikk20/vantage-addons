@@ -135,8 +135,9 @@ function done(s, verb, n, mtime, res) {
 		}
 	}
 	else {
-		// a push asked for stays owed until it went or was refused
-		if (res.ok || FINAL[res.error])
+		// a push asked for stays owed until it went or was refused; a copy
+		// written while the one before it was sent is owed still
+		if ((res.ok || FINAL[res.error]) && s.io.mtime(n) === mtime)
 			b.force = false;
 		if (res.ok) {
 			b.pushed_mtime = mtime;

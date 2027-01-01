@@ -167,6 +167,10 @@ msgid "The WAN status service is not running (vantage-netd)."
 msgstr ""
 
 #: luci-app-vantage-wan/htdocs/luci-static/resources/view/vantage/wan.js
+msgid "The router refused or did not answer."
+msgstr ""
+
+#: luci-app-vantage-wan/htdocs/luci-static/resources/view/vantage/wan.js
 msgid "The server refused this unit's key or id."
 msgstr ""
 

@@ -12,7 +12,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=luci-app-vantage-linkpool
-PKG_VERSION:=0.3.1
+PKG_VERSION:=0.3.2
 PKG_RELEASE:=1
 PKG_LICENSE:=GPL-3.0-or-later
 
@@ -22,7 +22,7 @@ LUCI_DESCRIPTION:=Shows linkpool multi-uplink status, per-line health and \
 	(Network -> Uplinks), with an optional provider tile (off by default) \
 	and a device page panel.
 LUCI_DEPENDS:=+luci-app-vantage +vantage-addons-common +linkpool +rpcd +rpcd-mod-ucode +ucode +ucode-mod-ubus
-LUCI_EXTRA_DEPENDS:=luci-app-vantage (>=1.3.9), vantage-addons-common (>=0.2.14)
+LUCI_EXTRA_DEPENDS:=luci-app-vantage (>=1.3.9), vantage-addons-common (>=0.2.15)
 LUCI_PKGARCH:=all
 LUCI_MINIFY_CSS:=0
 

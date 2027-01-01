@@ -282,7 +282,10 @@ t.eq(set_ok.ok, true, 'set_test accepted');
 t.eq(commits, [ 'vantage_addons' ], 'committed vantage_addons');
 
 // test_start launches worker and enforces 10-min rate limit
+fs.writefile(run_dir + '/0123456789abcdef.req', '{}');
+fs.writefile(run_dir + '/0123456789abcdef.state', '{}');
 let ts1 = published['luci.vantage.sqm'].test_start.call({ args: {} });
+t.eq(length(filter(fs.lsdir(run_dir), (f) => index(f, '0123456789abcdef') == 0)), 0, 'files of the test before are gone');
 t.ok(sqm.valid_test_id(ts1.id), 'test_start returns 16-hex id');
 t.eq(length(launched), 1, 'worker launched once');
 let req_saved = json(fs.readfile(run_dir + '/' + ts1.id + '.req'));

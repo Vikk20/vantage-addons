@@ -32,7 +32,7 @@ var IF_RE = /^[A-Za-z0-9_.@-]{1,32}$/;
 /* past this no rate is physical (as the dashboard's MAX_BPS) */
 var MAX_BPS = 400e9;
 /* a step this long is no "now": the tab was hidden or a poll hung */
-var MAX_STEP_MS = 30000;
+var MAX_STEP_MS = 75000;     /* two polls of a low-power router (30 s), and then some */
 /* an access point's report older than this is not current */
 var AP_MAX_AGE_S = 30;
 /* the Wi-Fi interface list changes rarely: read again after this */

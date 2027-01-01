@@ -103,6 +103,12 @@ t.eq([ st_r.role, st_r.v4, st_r.v6 ], [ 'router', '203.0.113.2', '2001:db8::2' ]
 objs['luci.vantage.wan'].status.call({ args: {} });
 t.eq(length(outbox_calls), 1, 'status read does not re-push');
 
+// the pull of the boot brings back the copy of before it: ours goes again
+pulled_cbs.wan();
+t.eq(length(outbox_calls), 2, 'written again after the boot pull');
+t.eq(push_calls, [ 'wan', 'wan' ], 'and sent');
+pop(outbox_calls); pop(push_calls);
+
 // changing WAN IP and calling refresh pushes new blob
 cur_s4 = { ...s4, 'ipv4-address': [ { address: '198.51.100.42', mask: 24 } ] };
 objs['luci.vantage.wan'].refresh.call({ args: {} });

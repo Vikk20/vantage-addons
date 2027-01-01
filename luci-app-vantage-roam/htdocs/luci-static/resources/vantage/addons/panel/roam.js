@@ -260,7 +260,7 @@ return baseclass.extend({
 		if (evs.length) {
 			parts.push(E('ul', { 'class': 'vx-roam-list' }, evs.map(function(ev) {
 				return E('li', { 'class': 'vx-roam-item' }, [
-					E('span', { 'class': 'vx-mono' }, [ kit.clock(Math.floor((ev.t || 0) / 1000)) ]),
+					E('span', { 'class': 'vx-mono' }, [ kit.when(Math.floor((ev.t || 0) / 1000)) ]),
 					E('span', { 'class': 'vx-sens' }, [ eventSummary(ev) ])
 				]);
 			})));

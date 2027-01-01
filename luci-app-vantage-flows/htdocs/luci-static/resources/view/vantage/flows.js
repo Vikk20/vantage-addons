@@ -22,6 +22,7 @@ var callTestDns = rpc.declare({ object: 'luci.vantage.flows', method: 'test_dns'
 var callSetDnsmasqLog = rpc.declare({ object: 'luci.vantage.flows', method: 'set_dnsmasq_log', params: [ 'on' ], expect: { '': {} } });
 
 var MAX_LIVE_CLIENT = 500;
+var LIVE_RESYNC = 30;   /* every so many polls the whole list is asked for */
 var QUIET_BPS = 8000;
 
 function parseTab(hash, canAdmin) {
@@ -60,6 +61,13 @@ function mergeLiveRows(existing, incoming, maxRows) {
 	var out = Object.keys(map).map(function(k) { return map[k]; });
 	out.sort(function(a, b) { return (b.first - a.first) || (b.last - a.last); });
 	return out.length > cap ? out.slice(0, cap) : out;
+}
+
+function dropLiveRows(rows, keys) {
+	if (!Array.isArray(keys) || !keys.length) return rows;
+	var gone = Object.create(null);
+	keys.forEach(function(k) { gone[k] = true; });
+	return rows.filter(function(r) { return !gone[r.k]; });
 }
 
 function filterLiveRows(rows, opts) {
@@ -142,6 +150,8 @@ return view.extend({
 			liveRows: [],
 			livePending: [],
 			liveCursor: 0,
+			livePolls: 0,
+			liveGone: [],
 			liveLoaded: false,
 			livePaused: false,
 			liveQ: '',
@@ -348,7 +358,7 @@ return view.extend({
 				'type': 'checkbox', 'checked': state.liveOpenOnly ? 'checked' : null,
 				'change': function() {
 					state.liveOpenOnly = !!openCb.checked;
-					state.liveCursor = 0;
+					state.liveCursor = state.livePolls = 0;
 					pollLive();
 				}
 			});
@@ -356,9 +366,11 @@ return view.extend({
 				'type': 'button', 'class': 'btn cbi-button',
 				'click': function() {
 					state.livePaused = !state.livePaused;
-					if (!state.livePaused && state.livePending.length) {
-						state.liveRows = mergeLiveRows(state.liveRows, state.livePending, MAX_LIVE_CLIENT);
+					if (!state.livePaused) {
+						state.liveRows = mergeLiveRows(dropLiveRows(state.liveRows, state.liveGone), state.livePending, MAX_LIVE_CLIENT);
 						state.livePending = [];
+						state.liveGone = [];
+						state.livePolls = 0;
 					}
 					drawBody();
 				}
@@ -673,15 +685,21 @@ return view.extend({
 
 		function pollLive() {
 			var openOnly = state.liveOpenOnly;
-			return L.resolveDefault(callLive(state.liveCursor || 0, 200, '', '', openOnly), null).then(function(r) {
+			/* the whole list now and then, so what was missed while the tab
+			   slept or the service restarted does not stay */
+			var whole = !state.livePaused && state.livePolls % LIVE_RESYNC === 0;
+			state.livePolls++;
+			return L.resolveDefault(callLive(whole ? 0 : state.liveCursor || 0, MAX_LIVE_CLIENT, '', '', openOnly), null).then(function(r) {
 				/* asked with the other filter: its cursor would skip rows */
 				if (!r || r.error || openOnly !== state.liveOpenOnly) return;
 				state.liveLoaded = true;
 				if (r.cursor) state.liveCursor = r.cursor;
-				if (state.livePaused)
-					state.livePending = mergeLiveRows(state.livePending, r.rows || [], MAX_LIVE_CLIENT);
+				if (state.livePaused) {
+					state.livePending = mergeLiveRows(dropLiveRows(state.livePending, r.gone), r.rows || [], MAX_LIVE_CLIENT);
+					state.liveGone = state.liveGone.concat(r.gone || []);
+				}
 				else
-					state.liveRows = mergeLiveRows(state.liveRows, r.rows || [], MAX_LIVE_CLIENT);
+					state.liveRows = mergeLiveRows(whole && openOnly ? [] : dropLiveRows(state.liveRows, r.gone), r.rows || [], MAX_LIVE_CLIENT);
 				if (state.tab === 'live') pollBody();
 			});
 		}
@@ -733,6 +751,7 @@ return view.extend({
 	parseTab: parseTab,
 	filterDevices: filterDevices,
 	mergeLiveRows: mergeLiveRows,
+	dropLiveRows: dropLiveRows,
 	filterLiveRows: filterLiveRows,
 	deviceRows: deviceRows,
 	rateTitle: rateTitle,

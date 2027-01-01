@@ -444,4 +444,19 @@ t.eq(pb_out.clean_stop, cur_t, 'clean_stop writes clean_stop timestamp to perf-b
 let fl = filter(ubus_calls, (c) => c[0] == 'vantage.netd' && c[1] == 'flush');
 t.ok(length(fl) == 1 && join(',', sort([ ...(fl[0][2]?.blobs ?? []) ])) == 'perf-24h,perf-boots', 'clean_stop has vantage.netd flush perf-boots and perf-24h');
 
+// a start cut short by the next one (a package upgrade) loses no history
+{
+	let filled = (r24) => sprintf('%J', r24);
+	let was = filled(d.eng.r24);
+	let st = json(fs.readfile(P.sync_run + '/out/perf-24h.json'));
+	t.ok(st != null, 'a copy of this boot is there');
+	fs.writefile(P.run + '/state.json', sprintf('%J', { boot_id: d.eng.boot_id, boot_at: d.eng.boot_at, r24: st, boots: [] }));
+	perf.start({ ubus: ubus_d, uloop: uloop_d, uci: uci_d, paths: P, now: () => cur_t });
+	t.ok(fs.access(P.run + '/state.json'), 'the saved state outlives the start');
+	// without it: from the copy for the storage server
+	fs.unlink(P.run + '/state.json');
+	let d3 = perf.start({ ubus: ubus_d, uloop: uloop_d, uci: uci_d, paths: P, now: () => cur_t });
+	t.eq(filled(d3.eng.r24), was, 'the history is back after a crash');
+}
+
 t.done();

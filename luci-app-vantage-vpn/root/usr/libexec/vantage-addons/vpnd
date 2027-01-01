@@ -15,6 +15,9 @@ import * as socket from 'socket';
 import { start } from 'vantage.addons.vpn.daemon';
 
 uloop.init();
+// uloop's own handler forgets a stop that comes before run(), as when
+// packages restart us one after the other; procd then had to kill us
+let stop_on = map([ 'SIGTERM', 'SIGINT' ], (n) => uloop.signal(n, () => uloop.end()));
 
 let conn = ubusmod.connect();
 if (!conn)

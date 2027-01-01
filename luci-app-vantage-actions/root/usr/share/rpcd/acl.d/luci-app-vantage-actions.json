@@ -21,7 +21,8 @@
 			},
 			"file": {
 				"/var/run/vantage-capture/*.pcap": [ "read" ]
-			}
+			},
+			"cgi-io": [ "download" ]
 		},
 		"write": {
 			"ubus": {

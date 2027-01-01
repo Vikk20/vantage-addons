@@ -158,6 +158,10 @@ msgstr ""
 msgid "Line is down"
 msgstr ""
 
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/vantage/addons/panel/linkpool.js
+msgid "Line not known"
+msgstr ""
+
 #: luci-app-vantage-linkpool/root/usr/share/ucode/vantage/addons/linkpool_tile.uc
 msgid "Lines"
 msgstr ""
@@ -364,7 +368,7 @@ msgid "baseline %d ms"
 msgstr ""
 
 #: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
-msgid "configured %d / %d"
+msgid "configured %s / %s"
 msgstr ""
 
 #: luci-app-vantage-linkpool/root/usr/share/ucode/vantage/addons/linkpool_tile.uc
@@ -380,11 +384,15 @@ msgid "linkpool status is not available."
 msgstr ""
 
 #: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
+msgid "no answer"
+msgstr ""
+
+#: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
 msgid "via %s"
 msgstr ""
 
 #: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
-msgid "↓ %d / ↑ %d Mbit/s"
+msgid "↓ %s / ↑ %s Mbit/s"
 msgstr ""
 
 #: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js

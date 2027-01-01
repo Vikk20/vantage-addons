@@ -107,8 +107,8 @@ function dbStateText(db) {
 
 function syncText(sync) {
 	if (!sync || sync.enabled === false) return null;
-	if (sync.error && sync.last_ok) return { kind: 'warn', text: _('Not saved off-router since %s').format(kit.clock(sync.last_ok)) };
-	if (sync.last_ok) return { kind: 'ok', text: _('Saved off-router %s').format(kit.clock(sync.last_ok)) };
+	if (sync.error && sync.last_ok) return { kind: 'warn', text: _('Not saved off-router since %s').format(kit.when(sync.last_ok)) };
+	if (sync.last_ok) return { kind: 'ok', text: _('Saved off-router %s').format(kit.when(sync.last_ok)) };
 	return null;
 }
 
@@ -391,8 +391,9 @@ return view.extend({
 					var saveBtn = E('button', { 'type': 'button', 'class': 'btn cbi-button cbi-button-action' }, [ _('Save') ]);
 					saveBtn.addEventListener('click', function() {
 						if (!pick.value) return;
-						var pt = globe.point(pick.value);
-						L.resolveDefault(callSetHome(pick.value, undefined, pt ? pt[0] : undefined, pt ? pt[1] : undefined), null).then(function() {
+						/* without a place: the page puts it at the country's own
+						   point (a whole number would be refused as a place) */
+						L.resolveDefault(callSetHome(pick.value), null).then(function() {
 							refreshData();
 						});
 					});
@@ -539,7 +540,8 @@ return view.extend({
 		}
 
 		function paintAsns() {
-			if (!hasTraffic()) {
+			/* stored days keep no networks per device */
+			if (!hasTraffic() || (state.mac && state.period !== 'live')) {
 				dom.content(asnSlot, []);
 				return;
 			}
@@ -592,7 +594,7 @@ return view.extend({
 						E('h3', { 'class': 'vx-card-title' }, [ _('By network') ]),
 						toggle
 					]),
-					rows.length ? E('div', { 'class': 'vx-geo-rows' }, rows) : kit.empty(_('No internet traffic in this period.'))
+					rows.length ? E('div', { 'class': 'vx-geo-rows' }, rows) : kit.empty(state.cc ? _('None of the largest networks is in this country.') : _('No internet traffic in this period.'))
 				])
 			]);
 		}
@@ -680,11 +682,10 @@ return view.extend({
 
 		function refreshStatusOnly() {
 			L.resolveDefault(callStatus(), null).then(function(s) {
-				if (s && !s.error) {
-					status = s;
-					if (s.db && s.db.state === 'ok') fetching = false;
-					paintAll();
-				}
+				/* it may have failed: it can be asked for again */
+				fetching = false;
+				if (s && !s.error) status = s;
+				paintAll();
 			});
 		}
 
