@@ -35,10 +35,11 @@ jobs:
           git init -q "$RUNNER_TEMP/vantage"
           git -C "$RUNNER_TEMP/vantage" fetch -q --depth 1 https://github.com/anothaDev/luci-theme-vantage "$VANTAGE_REV"
           git -C "$RUNNER_TEMP/vantage" checkout -q FETCH_HEAD
+          git -C "$RUNNER_TEMP/vantage" update-ref refs/remotes/origin/HEAD HEAD
 
       - name: Run the tests
         run: |
-          export UCODE="$PWD/dev/.tools/bin/ucode" VANTAGE_UPSTREAM="$RUNNER_TEMP/vantage"
+          export UCODE="$PWD/dev/.tools/bin/ucode" VANTAGE_UPSTREAM="$RUNNER_TEMP/vantage" VANTAGE_SRC="$RUNNER_TEMP/vantage"
           node --test tests/
           python3 -m unittest server/vantage-sync/test_recv.py
 
