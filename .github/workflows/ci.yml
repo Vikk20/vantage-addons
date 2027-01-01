@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  UCODE_REV: c26214c683b6b1ff3d2b1ec1a37a4796b456d7db
+  VANTAGE_REV: 8750922006fdcce0e8a4095f3bc518922e6a18f8
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      - name: Build a host ucode
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq cmake pkg-config libjson-c-dev
+          dev/tools/build-ucode.sh
+
+      - name: Get Vantage
+        run: |
+          git init -q "$RUNNER_TEMP/vantage"
+          git -C "$RUNNER_TEMP/vantage" fetch -q --depth 1 https://github.com/anothaDev/luci-theme-vantage "$VANTAGE_REV"
+          git -C "$RUNNER_TEMP/vantage" checkout -q FETCH_HEAD
+
+      - name: Run the tests
+        run: |
+          export UCODE="$PWD/dev/.tools/bin/ucode" VANTAGE_UPSTREAM="$RUNNER_TEMP/vantage"
+          node --test tests/
+          python3 -m unittest server/vantage-sync/test_recv.py
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build the packages
+        run: |
+          docker run --rm -e UID="$(id -u)" -e GID="$(id -g)" -v "$PWD:/work" -w /work alpine:edge sh -c '
+            dev/build-all.sh && chown -R "$UID:$GID" build dist
+          '
+          ls -lh dist/
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: packages
+          path: dist/*.apk
+          retention-days: 14
+          if-no-files-found: error

@@ -42,6 +42,23 @@ has run on one home network: one router and two access points.
 
 Screenshots use the made-up data in `dev/fixtures/addons/`.
 
+## Install
+
+Install [Vantage](https://github.com/anothaDev/luci-theme-vantage) first.
+Then, once, add the signed package feed on the device (OpenWrt 25.12):
+
+    wget -O /etc/apk/keys/vantage-addons.pem https://vikk20.github.io/vantage-addons/vantage-addons.pem
+    echo "https://vikk20.github.io/vantage-addons/packages.adb" > /etc/apk/repositories.d/vantage-addons.list
+    apk update
+
+and install the add-ons you want; `vantage-addons-common` comes with them:
+
+    apk add luci-app-vantage-flows luci-app-vantage-wifi
+
+Log out of LuCI and in again to see the new pages. The same files are on the
+[releases](https://github.com/Vikk20/vantage-addons/releases) page, to install
+by hand with `apk add ./<file>.apk` once the key is in place.
+
 ## Build
 
 apk-tools 3 with `apk mkpkg` (OpenWrt's own apk lacks it) and `unshare -r`

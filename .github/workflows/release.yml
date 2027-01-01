@@ -1,0 +1,96 @@
+name: Release
+
+# A tag v<year>.<month>.<day> publishes every package at its own version.
+
+on:
+  push:
+    tags: [ 'v*' ]
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+
+  release:
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Prepare the signing key
+        env:
+          KEY: ${{ secrets.APK_SIGN_KEY }}
+        run: |
+          test -n "$KEY"
+          (umask 077; printf '%s\n' "$KEY" > "$RUNNER_TEMP/sign.key")
+
+      - name: Get the published feed
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          url="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
+            git clone -q --depth 1 --branch gh-pages "$url" pages
+          else
+            git init -q -b gh-pages pages
+            git -C pages remote add origin "$url"
+          fi
+
+      - name: Build and sign
+        run: |
+          docker run --rm -e UID="$(id -u)" -e GID="$(id -g)" \
+            -e APK_SIGN_KEY=/key/sign.key \
+            -v "$PWD:/work" -v "$PWD/vantage-addons.pem:/keys/vantage-addons.pem:ro" \
+            -v "$RUNNER_TEMP:/key:ro" -w /work alpine:edge sh -ec '
+              dev/build-all.sh
+              # a version that is out already stays the very same file
+              for f in dist/*.apk; do
+                p=pages/${f#dist/}
+                if [ -f "$p" ]; then cp "$p" "$f"; else cp "$f" "$p"; fi
+              done
+              apk verify --keys-dir /keys dist/*.apk
+              (cd dist && sha256sum *.apk > SHA256SUMS)
+              apk mkndx --keys-dir /keys --sign-key /key/sign.key \
+                --description "Vantage add-ons" \
+                --output pages/packages.adb pages/*.apk
+              apk verify --keys-dir /keys pages/packages.adb
+              chown -R "$UID:$GID" build dist pages
+            '
+          ls -lh dist/
+
+      - name: Remove the signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/sign.key"
+
+      - name: Publish the feed (gh-pages)
+        run: |
+          cp vantage-addons.pem pages/
+          touch pages/.nojekyll
+          cat > pages/index.html <<'EOF'
+          <!doctype html><meta charset="utf-8"><title>Vantage add-ons apk feed</title>
+          <pre>wget -O /etc/apk/keys/vantage-addons.pem https://vikk20.github.io/vantage-addons/vantage-addons.pem
+          echo "https://vikk20.github.io/vantage-addons/packages.adb" &gt; /etc/apk/repositories.d/vantage-addons.list
+          apk update
+          apk add luci-app-vantage-flows</pre>
+          <p><a href="https://github.com/Vikk20/vantage-addons">Packages and source</a></p>
+          EOF
+          git -C pages config user.name "github-actions[bot]"
+          git -C pages config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C pages add -A
+          git -C pages diff --cached --quiet || {
+            git -C pages commit -qm "Publish ${GITHUB_REF_NAME}"
+            git -C pages push -q origin gh-pages
+          }
+
+      - name: Publish the release
+        uses: softprops/action-gh-release@v3
+        with:
+          generate_release_notes: true
+          files: |
+            dist/*.apk
+            dist/SHA256SUMS
+            vantage-addons.pem
