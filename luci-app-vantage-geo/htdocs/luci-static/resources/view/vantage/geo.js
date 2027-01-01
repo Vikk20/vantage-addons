@@ -300,6 +300,9 @@ return view.extend({
 			return h.cc ? globe.point(h.cc) : null;
 		}
 
+		var devKey = null;
+		var devNames = {};
+
 		function paintToolbar() {
 			var db = dbStateText(status.db);
 			var sn = syncText(sync);
@@ -328,11 +331,20 @@ return view.extend({
 			});
 
 			var devs = (summary && Array.isArray(summary.devices)) ? summary.devices : [];
-			var opts = [ E('option', { 'value': '' }, [ _('All devices') ]) ];
-			devs.forEach(function(d) {
-				opts.push(E('option', { 'value': d.mac }, [ d.name || d.mac ]));
-			});
-			dom.content(devSel, opts);
+			/* the chosen device stays in the list while it has no traffic */
+			if (state.mac && !devs.some(function(d) { return d.mac === state.mac; }))
+				devs = devs.concat([ { mac: state.mac, name: devNames[state.mac] } ]);
+			/* rebuilt only when it changed: a rebuild closes an open list */
+			var key = JSON.stringify(devs.map(function(d) { return [ d.mac, d.name ]; }));
+			if (key !== devKey) {
+				devKey = key;
+				var opts = [ E('option', { 'value': '' }, [ _('All devices') ]) ];
+				devs.forEach(function(d) {
+					if (d.name) devNames[d.mac] = d.name;
+					opts.push(E('option', { 'value': d.mac }, [ d.name || d.mac ]));
+				});
+				dom.content(devSel, opts);
+			}
 			devSel.value = state.mac;
 		}
 
@@ -568,7 +580,7 @@ return view.extend({
 					]));
 				});
 				if (!state.cc)
-					restRows(rows, summary.asn_rest_share, summary.asn_none_share, asns.length > 12, shownShare);
+					restRows(rows, summary && summary.asn_rest_share, summary && summary.asn_none_share, asns.length > 12, shownShare);
 				else if (asns.length > 12) {
 					var restCc = Math.max(0, asns.reduce(function(a, x) { return a + (x.share || 0); }, 0) - shownShare);
 					restRows(rows, restCc, 0, true, shownShare);
@@ -612,6 +624,9 @@ return view.extend({
 			]);
 		}
 
+		/* one table per kind of figures, so a refresh keeps the sorting */
+		var destTables = {};
+
 		function paintDests() {
 			if (!hasTraffic() || (state.period !== 'live' && state.period !== 'today')) {
 				dom.content(destsSlot, []);
@@ -625,7 +640,7 @@ return view.extend({
 				return;
 			}
 			var isLive = state.period === 'live';
-			var dt = tbl.create({
+			var dt = destTables[isLive] = destTables[isLive] || tbl.create({
 				columns: [
 					{ key: 'dest', label: _('Destination'), render: function(r) { return kit.sens(r.host || r.ip); } },
 					{ key: 'app', label: _('App'), render: function(r) { return r.app || ''; } },
@@ -673,8 +688,12 @@ return view.extend({
 			});
 		}
 
+		var refreshed = Date.now();
+
 		function refreshData() {
-			Promise.all([
+			var key = [ state.period, state.mac, state.dir ].join('|');
+			refreshed = Date.now();
+			return Promise.all([
 				L.resolveDefault(callStatus(), null),
 				L.resolveDefault(callSummary(state.period, state.mac, state.dir), null),
 				(state.period === 'live' || state.period === 'today')
@@ -682,6 +701,8 @@ return view.extend({
 					: Promise.resolve(null),
 				L.resolveDefault(callSyncStatus(), null)
 			]).then(function(res) {
+				/* something else was chosen meanwhile: its own answer draws */
+				if (key !== [ state.period, state.mac, state.dir ].join('|')) return;
 				if (res[0] && !res[0].error) status = res[0];
 				if (res[1] && !res[1].error) summary = res[1];
 				if (res[2] && !res[2].error) dests = res[2];
@@ -693,8 +714,13 @@ return view.extend({
 
 		paintAll();
 
-		var pollEvery = kit.pollSeconds(state.period === 'live' ? 3 : 30);
-		poll.add(function() { refreshData(); }, pollEvery);
+		/* live figures every few seconds; a longer period costs the router
+		   far more to add up and hardly changes */
+		poll.add(function() {
+			if (state.period !== 'live' && Date.now() - refreshed < kit.pollSeconds(30) * 1000 - 500)
+				return Promise.resolve();
+			return refreshData();
+		}, kit.pollSeconds(3));
 
 		root.appendChild(E('h2', {}, [ _('Data map') ]));
 		root.appendChild(E('div', { 'class': 'vx-geo-bar' }, [

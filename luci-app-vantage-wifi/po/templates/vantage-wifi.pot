@@ -749,7 +749,7 @@ msgid "mDNS"
 msgstr ""
 
 #: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js
-msgid "of which this radio sending: %du00a0%"
+msgid "of which this radio sending: %d %"
 msgstr ""
 
 #: luci-app-vantage-wifi/htdocs/luci-static/resources/view/vantage/wifi.js

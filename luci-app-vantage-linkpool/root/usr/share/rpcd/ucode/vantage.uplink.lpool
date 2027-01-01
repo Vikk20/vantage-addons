@@ -1,0 +1,19 @@
+// Uplink provider `vantage.uplink.lpool`: linkpool's roles and shares on
+// the dashboard's WAN lines, mapped with vantage.addons.linkpool_tile.
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+'use strict';
+
+import { connect } from 'ubus';
+import { provider } from 'vantage.addons.linkpool_tile';
+
+function status() {
+	let bus = connect();
+	return provider(bus ? bus.call('linkpool', 'status') : null);
+}
+
+return {
+	'vantage.uplink.lpool': {
+		status: { call: status }
+	}
+};

@@ -298,4 +298,21 @@ let srm = { rooms: [ { id: 'room-1', name: 'X', results: {} } ] };
 t.ok(walk.record_scan(srm, 'room-1', { at: 5, aps: apscan.results(sc), on: 'ap2', on_band: '5g' }), 'scan recorded');
 t.eq(walk.normalize_store(srm).rooms[0].scan.aps[1].host, 'ap2', 'scan survives the store');
 
+// devices that left are forgotten: the window after a minute, the rest after a day
+{
+	let c9 = core.create(make_ctx(), { nl80211: nl_stub, paths: { run: wifi_dir, rooms: wifi_dir + '/rooms.json', net: net_dir } });
+	let st9 = c9._st ? c9._st() : c9.st;
+	cur_time = 5000;
+	c9.sample_local();
+	let gone = '02:00:5e:00:53:7f';
+	st9.sta_win[gone] = [ { t: 4000 } ];
+	st9.sta_hist[gone] = { seen: 4000, live: [] };
+	cur_time = 5010;
+	c9.sample_local();
+	t.ok(!st9.sta_win[gone] && st9.sta_hist[gone] && length(keys(st9.sta_win)) > 0, 'sample window dropped, history kept');
+	cur_time = 5000 + 90000;
+	c9.sample_local();
+	t.ok(!st9.sta_hist[gone], 'history dropped after a day');
+}
+
 t.done();

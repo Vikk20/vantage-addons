@@ -54,6 +54,10 @@ msgstr ""
 msgid "Checking"
 msgstr ""
 
+#: luci-app-vantage-linkpool/root/usr/share/ucode/vantage/addons/linkpool_tile.uc
+msgid "Checking the line"
+msgstr ""
+
 #: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
 msgid "Chosen devices"
 msgstr ""
@@ -151,6 +155,10 @@ msgid "Learned capacity"
 msgstr ""
 
 #: luci-app-vantage-linkpool/root/usr/share/ucode/vantage/addons/linkpool_tile.uc
+msgid "Line is down"
+msgstr ""
+
+#: luci-app-vantage-linkpool/root/usr/share/ucode/vantage/addons/linkpool_tile.uc
 msgid "Lines"
 msgstr ""
 
@@ -218,6 +226,10 @@ msgstr ""
 
 #: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
 msgid "No internet"
+msgstr ""
+
+#: luci-app-vantage-linkpool/root/usr/share/ucode/vantage/addons/linkpool_tile.uc
+msgid "No internet on this line"
 msgstr ""
 
 #: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
@@ -296,6 +308,10 @@ msgstr ""
 msgid "Slow"
 msgstr ""
 
+#: luci-app-vantage-linkpool/root/usr/share/ucode/vantage/addons/linkpool_tile.uc
+msgid "Slow or losing packets"
+msgstr ""
+
 #: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js
 msgid "Standby"
 msgstr ""
@@ -329,6 +345,10 @@ msgstr ""
 #: luci-app-vantage-linkpool/root/usr/share/luci/menu.d/luci-app-vantage-linkpool.json
 #: luci-app-vantage-linkpool/root/usr/share/ucode/vantage/addons/linkpool_tile.uc
 msgid "Uplinks"
+msgstr ""
+
+#: luci-app-vantage-linkpool/root/usr/share/rpcd/acl.d/vantage-uplink-lpool.json
+msgid "Vantage dashboard: linkpool's role, share and health on the WAN lines (vantage.uplink.lpool status). Read-only"
 msgstr ""
 
 #: luci-app-vantage-linkpool/htdocs/luci-static/resources/view/vantage/linkpool.js

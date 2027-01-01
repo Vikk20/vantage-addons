@@ -1003,35 +1003,34 @@ export function get_tile(eng) {
 
 // ---- daemon wiring --------------------------------------------------------
 
-function read_temp(P) {
-	let best = null;
-	for (let d in fs.lsdir(P.sys_thermal) ?? []) {
-		if (substr(d, 0, 12) != 'thermal_zone')
-			continue;
-		let s = fs.readfile(P.sys_thermal + '/' + d + '/temp', 64);
-		if (s != null) {
-			let v_mc = int(trim(s));
-			if (v_mc > -40000 && v_mc < 200000 && (best == null || v_mc > best))
-				best = v_mc;
-		}
-	}
-	if (best != null)
-		return round1(best / 1000.0);
+// the processor's: the hottest thermal zone or CPU chip. A Wi-Fi chip or a
+// disk is often hotter and stands for it only where there is neither.
+const CPU_CHIP = /^(coretemp|k8temp|k10temp|zenpower|cpu)/;
 
+export function read_temp(P) {
+	let cpu = null, any = null;
+	let take = (path, is_cpu) => {
+		let s = fs.readfile(path, 64);
+		let mc = (s != null) ? int(trim(s)) : null;
+		if (type(mc) != 'int' || mc <= -40000 || mc >= 200000)
+			return;
+		if (is_cpu && (cpu == null || mc > cpu))
+			cpu = mc;
+		if (any == null || mc > any)
+			any = mc;
+	};
+	for (let d in fs.lsdir(P.sys_thermal) ?? [])
+		if (substr(d, 0, 12) == 'thermal_zone')
+			take(P.sys_thermal + '/' + d + '/temp', true);
 	for (let d in fs.lsdir(P.sys_hwmon) ?? []) {
 		if (substr(d, 0, 5) != 'hwmon')
 			continue;
-		for (let f in fs.lsdir(P.sys_hwmon + '/' + d) ?? []) {
-			if (substr(f, 0, 4) != 'temp' || substr(f, -6) != '_input')
-				continue;
-			let s = fs.readfile(P.sys_hwmon + '/' + d + '/' + f, 64);
-			if (s != null) {
-				let v_mc = int(trim(s));
-				if (v_mc > -40000 && v_mc < 200000 && (best == null || v_mc > best))
-					best = v_mc;
-			}
-		}
+		let dir = P.sys_hwmon + '/' + d, is_cpu = !!match(trim(fs.readfile(dir + '/name', 64) ?? ''), CPU_CHIP);
+		for (let f in fs.lsdir(dir) ?? [])
+			if (substr(f, 0, 4) == 'temp' && substr(f, -6) == '_input')
+				take(dir + '/' + f, is_cpu);
 	}
+	let best = cpu ?? any;
 	return (best != null) ? round1(best / 1000.0) : null;
 }
 

@@ -27,3 +27,9 @@ test('shared modules have no visible words of their own', () => {
 		assert.deepStrictEqual(found, [], f);
 	}
 });
+
+test('escapes in a source string are decoded, as xgettext does', () => {
+	const found = [];
+	scanCode("_('From \\u2192 To')", (id) => found.push(id));
+	assert.deepStrictEqual(found, [ 'From \u2192 To' ]);
+});

@@ -37,6 +37,26 @@ dn.touch(c, '198.51.100.7', now + 600);
 t.ok(dn.lookup(c, null, '198.51.100.7', now + 2000) != null, 'kept while a flow is open');
 t.eq(dn.adguard_items(c, { nope: 1 }).error, 'not_json', 'no data array');
 
+// a short page is enough while few rows are new; a full one is told
+t.eq([ dn.adguard_rows(null), dn.adguard_rows(0), dn.adguard_rows(40), dn.adguard_rows(300) ], [ 300, 50, 120, 300 ], 'rows to ask for next');
+t.ok(index(dn.adguard_request('http://192.0.2.11', null, null, 50).request, 'limit=50 ') > 0, 'rows asked for');
+function page(from, count) {
+	let data = [];
+	for (let i = 0; i < count; i++)
+		push(data, { time: sprintf('2026-12-17T10:%02d:%02dZ', int((from - i) / 60), (from - i) % 60), client: '192.0.2.21',
+			question: { name: 'h' + (from - i) + '.example.com' }, answer: [ { type: 'A', value: '198.51.100.' + ((from - i) % 250), ttl: 60 } ] });
+	return { data };
+}
+let pc = dn.create(), p1 = dn.adguard_items(pc, page(500, 300), null, is_router);
+t.eq([ p1.fresh, p1.full, p1.gap ], [ 300, false, false ], 'first page: nothing is missing');
+let p2 = dn.adguard_items(pc, page(507, 50), p1.cursor, is_router);
+t.eq([ p2.fresh, p2.added, p2.full, p2.gap ], [ 7, 7, false, false ], 'only the new rows');
+let p3 = dn.adguard_items(pc, page(600, 50), p2.cursor, is_router);
+t.eq([ p3.full, p3.gap ], [ true, false ], 'a short page full of new rows: ask for more');
+let p4 = dn.adguard_items(pc, page(600, 300), p2.cursor, is_router);
+t.eq([ p4.fresh, p4.full, p4.gap ], [ 93, false, false ], 'the long one reaches what is known');
+t.ok(dn.adguard_items(pc, page(1200, 300), p4.cursor, is_router).gap, 'more than the longest page: a gap');
+
 // LRU: the oldest go first
 let small = dn.create(10);
 for (let i = 0; i < 12; i++)

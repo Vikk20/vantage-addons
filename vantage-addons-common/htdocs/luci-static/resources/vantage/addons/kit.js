@@ -9,7 +9,9 @@
 
 var PRIVATE_KEY = 'vantage.private.v1';   /* the dashboard's key (#286) */
 var LOW_POLL_S = 30;
+var HOLD_MS = 10000;
 var cssPromise = null;
+var held = null, heldAt = 0;
 
 function root() {
 	return typeof document !== 'undefined' ? document.documentElement : null;
@@ -27,6 +29,14 @@ function lowPower() {
 function reducedMotion() {
 	return !!(typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 }
+
+function inside(slot, n) {
+	for (; n; n = n.parentNode)
+		if (n === slot) return true;
+	return false;
+}
+
+function list(slot, sel) { return Array.prototype.slice.call(slot.querySelectorAll(sel)); }
 
 function readPrivate() {
 	try { return window.localStorage.getItem(PRIVATE_KEY) === '1'; } catch (e) { return false; }
@@ -82,6 +92,40 @@ return baseclass.extend({
 
 	/* polling: the page's own every, or 30 s on a Low-power router */
 	pollSeconds: function(s) { return lowPower() ? Math.max(s, LOW_POLL_S) : s; },
+
+	/* A list of `slot` has the focus, so it may be open and a redraw would
+	   close it: a poll leaves the drawing out, for 10 s at most. */
+	heldOpen: function(slot) {
+		var a = document.activeElement;
+		if (!a || a.tagName !== 'SELECT' || !inside(slot, a)) {
+			held = null;
+			return false;
+		}
+		if (held !== a) {
+			held = a;
+			heldAt = Date.now();
+		}
+		return Date.now() - heldAt < HOLD_MS;
+	},
+
+	/* draw() rebuilds what is in `slot`. The text field being typed in
+	   (found again by its aria-label) keeps focus, text and cursor, and
+	   wide tables stay scrolled where they were. */
+	redraw: function(slot, draw) {
+		var a = document.activeElement;
+		var label = a && a.tagName === 'INPUT' && /^(text|search)$/.test(a.getAttribute('type') || 'text') && inside(slot, a)
+			? a.getAttribute('aria-label') : null;
+		var from = label ? a.selectionStart : null, to = label ? a.selectionEnd : null;
+		var left = list(slot, '.vx-table-wrap').map(function(w) { return w.scrollLeft; });
+		draw();
+		list(slot, '.vx-table-wrap').forEach(function(w, i) { if (left[i]) w.scrollLeft = left[i]; });
+		if (!label) return;
+		var next = list(slot, 'input').filter(function(n) { return n.getAttribute('aria-label') === label; })[0];
+		if (!next || next === a || next.disabled) return;
+		next.value = a.value;
+		next.focus({ preventScroll: true });
+		try { next.setSelectionRange(from, to); } catch (e) {}
+	},
 
 	deviceUrl: function(mac) {
 		return L.url('admin/status/vantage_device') + '#mac=' + encodeURIComponent(mac);

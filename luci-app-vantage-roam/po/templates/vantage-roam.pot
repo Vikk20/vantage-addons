@@ -47,20 +47,20 @@ msgid "%s (reason %d)"
 msgstr ""
 
 #: luci-app-vantage-roam/htdocs/luci-static/resources/vantage/addons/panel/roam.js
-msgid "%s u00b7 %s"
+msgid "%s · %s"
 msgstr ""
 
 #: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
-msgid "%s u00b7 since %s"
+msgid "%s · since %s"
 msgstr ""
 
 #: luci-app-vantage-roam/htdocs/luci-static/resources/vantage/addons/panel/roam.js
 #: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
-msgid "%s u2192 %s"
+msgid "%s → %s"
 msgstr ""
 
 #: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
-msgid "%s u21c4 %s"
+msgid "%s ⇄ %s"
 msgstr ""
 
 #: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
@@ -166,6 +166,10 @@ msgid "Could not generate pairing code (%s)."
 msgstr ""
 
 #: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Counted on the router"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
 msgid "DHCP"
 msgstr ""
 
@@ -206,7 +210,7 @@ msgid "Finish AP pairing"
 msgstr ""
 
 #: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
-msgid "From u2192 To"
+msgid "From → To"
 msgstr ""
 
 #: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
@@ -215,6 +219,10 @@ msgstr ""
 
 #: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
 msgid "In"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Insights → Roaming"
 msgstr ""
 
 #: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
@@ -267,6 +275,10 @@ msgstr ""
 
 #: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
 msgid "Not paired"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Not paired with a router yet: pair it below."
 msgstr ""
 
 #: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
@@ -376,6 +388,10 @@ msgid "Router pairing reply"
 msgstr ""
 
 #: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "Router:"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
 msgid "Search device, unit, reason"
 msgstr ""
 
@@ -405,6 +421,10 @@ msgstr ""
 
 #: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
 msgid "Summary"
+msgstr ""
+
+#: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js
+msgid "This access point sends its roaming events to the router. Moves, ping-pong and events for every unit are on the router's Roaming page."
 msgstr ""
 
 #: luci-app-vantage-roam/htdocs/luci-static/resources/view/vantage/roam.js

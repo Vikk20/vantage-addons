@@ -19,6 +19,9 @@ start_service() {
 	# running instance alone unless one of these files has changed
 	procd_set_param file "$PROG" /usr/libexec/vantage-addons/sync-ssh /usr/share/vantage-addons/oui.bin $MODS/*.uc $MODS/mod/*.uc
 	procd_set_param respawn 3600 5 5
+	# what it still owes the off-router storage is sent on SIGTERM (10 s at
+	# most); procd kills after 5 s otherwise
+	procd_set_param term_timeout 15
 	procd_set_param stderr 1
 	procd_close_instance
 }

@@ -344,9 +344,23 @@ export function create(ctx, deps) {
 		return { name: 'Device ' + substr(mac, 12), src: 'vendor' };
 	}
 
+	// devices that left (phones change their address): their window after it
+	// has passed, their history after the day it covers
+	function forget_gone(t) {
+		for (let mac in keys(st.sta_win)) {
+			let win = st.sta_win[mac];
+			if (!length(win) || t - win[length(win) - 1].t > WIN_S)
+				delete st.sta_win[mac];
+		}
+		for (let mac in keys(st.sta_hist))
+			if (t - st.sta_hist[mac].seen > 86400)
+				delete st.sta_hist[mac];
+	}
+
 	function sample_local() {
 		let t = now();
 		st.at = t;
+		forget_gone(t);
 		if (!length(st.ifaces))
 			refresh_wiphy_and_ifaces();
 		if (!nl80211) {
@@ -748,7 +762,7 @@ export function create(ctx, deps) {
 		if (job) {
 			// the timer first: a local refusal answers inside request()
 			st.scan_step = ctx.uloop.timer(apscan.REPLY_MS, () => {
-				st.scan_step = null;
+				scan_stop_timer();
 				apscan.timeout(s);
 				scan_advance();
 			});
@@ -787,7 +801,7 @@ export function create(ctx, deps) {
 				return;
 			scan_stop_timer();
 			st.scan_step = ctx.uloop.timer(apscan.GRACE_MS, () => {
-				st.scan_step = null;
+				scan_stop_timer();
 				scan_advance();
 			});
 		};
@@ -1171,8 +1185,10 @@ export function create(ctx, deps) {
 				if (ok === false)
 					return { error: 'unavailable' };
 				st.scan_req_at[rid] = t;
-				if (ctx.uloop?.timer)
-					ctx.uloop.timer(4000, () => sample_scan());
+				if (ctx.uloop?.timer) {
+					let tm;     // kept by uloop until cancelled
+					tm = ctx.uloop.timer(4000, () => { tm.cancel(); sample_scan(); });
+				}
 				else
 					sample_scan();
 				return { ok: true };

@@ -294,6 +294,7 @@ function init(ctx) {
 		if (retry_s > FETCH_RETRY_MAX_S)
 			retry_s = FETCH_RETRY_MAX_S;
 		retry_timer = ctx.uloop.timer(retry_s * 1000, () => {
+			retry_timer?.cancel?.();
 			retry_timer = null;
 			if (db)
 				return;

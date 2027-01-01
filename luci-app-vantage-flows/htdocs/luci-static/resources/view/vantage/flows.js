@@ -656,6 +656,15 @@ return view.extend({
 		}
 
 		function drawBody() {
+			kit.redraw(bodySlot, paintBody);
+		}
+
+		/* a poll's redraw: not under an open list */
+		function pollBody() {
+			if (!kit.heldOpen(bodySlot)) drawBody();
+		}
+
+		function paintBody() {
 			while (bodySlot.firstChild) bodySlot.removeChild(bodySlot.firstChild);
 			if (state.tab === 'live') bodySlot.appendChild(drawLive());
 			else if (state.tab === 'settings' && canAdmin) bodySlot.appendChild(drawSettings());
@@ -663,15 +672,17 @@ return view.extend({
 		}
 
 		function pollLive() {
-			return L.resolveDefault(callLive(state.liveCursor || 0, 200, '', '', state.liveOpenOnly), null).then(function(r) {
-				if (!r || r.error) return;
+			var openOnly = state.liveOpenOnly;
+			return L.resolveDefault(callLive(state.liveCursor || 0, 200, '', '', openOnly), null).then(function(r) {
+				/* asked with the other filter: its cursor would skip rows */
+				if (!r || r.error || openOnly !== state.liveOpenOnly) return;
 				state.liveLoaded = true;
 				if (r.cursor) state.liveCursor = r.cursor;
 				if (state.livePaused)
 					state.livePending = mergeLiveRows(state.livePending, r.rows || [], MAX_LIVE_CLIENT);
 				else
 					state.liveRows = mergeLiveRows(state.liveRows, r.rows || [], MAX_LIVE_CLIENT);
-				if (state.tab === 'live') drawBody();
+				if (state.tab === 'live') pollBody();
 			});
 		}
 
@@ -682,7 +693,7 @@ return view.extend({
 		   apart, not a whole poll later */
 		if (typeof setTimeout === 'function') {
 			var t = setTimeout(function() {
-				rates.sample().then(function() { if (state.tab === 'now') drawBody(); });
+				rates.sample().then(function() { if (state.tab === 'now') pollBody(); });
 			}, 2000);
 			if (t && t.unref) t.unref();
 		}
@@ -697,7 +708,7 @@ return view.extend({
 				]).then(function(r) {
 					if (r[0] && !r[0].error) state.status = r[0];
 					if (r[1] && !r[1].error) state.devices = r[1];
-					if (state.tab === 'now') drawBody();
+					if (state.tab === 'now') pollBody();
 				});
 			}
 		}, kit.pollSeconds(5));

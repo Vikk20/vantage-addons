@@ -17,7 +17,7 @@ export const CAP_OWNERS = 50;
 export const CAP_DEVICES = 128;
 export const CAP_DESTS = 50;
 
-const ASN_DAY_TOP = 500;
+const ASN_DAY_TOP = 200;
 const OWN_DAY_TOP = 100;
 const DEV_TOP = 20;
 const MAX_SIZE = 16 * 1024 * 1024;
@@ -176,44 +176,46 @@ function pair_val(p, dir) {
 	return (p[0] ?? 0) + (p[1] ?? 0);
 }
 
-function top_n_keys(map, n, dir) {
-	let ks = keys(map);
-	sort(ks, (a, b) => pair_val(map[b], dir) - pair_val(map[a], dir));
-	return (length(ks) > n) ? slice(ks, 0, n) : ks;
+// keys by value, the largest first. As padded text, for sort()'s own
+// comparison: a compare function in script costs the router half a second
+// for a week's networks.
+function ranked(m, val, n) {
+	let l = [];
+	for (let k, p in m)
+		push(l, sprintf('%017d %s', int(val(p)), k));
+	l = reverse(sort(l));
+	if (n != null && length(l) > n)
+		l = slice(l, 0, n);
+	return map(l, (x) => substr(x, 18));
 }
 
-function top_map_other(map, meta, n) {
-	let ks = keys(map);
-	if (length(ks) <= n)
+function top_n_keys(m, n, dir) {
+	return ranked(m, (p) => pair_val(p, dir), n);
+}
+
+// all but the n largest go into "other"
+function top_map_other(m, meta, n) {
+	if (length(keys(m)) - (m.other ? 1 : 0) <= n)
 		return;
-	sort(ks, (a, b) => {
-		if (a == 'other') return 1;
-		if (b == 'other') return -1;
-		return ((map[b][0] + map[b][1]) - (map[a][0] + map[a][1]));
-	});
-	let os = map.other ? map.other[0] : 0;
-	let or = map.other ? map.other[1] : 0;
-	for (let i = n; i < length(ks); i++) {
-		let k = ks[i];
-		if (k == 'other')
-			continue;
-		os += map[k][0];
-		or += map[k][1];
-		delete map[k];
+	let os = m.other ? m.other[0] : 0;
+	let or = m.other ? m.other[1] : 0;
+	delete m.other;
+	for (let k in slice(ranked(m, (p) => p[0] + p[1]), n)) {
+		os += m[k][0];
+		or += m[k][1];
+		delete m[k];
 		if (meta)
 			delete meta[k];
 	}
 	if (os > 0 || or > 0)
-		map.other = [ os, or ];
+		m.other = [ os, or ];
 }
 
 function trim_dest_map(dest, limit) {
-	let ks = keys(dest);
-	if (length(ks) <= limit)
+	if (length(keys(dest)) <= limit)
 		return;
-	sort(ks, (a, b) => ((dest[b].sent + dest[b].recv) - (dest[a].sent + dest[a].recv)));
-	for (let i = limit; i < length(ks); i++)
-		delete dest[ks[i]];
+	for (let k in slice(ranked(dest, (d) => d.sent + d.recv), limit))
+		delete dest[k];
 }
 
 // ---- state --------------------------------------------------------------

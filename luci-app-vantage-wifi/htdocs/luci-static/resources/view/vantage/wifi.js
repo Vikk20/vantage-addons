@@ -896,8 +896,9 @@ return view.extend({
 		}
 
 		function fetchChannels() {
-			return L.resolveDefault(callChannels(state.chBand), null).then(function(res) {
-				if (res && !res.error) {
+			var band = state.chBand;
+			return L.resolveDefault(callChannels(band), null).then(function(res) {
+				if (res && !res.error && state.chBand === band) {
 					state.chData = res;
 					if (state.tab === 'channels') paintTab();
 				}
@@ -1462,17 +1463,18 @@ return view.extend({
 
 		// Normal 10 s (30 s low-power) poll for radios/devices/channels/rooms
 		poll.add(function() {
+			var band = state.chBand;
 			return Promise.all([
 				L.resolveDefault(callStatus(), null),
 				L.resolveDefault(callRadios(), null),
 				L.resolveDefault(callStations('', ''), null),
-				state.tab === 'channels' ? L.resolveDefault(callChannels(state.chBand), null) : Promise.resolve(null),
+				state.tab === 'channels' ? L.resolveDefault(callChannels(band), null) : Promise.resolve(null),
 				state.tab === 'walk' ? L.resolveDefault(callRooms(), null) : Promise.resolve(null)
 			]).then(function(res) {
 				if (res[0] && !res[0].error) state.status = res[0];
 				if (res[1] && Array.isArray(res[1].radios)) state.radios = byBand(res[1].radios);
 				if (res[2] && Array.isArray(res[2].stations)) state.stations = res[2].stations;
-				if (res[3] && !res[3].error) state.chData = res[3];
+				if (res[3] && !res[3].error && state.chBand === band) state.chData = res[3];
 				if (res[4] && !res[4].error) state.rooms = res[4];
 				pollPaint();
 			});

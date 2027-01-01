@@ -1,0 +1,10 @@
+{
+	"vantage-uplink-lpool": {
+		"description": "Vantage dashboard: linkpool's role, share and health on the WAN lines (vantage.uplink.lpool status). Read-only",
+		"read": {
+			"ubus": {
+				"vantage.uplink.lpool": [ "status" ]
+			}
+		}
+	}
+}

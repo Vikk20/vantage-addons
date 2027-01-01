@@ -114,14 +114,15 @@ return view.extend({
 				self.wg = d[0];
 				self.hosts = d[1];
 				self.ts = d[2];
-				self.draw();
+				self.draw(true);
 			});
 		}, kit.pollSeconds(10));
 
 		return this.root;
 	},
 
-	draw: function() {
+	/* polled: unsaved settings of the Tailscale form stay as they are */
+	draw: function(polled) {
 		var self = this, hasTs = !!(this.ts && this.ts.installed);
 		if (!hasTs) this.tab = 'wg';
 		var tab = function(id, label) {
@@ -141,13 +142,15 @@ return view.extend({
 		this.wgEl.hidden = this.tab !== 'wg';
 		this.tsEl.hidden = this.tab !== 'ts';
 		dom.content(this.wgEl, this.renderWg());
+		if (polled && this.tab === 'ts' && hasTs && this.ts.ok && this.tsEdited) return;
+		this.tsEdited = false;
 		dom.content(this.tsEl, hasTs && this.tab === 'ts' ? this.renderTs() : []);
 	},
 
 	/* ---- WireGuard ---------------------------------------------------- */
 
 	renderWg: function() {
-		var d = this.wg;
+		var self = this, d = this.wg;
 		if (!d || d.v !== 1)
 			return [ kit.card(_('WireGuard'), [ kit.banner('warn', _('The vantage-vpnd service does not answer.')) ]) ];
 
@@ -190,7 +193,10 @@ return view.extend({
 		detailItems.push(this.kvi(_('Keepalive'), d.keepalive ? _('%d s').format(d.keepalive) : _('Off')));
 		if (d.allowed) detailItems.push(this.kvi(_('Allowed IPs'), String(d.allowed).split(',').join(', ')));
 
-		var more = detailItems.length ? E('details', { 'class': 'vx-more' }, [
+		var more = detailItems.length ? E('details', {
+			'class': 'vx-more', 'open': this.moreOpen ? '' : null,
+			'toggle': function(ev) { self.moreOpen = !!ev.target.open; }
+		}, [
 			E('summary', {}, [ _('Details') ]),
 			E('dl', { 'class': 'vx-kvgrid' }, detailItems)
 		]) : '';
@@ -507,7 +513,11 @@ return view.extend({
 		);
 
 		return [
-			E('div', { 'class': 'vx-form' }, rows),
+			E('div', {
+				'class': 'vx-form',
+				'input': function() { self.tsEdited = true; },
+				'change': function() { self.tsEdited = true; }
+			}, rows),
 			E('div', { 'class': 'vx-actions' }, [
 				E('button', { 'type': 'button', 'class': 'btn cbi-button cbi-button-action', 'click': ui.createHandlerFn(this, save) }, [ _('Save') ])
 			])

@@ -120,3 +120,24 @@ test('vpn device panel and replay tile stand-in', async () => {
 	assert.strictEqual(tile.title, 'WireGuard VPN');
 	assert.strictEqual(tile.page, 'admin/insights/vpn');
 });
+
+test('vpn view: the poll leaves unsaved Tailscale settings alone', async () => {
+	const ui = { addNotification: () => {}, createHandlerFn: (_c, fn) => fn, showModal: () => {}, hideModal: () => {} };
+	const acl = load('vantage.addons.acl').use({ ubus: { 'luci.vantage.vpn': [ 'wg_get', 'wg_hosts', 'ts_get', 'ts_set' ] } });
+	const view = load('view.vantage.vpn', { ui, 'vantage.addons.acl': acl });
+	const plugin = require('../../dev/fixtures/addons/luci.vantage.vpn-plugin.js');
+	const store = {};
+	[ 'wg_get', 'wg_hosts', 'ts_get' ].forEach(m => { rpc.answers['luci.vantage.vpn ' + m] = () => plugin.call(store, m, {}).result[1]; });
+	poll.added.length = 0;
+	const el = view.render(await view.load());
+	el.querySelectorAll('button').find(b => b.textContent === 'Tailscale').click();
+	await flush(); await flush();
+	const name = () => el.querySelector('input[id="vx-ts-hostname"]');
+	const first = name();
+	await poll.added[0].fn();
+	assert.notStrictEqual(name(), first, 'untouched: redrawn');
+	name().value = 'edge-router';
+	el.querySelector('.vx-form').dispatch('input');
+	await poll.added[0].fn();
+	assert.strictEqual(name().value, 'edge-router');
+});

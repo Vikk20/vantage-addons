@@ -199,6 +199,22 @@ t.ok(index(nft_out, '00:00:5e:00:53:02') < 0, 'fuzzed MAC with braces rejected')
 t.ok(index(nft_out, '00:00:5e:00:53:03') < 0, 'fuzzed MAC with newline rejected');
 t.ok(index(nft_out, '"pppoe-wan"') >= 0, 'valid wan_if emitted');
 t.ok(index(nft_out, 'eth1') < 0 && index(nft_out, 'wg0') < 0 && index(nft_out, 'eth0') < 0, 'fuzzed wan_ifs rejected');
+t.ok(index(nft_out, 'allow4') < 0, 'no allow set without allow rules');
+
+let nft_allow = act.generate_nft_script([ '00:00:5e:00:53:01' ], [ 'pppoe-wan' ], {
+	rules: [
+		{ mac: '00:00:5e:00:53:01', proto: 'tcp', port: 443 },
+		{ mac: '00:00:5e:00:53:01', proto: 'tcp', port: '1 accept' },
+		{ mac: 'ff:ff:ff:ff:ff:ff', proto: 'tcp', port: 22 },
+		{ mac: '00:00:5e:00:53:01', proto: 'udp', port: 70000 }
+	],
+	ips: [ '192.0.2.7', '192.0.2.8 }; drop' ]
+});
+let allow_line = 'ether saddr 00:00:5e:00:53:01 ip daddr @allow4 tcp dport 443 counter accept';
+t.ok(index(nft_allow, allow_line) >= 0, 'allow rule emitted');
+t.ok(index(nft_allow, allow_line) < index(nft_allow, 'reject with'), 'allow rule comes before the reject');
+t.eq(length(split(nft_allow, 'counter accept')), 2, 'fuzzed allow rules rejected');
+t.ok(index(nft_allow, 'elements = { 192.0.2.7 }') >= 0, 'only valid allow addresses emitted');
 
 let store1 = {
 	commits: [],
@@ -246,7 +262,7 @@ let api = act.create({
 });
 
 t.eq(act.collect_wan_ifs({ paths: base_paths(), uci: make_uci(store1), ubus: ubus1 }), [ 'pppoe-wan', 'wg0' ], 'wan_ifs from masq zones only');
-t.eq(act.collect_blocked_uci({ paths: base_paths(), uci: make_uci(store1) }), [], 'fuzzed uci block sections ignored');
+t.eq(act.collect_blocked_uci({ paths: base_paths(), uci: make_uci(store1) }), [ { sec: 'bad_note', mac: '00:00:5e:00:53:06', note: '', since: 100 } ], 'a bad MAC is ignored; a bad note is dropped, its device stays blocked');
 
 // Refuses router MAC, AP MAC, multicast, broadcast
 t.eq(api.block({ mac: '00:00:5e:00:53:fe' }), { error: 'invalid' }, 'router MAC refused');
@@ -263,7 +279,8 @@ t.eq(length(b_secs), 1, 'exactly one uci block section');
 t.eq(store1.data.vantage_addons[b_secs[0]].note, 'Homework', 'note saved');
 t.ok(index(join(' ', sys_calls[1]), fake_nft + ' add element inet vantage_block macs { 00:00:5e:00:53:01 }') >= 0, 'nft add element called');
 t.ok(index(join(' ', sys_calls[2]), fake_ct + ' -D -s 192.0.2.21') >= 0, 'conntrack -D v4');
-t.ok(index(join(' ', sys_calls[3]), fake_ct + ' -D -s 2001:db8::21') >= 0, 'conntrack -D v6');
+t.ok(index(join(' ', sys_calls[3]), fake_ct + ' -D -s 2001:db8::21') >= 0 || index(join(' ', sys_calls[4]), fake_ct + ' -D -s 2001:db8::21') >= 0, 'conntrack -D v6');
+t.eq(length(filter(sys_calls, (a) => index(join(' ', a), fake_ct + ' -D -r ') >= 0)), 2, 'conntrack -D of what was opened to the device');
 
 // Second block of same MAC is idempotent
 t.eq(api.block({ mac: '00:00:5e:00:53:01', note: 'Homework' }), { ok: true }, 'second block idempotent');
@@ -551,7 +568,7 @@ for (let i = 0; i < 256; i++)
 sys_calls = [];
 t.eq(api.block({ mac: '00:00:5e:00:53:23', note: 'NoFlush' }), { ok: true }, 'block with flush_conntrack=0');
 t.eq(length(filter(sys_calls, (a) => index(join(' ', a), fake_ct) >= 0)), 0, 'conntrack not called when disabled');
-t.eq(api.blocked().total, 1, 'blocked() returns 1 row');
+t.eq(api.blocked().total, 2, 'blocked() returns both rows');
 
 // block_apply start and stop
 let apply_cmds = [];

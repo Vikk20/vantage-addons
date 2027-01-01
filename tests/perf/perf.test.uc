@@ -376,6 +376,19 @@ fs.writefile(P.proc + '/1/stat', '1 (procd) S 0 1 1 0 -1 0 0 0 0 0 10 10 0 0 20 
 fs.writefile(P.proc + '/200/stat', '200 (dnsmasq) S 1 200 200 0 -1 0 0 0 0 0 300 50 0 0 20 0 1 0 60 0 0 0\n');
 fs.writefile(P.proc + '/200/smaps_rollup', 'Rss: 8000 kB\nPss: 4096 kB\n');
 
+// a Wi-Fi chip, hotter than the processor, does not stand for it
+fs.mkdir(P.sys_hwmon);
+for (let h in [ [ 'hwmon0', 'mt7915_phy0', 62000 ], [ 'hwmon1', 'k10temp', 51000 ] ]) {
+	fs.mkdir(P.sys_hwmon + '/' + h[0]);
+	fs.writefile(P.sys_hwmon + '/' + h[0] + '/name', h[1] + '\n');
+	fs.writefile(P.sys_hwmon + '/' + h[0] + '/temp1_input', h[2] + '\n');
+}
+let none = { sys_thermal: TMP + '/nothing', sys_hwmon: P.sys_hwmon };
+t.eq(perf.read_temp(P), 54.2, 'temperature: the thermal zone');
+t.eq(perf.read_temp(none), 51.0, 'temperature: the CPU chip where there is no zone');
+fs.unlink(P.sys_hwmon + '/hwmon1/temp1_input');
+t.eq(perf.read_temp(none), 62.0, 'temperature: the only sensor there is');
+
 let pub = {}, ubus_calls = [], listeners = {};
 let ubus_d = {
 	publish: (name, m) => { pub[name] = m; return { name }; },

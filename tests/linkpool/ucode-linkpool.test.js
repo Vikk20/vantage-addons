@@ -24,12 +24,12 @@ function findUcode() {
 
 const UCODE = findUcode();
 
-test('ucode: tile.test.uc passes', { skip: !UCODE && 'no host ucode' }, () => {
+for (const file of [ 'tile.test.uc', 'uplinks.test.uc' ]) test(`ucode: ${file} passes`, { skip: !UCODE && 'no host ucode' }, () => {
 	const args = [
 		'-S',
 		'-L', path.join(WORKTREE_ROOT, 'luci-app-vantage-linkpool/root/usr/share/ucode'),
 		'-L', path.join(WORKTREE_ROOT, 'tests/ucode/lib'),
-		path.join(__dirname, 'tile.test.uc')
+		path.join(__dirname, file)
 	];
 	const r = spawnSync(UCODE, args, { cwd: WORKTREE_ROOT, encoding: 'utf8', timeout: 30000 });
 	assert.strictEqual(r.status, 0, r.stdout + r.stderr);
@@ -38,7 +38,8 @@ test('ucode: tile.test.uc passes', { skip: !UCODE && 'no host ucode' }, () => {
 test('ucode: no forward references and compiles cleanly', { skip: !UCODE && 'no host ucode' }, () => {
 	const tileMod = path.join(WORKTREE_ROOT, 'luci-app-vantage-linkpool/root/usr/share/ucode/vantage/addons/linkpool_tile.uc');
 	const tilePlugin = path.join(WORKTREE_ROOT, 'luci-app-vantage-linkpool/root/usr/share/rpcd/ucode/vantage.tile.uplinks');
-	const fw = spawnSync('python3', [ path.join(COMMON_ROOT, 'dev/tools/ucode-forward-refs.py'), tileMod, tilePlugin ], { encoding: 'utf8' });
+	const uplinkPlugin = path.join(WORKTREE_ROOT, 'luci-app-vantage-linkpool/root/usr/share/rpcd/ucode/vantage.uplink.lpool');
+	const fw = spawnSync('python3', [ path.join(COMMON_ROOT, 'dev/tools/ucode-forward-refs.py'), tileMod, tilePlugin, uplinkPlugin ], { encoding: 'utf8' });
 	assert.strictEqual(fw.status, 0, fw.stdout + fw.stderr);
 
 	const stubs = fs.mkdtempSync(path.join(os.tmpdir(), 'vx-lp-lint-'));
@@ -49,6 +50,8 @@ test('ucode: no forward references and compiles cleanly', { skip: !UCODE && 'no 
 		assert.strictEqual(c1.status, 0, c1.stderr);
 		const c2 = spawnSync(UCODE, [ ...libArgs, '-c', '-o', '/dev/null', tilePlugin ], { encoding: 'utf8' });
 		assert.strictEqual(c2.status, 0, c2.stderr);
+		const c3 = spawnSync(UCODE, [ ...libArgs, '-c', '-o', '/dev/null', uplinkPlugin ], { encoding: 'utf8' });
+		assert.strictEqual(c3.status, 0, c3.stderr);
 	} finally {
 		fs.rmSync(stubs, { recursive: true, force: true });
 	}

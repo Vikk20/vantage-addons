@@ -567,6 +567,37 @@ export function agent_create(unit) {
 	};
 }
 
+// A passer-by can send login frames from any number of made-up addresses:
+// what is remembered per address is bounded.
+const AGENT_STA_MAX = 512;
+const ENGINE_STA_MAX = 2048;
+
+function agent_forget(ag, t) {
+	if (length(ag.recent_ev) <= AGENT_STA_MAX && length(ag.recent_auth) <= AGENT_STA_MAX)
+		return;
+	let old = (x) => x.t == null || t - x.t > AUTH_CARRY_MS + DEDUP_WINDOW_MS;
+	for (let m in [ 'recent_ev', 'recent_auth' ]) {
+		for (let mac in keys(ag[m]))
+			if (old(ag[m][mac]))
+				delete ag[m][mac];
+		if (length(ag[m]) > AGENT_STA_MAX)
+			ag[m] = {};
+	}
+}
+
+function engine_forget(eng, t) {
+	for (let mac in keys(eng.sta)) {
+		let x = eng.sta[mac];
+		if (!x.attach && !x.pending_leave && !x.pingpong?.active && t - (x.seen ?? 0) > eng.pingpong_clear_ms)
+			delete eng.sta[mac];
+	}
+	// still too many, all of them recent: those that never joined
+	if (length(eng.sta) > ENGINE_STA_MAX)
+		for (let mac in keys(eng.sta))
+			if (!eng.sta[mac].attach && !eng.sta[mac].last_join_ev_id)
+				delete eng.sta[mac];
+}
+
 function merge_fields(dst, src) {
 	for (let k in [ 'iface', 'bssid', 'ssid', 'band', 'ch', 'signal', 'auth', 'reason', 'by', 'btm_status', 'target', 'cands' ]) {
 		if (src[k] != null && (dst[k] == null || (k == 'auth' && src[k] == 'ft')))
@@ -596,9 +627,11 @@ export function agent_push(ag, raw) {
 			ev.auth = ra.auth;
 	}
 
+	agent_forget(ag, ev.t);
 	let rec = ag.recent_ev[ev.mac];
 	if (!rec)
 		rec = ag.recent_ev[ev.mac] = { last_kind: null, by_kind: {} };
+	rec.t = ev.t;
 
 	// Opposite transition clears dedup of the earlier kind so fast real
 	// leave -> join or join -> leave is not swallowed
@@ -870,7 +903,10 @@ export function engine_ingest(eng, raw, now_ms) {
 	ag.seen_types[tk] = (ag.seen_types[tk] ?? 0) + 1;
 	eng.types_seen[tk] = (eng.types_seen[tk] ?? 0) + 1;
 
+	if (!eng.sta[ev.mac] && length(eng.sta) >= ENGINE_STA_MAX)
+		engine_forget(eng, t_now);
 	let s = (eng.sta[ev.mac] ??= {});
+	s.seen = ev.t;
 
 	if (ev.kind == 'auth') {
 		if (ev.auth)
@@ -1004,7 +1040,7 @@ export function engine_ingest(eng, raw, now_ms) {
 				auth: ev.auth, joined_at: ev.t
 			};
 			s.last_join_ev_id = move_ev.id;
-			s.last_move = { t: move_ev.t, ev_id: move_ev.id, from_unit: pl.unit, after_nudge: nudged };
+			s.last_move = { t: move_ev.t, ev_id: move_ev.id, from_unit: pl.unit, from_iface: pl.iface, after_nudge: nudged };
 			engine_prune(eng, t_now);
 			return move_ev;
 		}
@@ -1043,7 +1079,7 @@ export function engine_ingest(eng, raw, now_ms) {
 				check_pingpong(eng, s, ev.mac, move_ev);
 			}
 			s.pending_leave = null;
-			s.last_move = { t: move_ev.t, ev_id: move_ev.id, from_unit: a.unit, after_nudge: nudged };
+			s.last_move = { t: move_ev.t, ev_id: move_ev.id, from_unit: a.unit, from_iface: a.iface, after_nudge: nudged };
 			s.attach = {
 				unit: ev.unit, iface: ev.iface, bssid: ev.bssid, ssid: ev.ssid,
 				band: ev.band, ch: ev.ch, signal_first: ev.signal, signal_last: ev.signal,
@@ -1085,8 +1121,10 @@ export function engine_ingest(eng, raw, now_ms) {
 			return null;
 		}
 
-		// Late leave for a move already created in Case B (within 10 s after move)
-		if (s.last_move && s.last_move.from_unit == ev.unit && ev.t >= s.last_move.t && ev.t - s.last_move.t <= MOVE_WINDOW_MS) {
+		// Late leave for a move already created in Case B (within 10 s after move).
+		// After a change of radio on one unit, a leave of the new radio is real.
+		if (s.last_move && s.last_move.from_unit == ev.unit &&
+		    (!ev.iface || !s.last_move.from_iface || ev.iface == s.last_move.from_iface) && ev.t >= s.last_move.t && ev.t - s.last_move.t <= MOVE_WINDOW_MS) {
 			let mev = find_event_by_id(eng, s.last_move.ev_id);
 			if (mev) {
 				if (mev.gap_ms == null)
@@ -1549,7 +1587,11 @@ export function build_device(eng, mac_raw, now_ms) {
 	};
 }
 
-export function build_tile(eng, now_ms, name_fn) {
+export function build_tile(eng, now_ms, name_fn, role) {
+	// an access point streams its events to the router, which counts them
+	if (role == 'ap')
+		return { v: 1, title: 'Roaming', icon: 'wifi', every: 15, page: 'admin/insights/roaming',
+			state: 'ok', note: 'Counted on the router', items: [] };
 	engine_prune(eng, now_ms);
 	let d = eng.days[day_key(now_ms)] ?? empty_day();
 	let pp = pingpong_list(eng, now_ms, name_fn);

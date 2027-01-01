@@ -76,6 +76,8 @@ class Element extends Node {
 	removeAttribute(k) { this.attributes.delete(k); }
 	addEventListener(ev, fn) { (this.listeners[ev] = this.listeners[ev] || []).push(fn); }
 	dispatch(ev, extra) { (this.listeners[ev] || []).forEach(fn => fn(Object.assign({ type: ev, target: this, preventDefault() {} }, extra))); }
+	focus() { document.activeElement = this; }
+	setSelectionRange(a, b) { this.selectionStart = a; this.selectionEnd = b; }
 	click() { if (!this.disabled) this.dispatch('click'); }
 	getBoundingClientRect() { return { left: 0, top: 0, width: 600, height: 160 }; }
 	all() { const out = []; (function rec(n) { n.children.forEach(c => { out.push(c); rec(c); }); })(this); return out; }

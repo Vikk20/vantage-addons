@@ -9,7 +9,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=luci-app-vantage-geo
-PKG_VERSION:=0.2.5
+PKG_VERSION:=0.2.7
 PKG_RELEASE:=1
 PKG_LICENSE:=GPL-3.0-or-later
 

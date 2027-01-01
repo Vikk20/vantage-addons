@@ -474,7 +474,7 @@ return view.extend({
 			btn10m.setAttribute('aria-pressed', range === '10m' ? 'true' : 'false');
 			btn24h.setAttribute('aria-pressed', range === '24h' ? 'true' : 'false');
 			L.resolveDefault(callHistory(range), null).then(function(h) {
-				if (h && !h.error) self.renderCharts(chartSlot, h);
+				if (range === next && h && !h.error) self.renderCharts(chartSlot, h);
 			});
 		}
 		btn10m.addEventListener('click', function() { setRange('10m'); });
@@ -610,15 +610,16 @@ return view.extend({
 		var historyTestsCard = kit.card(_('Past test results'), [ pastSlot ]);
 
 		poll.add(function() {
+			var asked = range;
 			return Promise.all([
 				L.resolveDefault(callNow(), null),
-				L.resolveDefault(callHistory(range), null)
+				L.resolveDefault(callHistory(asked), null)
 			]).then(function(r) {
 				if (r[0] && r[0].v) {
 					paintBanners(st, r[0]);
 					paintDirs(r[0]);
 				}
-				if (r[1] && !r[1].error)
+				if (range === asked && r[1] && !r[1].error)
 					self.renderCharts(chartSlot, r[1]);
 			});
 		}, kit.pollSeconds(2));

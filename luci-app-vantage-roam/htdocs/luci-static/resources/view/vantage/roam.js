@@ -142,6 +142,15 @@ function syncBanner(sync) {
 	return null;
 }
 
+/* Rows of `shown` older than the fresh first page, still inside the
+   period. None when the two do not meet: rows between would be missing. */
+function olderRows(shown, fresh, since) {
+	if (!fresh.length || shown.length <= fresh.length) return [];
+	var oldest = fresh[fresh.length - 1].t;
+	if (!shown.some(function(e) { return e.t >= oldest; })) return [];
+	return shown.filter(function(e) { return e.t < oldest && (since == null || e.t >= since); });
+}
+
 function periodSinceMs(period, nowMs) {
 	var now = nowMs != null ? nowMs : Date.now();
 	if (period === '1h') return now - 3600 * 1000;
@@ -388,16 +397,28 @@ return view.extend({
 			setText(countNote, _('%d events shown').format(state.events.length));
 		}
 
+		function filterKey() {
+			return [ state.period, state.mac, state.unit, state.kind, state.pingpongOnly ].join('|');
+		}
+
+		var shownKey = filterKey();
+
 		function reloadFiltered() {
 			var since = periodSinceMs(state.period);
+			var key = filterKey();
 			return Promise.all([
 				L.resolveDefault(callSummary(state.period), null),
 				L.resolveDefault(callEvents(state.mac || undefined, state.unit || undefined, state.kind || undefined, since != null ? String(since) : undefined, undefined, PAGE_LIMIT, state.pingpongOnly), null)
 			]).then(function(r) {
+				/* the filter changed meanwhile: its own answer draws */
+				if (key !== filterKey()) return;
 				if (r[0] && !r[0].error) state.summary = r[0];
 				if (r[1] && Array.isArray(r[1].events)) {
-					state.events = r[1].events.slice();
-					state.hasMore = !!r[1].has_more;
+					/* the poll keeps the rows 'Load older' added */
+					var older = key === shownKey ? olderRows(state.events, r[1].events, since) : [];
+					shownKey = key;
+					state.events = r[1].events.concat(older);
+					if (!older.length) state.hasMore = !!r[1].has_more;
 				}
 				drawSummary();
 				drawPingPong();
@@ -407,11 +428,14 @@ return view.extend({
 		}
 
 		function loadMore() {
-			if (!state.events.length) return;
+			if (!state.events.length || olderBtn.disabled) return;
+			var key = filterKey();
+			olderBtn.disabled = true;
 			var oldest = state.events[state.events.length - 1].t;
 			var since = periodSinceMs(state.period);
 			L.resolveDefault(callEvents(state.mac || undefined, state.unit || undefined, state.kind || undefined, since != null ? String(since) : undefined, oldest != null ? String(oldest) : undefined, PAGE_LIMIT, state.pingpongOnly), null).then(function(r) {
-				if (!r || !Array.isArray(r.events)) return;
+				olderBtn.disabled = false;
+				if (key !== filterKey() || !r || !Array.isArray(r.events)) return;
 				state.events = state.events.concat(r.events);
 				state.hasMore = !!r.has_more;
 				updateTable();
@@ -492,7 +516,7 @@ return view.extend({
 						E('span', { 'class': 'vx-dot ' + pillCls, 'aria-hidden': 'true' }),
 						agentStateLabel(a.state)
 					]) ]),
-					E('td', { 'class': 'vx-num' }, [ String(a.events || 0) ]),
+					E('td', { 'class': 'vx-num' }, [ a.self && a.role === 'ap' ? '\u2014' : String(a.events || 0) ]),
 					E('td', { 'class': 'vx-muted' }, [ seen || '' ]),
 					E('td', { 'class': 'vx-roam-act-col' }, [ act ])
 				]));
@@ -553,7 +577,7 @@ return view.extend({
 
 			var pairBox = E('div', { 'class': 'vx-roam-pair-box' }, [
 				pairFeedback,
-				E('div', { 'class': 'vx-roam-pair-sec' }, [
+				st.role === 'ap' ? '' : E('div', { 'class': 'vx-roam-pair-sec' }, [
 					E('div', { 'class': 'vx-roam-pair-lbl' }, [ _('Pair an access point') ]),
 					E('div', { 'class': 'vx-roam-pair-row' }, [ apCodeInput, addBtn ]),
 					routerReplyOut
@@ -583,13 +607,26 @@ return view.extend({
 			]));
 		}
 
+		/* an access point streams its events to the router, which counts
+		   the moves of every unit: point there instead of showing zeros */
+		var onAp = !!(state.status && state.status.role === 'ap');
 		root.appendChild(E('h2', {}, [ _('Roaming') ]));
-		root.appendChild(periodSeg);
-		root.appendChild(bannerSlot);
-		root.appendChild(ppSlot);
-		root.appendChild(summarySlot);
-		root.appendChild(moversSlot);
-		root.appendChild(eventsCard);
+		if (onAp) {
+			var peer = state.status.peer, host = peer && peer.addr ? String(peer.addr) : null;
+			root.appendChild(kit.card(_('Counted on the router'), [
+				E('p', {}, [ _('This access point sends its roaming events to the router. Moves, ping-pong and events for every unit are on the router\'s Roaming page.') ]),
+				host ? E('p', {}, [ _('Router:') + ' ', E('strong', { 'class': 'vx-sens' }, [ host ]), ' \u00b7 ' + _('Insights \u2192 Roaming') ])
+					: E('p', { 'class': 'vx-muted' }, [ _('Not paired with a router yet: pair it below.') ])
+			]));
+		}
+		else {
+			root.appendChild(periodSeg);
+			root.appendChild(bannerSlot);
+			root.appendChild(ppSlot);
+			root.appendChild(summarySlot);
+			root.appendChild(moversSlot);
+			root.appendChild(eventsCard);
+		}
 		if (isAdmin) root.appendChild(agentsSlot);
 
 		drawBanner();
@@ -620,6 +657,7 @@ return view.extend({
 	kindLabel: kindLabel,
 	pathDesc: pathDesc,
 	authGapText: authGapText,
+	olderRows: olderRows,
 	reasonOrBtmText: reasonOrBtmText,
 	syncBanner: syncBanner,
 	agentStateLabel: agentStateLabel,

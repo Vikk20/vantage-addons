@@ -43,7 +43,12 @@ function literal(s, i) {
 		if (s[j] === '\n') return null;
 		if (s[j] === '\\') {
 			const c = s[++j];
-			v += c === 'n' ? '\n' : c === 't' ? '\t' : c;
+			const u = c === 'u' && /^[0-9a-f]{4}/i.exec(s.slice(j + 1, j + 5));
+			if (u) {
+				v += String.fromCharCode(parseInt(u[0], 16));
+				j += 4;
+			}
+			else v += c === 'n' ? '\n' : c === 't' ? '\t' : c;
 		}
 		else v += s[j];
 	}

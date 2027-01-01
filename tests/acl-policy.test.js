@@ -104,10 +104,13 @@ const POLICY = {
 		commits: [ 'CONFIG' ]
 	},
 	'luci-app-vantage-linkpool': {
-		acl: {},
+		acl: {
+			/* asked by the dashboard itself (its uplink providers) */
+			'vantage-uplink-lpool': { read: { 'vantage.uplink.lpool': [ 'status' ] } }
+		},
 		menuAcl: [ 'linkpool' ],
 		external: [ 'linkpool status', 'linkpool set', 'luci-rpc getHostHints', 'luci.vantage.flows device' ],
-		unused: [],
+		unused: [ 'vantage.uplink.lpool status' ],
 		programs: [],
 		writes: [],
 		commits: []

@@ -187,3 +187,59 @@ export function tile(st) {
 		items
 	};
 }
+
+/* ------------------------------------------------------------- uplinks */
+
+// linkpool's state on the dashboard's own WAN lines (docs/TILES.md,
+// "Uplink providers"): the role and the share of new connections of each
+// line. One bad or repeated interface makes the dashboard drop the whole
+// answer, so such a line is left out here.
+
+const UPLINKS_MAX = 16;
+const ROLES = { primary: true, overflow: true, standby: true };
+const UPLINK_HEALTH = {
+	healthy: [ 'ok' ],
+	degraded: [ 'warn', _('Slow or losing packets') ],
+	checking: [ 'warn', _('Checking the line') ],
+	'no-internet': [ 'err', _('No internet on this line') ],
+	down: [ 'err', _('Line is down') ]
+};
+
+function uplink_of(l, st) {
+	let u = { interface: l.iface4 ?? l.iface6 };
+	let standby = st.enabled ? (l.role == 'standby' || !l.active) : !l.main;
+	let role = standby ? 'standby' : (st.enabled ? l.role : 'primary');
+	let h = UPLINK_HEALTH[l.state];
+
+	// 'balanced' lines have a share and no role
+	if (ROLES[role])
+		u.role = role;
+	if (st.enabled && !standby) {
+		if (l.active4 ?? l.up4)
+			u.share4 = pct_int(l.weight4 ?? l.weight);
+		if (l.active6 ?? l.up6)
+			u.share6 = pct_int(l.weight6 ?? l.weight);
+	}
+	if (h) {
+		u.health = h[0];
+		if (h[1])
+			u.note = h[1];
+	}
+	return u;
+}
+
+export function provider(st) {
+	let out = [], seen = {};
+	if (type(st) == 'object' && type(st.links) == 'array') {
+		for (let l in st.links) {
+			if (type(l) != 'object' || length(out) >= UPLINKS_MAX)
+				continue;
+			let u = uplink_of(l, st);
+			if (type(u.interface) != 'string' || !match(u.interface, /^[A-Za-z0-9_.-]{1,15}$/) || seen[u.interface])
+				continue;
+			seen[u.interface] = true;
+			push(out, u);
+		}
+	}
+	return { v: 1, title: 'Linkpool', every: EVERY, uplinks: out };
+}

@@ -386,6 +386,13 @@ export function collect_wan_ifs(D) {
 	return sort(keys(devs));
 }
 
+// "tcp/443" -> { proto, port }
+function parse_allow_port(raw) {
+	let m = match('' + (raw ?? ''), /^(tcp|udp)\/([0-9]{1,5})$/);
+	let port = m ? v.int_in(m[2], 1, 65535) : null;
+	return port ? { proto: m[1], port } : null;
+}
+
 export function collect_blocked_uci(D) {
 	let d = (D?.fs && D?.P) ? D : mk_deps(D);
 	let c = d.uci();
@@ -397,17 +404,28 @@ export function collect_blocked_uci(D) {
 		let m = is_blockable_mac(d, s.mac);
 		if (!m || exists(seen, m))
 			return;
-		let note = validate_note(s.note ?? '');
-		if (note == null)
-			return;
+		// a note we would not accept must not leave the device unblocked
+		let note = validate_note(s.note ?? '') ?? '';
 		let since = v.int_in(s.since ?? 0, 0, 2147483647) ?? 0;
 		seen[m] = true;
-		push(rows, { sec: s['.name'], mac: m, note, since });
+		let row = { sec: s['.name'], mac: m, note, since };
+		let allow = [];
+		for (let raw in split_words(s.allow_port)) {
+			let a = parse_allow_port(raw);
+			if (a && length(allow) < 8)
+				push(allow, a);
+		}
+		if (length(allow))
+			row.allow = allow;
+		push(rows, row);
 	});
 	return rows;
 }
 
-export function generate_nft_script(macs, wan_ifs) {
+// allow (optional): { rules: [ { mac, proto, port } ], ips: [ ipv4 ] }. These
+// devices may still reach the addresses in set allow4 on the given ports; dnsmasq
+// fills the set (config ipset in /etc/config/dhcp), ips carries it over a rebuild.
+export function generate_nft_script(macs, wan_ifs, allow) {
 	let valid_macs = [], seen_m = {};
 	for (let raw in (macs ?? [])) {
 		let m = validate_unicast_mac(raw);
@@ -428,6 +446,20 @@ export function generate_nft_script(macs, wan_ifs) {
 		push(valid_wans, '"' + w + '"');
 	}
 
+	let allow_rules = '';
+	for (let a in (allow?.rules ?? [])) {
+		let m = validate_unicast_mac(a?.mac), p = parse_allow_port(a?.proto + '/' + a?.port);
+		if (m && p)
+			allow_rules += '\t\toifname @wan_ifs ether saddr ' + m + ' ip daddr @allow4 ' +
+				p.proto + ' dport ' + p.port + ' counter accept\n';
+	}
+	let allow_ips = {};
+	for (let raw in (allow?.ips ?? [])) {
+		let ip = v.ipv4(raw);
+		if (ip && length(allow_ips) < 512)
+			allow_ips[ip] = true;
+	}
+
 	let out = 'table inet vantage_block\n';
 	out += 'delete table inet vantage_block\n';
 	out += 'table inet vantage_block {\n';
@@ -442,8 +474,15 @@ export function generate_nft_script(macs, wan_ifs) {
 	if (length(valid_wans))
 		out += '\t\telements = { ' + join(', ', valid_wans) + ' }\n';
 	out += '\t}\n';
+	if (length(allow_rules)) {
+		out += '\tset allow4 {\n\t\ttype ipv4_addr\n\t\tsize 1024\n';
+		if (length(allow_ips))
+			out += '\t\telements = { ' + join(', ', keys(allow_ips)) + ' }\n';
+		out += '\t}\n';
+	}
 	out += '\tchain block_out {\n';
 	out += '\t\ttype filter hook forward priority filter - 5; policy accept;\n';
+	out += allow_rules;
 	out += '\t\toifname @wan_ifs ether saddr @macs counter reject with icmpx admin-prohibited\n';
 	out += '\t}\n';
 	out += '}\n';
@@ -480,6 +519,19 @@ function table_status(d) {
 	return (rc == 0) ? 'ok' : 'missing';
 }
 
+function current_allow_ips(d) {
+	let p = d.fs.popen(d.P.nft + ' -j list set inet vantage_block allow4 2>/dev/null', 'r');
+	if (!p)
+		return [];
+	let txt = p.read('all'), doc = null;
+	p.close();
+	try { doc = json(txt); } catch (e) { return []; }
+	for (let item in (doc?.nftables ?? []))
+		if (type(item?.set?.elem) == 'array')
+			return filter(item.set.elem, (e) => type(e) == 'string');
+	return [];
+}
+
 export function block_apply(action, D) {
 	let d = mk_deps(D);
 	if (!d.fs.access(d.P.nft, 'x'))
@@ -491,7 +543,12 @@ export function block_apply(action, D) {
 	let rows = collect_blocked_uci(d);
 	let macs = map(rows, (r) => r.mac);
 	let wans = collect_wan_ifs(d);
-	let script = generate_nft_script(macs, wans);
+	let rules = [];
+	for (let row in rows)
+		for (let a in (row.allow ?? []))
+			push(rules, { mac: row.mac, proto: a.proto, port: a.port });
+	let script = generate_nft_script(macs, wans,
+		length(rules) ? { rules, ips: current_allow_ips(d) } : null);
 	let p = d.fs.popen(d.P.nft + ' -f - >/dev/null 2>&1', 'w');
 	if (!p)
 		return false;
@@ -535,8 +592,11 @@ function flush_conntrack(d, mac) {
 	let cfg = read_actions_cfg(d);
 	if (!cfg.flush_conntrack || !d.fs.access(d.P.conntrack, 'x'))
 		return;
+	// opened by the device, then those opened to it (a forwarded port): the
+	// flow offload carries either past the block's chain until it ends
 	for (let addr in device_ips(d, mac))
-		run_quiet(d, [ d.P.conntrack, '-D', '-s', addr ], 5000);
+		for (let side in [ '-s', '-r' ])
+			run_quiet(d, [ d.P.conntrack, '-D', side, addr ], 5000);
 }
 
 // ---- capture helpers ------------------------------------------------------

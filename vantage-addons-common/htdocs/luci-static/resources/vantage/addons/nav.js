@@ -98,7 +98,7 @@ function strip(current) {
 	var nav = E('nav', { 'class': 'vx-nav', 'aria-label': _('Insights') });
 	installed().then(function(have) {
 		PAGES.forEach(function(p) {
-			if (!have[p.id] || p.id === 'sync' || p.id === 'wan') return;
+			if (!have[p.id]) return;
 			var a = E('a', {
 				'class': 'vx-nav-item' + (p.id === current ? ' is-on' : ''),
 				'href': L.url(p.path),

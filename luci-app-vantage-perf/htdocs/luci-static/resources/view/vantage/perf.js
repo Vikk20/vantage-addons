@@ -309,6 +309,8 @@ return view.extend({
 		function loadRange(range) {
 			state.range = range;
 			return L.resolveDefault(callHistory(range), null).then(function(h) {
+				/* another range was chosen meanwhile: its own answer draws */
+				if (state.range !== range) return;
 				if (h && !h.error) state.history = h;
 				drawHeader();
 				drawCharts();
@@ -788,18 +790,18 @@ return view.extend({
 				L.resolveDefault(callSyncStatus(), null)
 			];
 			var wantHist = (ticks % 6 === 0);
-			if (wantHist) jobs.push(L.resolveDefault(callHistory(state.range), null));
-			if (state.expanded && state.expanded !== 'short')
-				jobs.push(L.resolveDefault(callPrograms(state.expanded), null));
+			/* what was asked for: range and open group may change before
+			   the answers come */
+			var range = state.range;
+			var gid = state.expanded !== 'short' ? state.expanded : null;
+			jobs.push(wantHist ? L.resolveDefault(callHistory(range), null) : null);
+			jobs.push(gid ? L.resolveDefault(callPrograms(gid), null) : null);
 
 			return Promise.all(jobs).then(function(r) {
 				if (r[0] && !r[0].error) state.now = r[0];
 				if (r[1]) state.sync = r[1];
-				var idx = 2;
-				if (wantHist && r[idx] && !r[idx].error) state.history = r[idx++];
-				else if (wantHist) idx++;
-				if (state.expanded && state.expanded !== 'short' && r[idx] && !r[idx].error)
-					state.progs[state.expanded] = r[idx];
+				if (r[2] && !r[2].error && state.range === range) state.history = r[2];
+				if (r[3] && !r[3].error) state.progs[gid] = r[3];
 				drawSync();
 				drawWarn();
 				drawHeader();

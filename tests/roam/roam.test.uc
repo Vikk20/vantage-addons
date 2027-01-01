@@ -253,6 +253,30 @@ t.ok(roam.ingest_process_line('{"kind":"beacon","id":9,"mac":"' + MAC2 + '","bss
 t.eq(ro.pair_remove.call({ args: { name: 'ap-upstairs' } }).ok, true, 'pair_remove removes AP');
 t.eq(fs.readfile(fake_db + '/authorized_keys'), existing_auth, 'authorized_keys restored to original');
 
+// A change of band on one unit, then a real disconnect within 10 s
+{
+	let e = roam.engine_create({}), b = { unit: 'router', mac: MAC1, src: 'log' };
+	roam.engine_ingest(e, { ...b, t: 1000000, kind: 'join', iface: 'phy0-ap0', band: '2g' }, 1000000);
+	t.eq(roam.engine_ingest(e, { ...b, t: 1100000, kind: 'join', iface: 'phy1-ap0', band: '5g' }, 1100000).kind, 'move', 'band change is a move');
+	t.eq(roam.engine_ingest(e, { ...b, t: 1101000, kind: 'leave', iface: 'phy0-ap0', band: '2g' }, 1101000), null, 'the old radio reports it late');
+	roam.engine_ingest(e, { ...b, t: 1200000, kind: 'join', iface: 'phy0-ap0', band: '2g' }, 1200000);
+	t.eq(roam.engine_ingest(e, { ...b, t: 1204000, kind: 'leave', iface: 'phy0-ap0', band: '2g' }, 1204000)?.kind, 'leave', 'leaving the new radio is a disconnect');
+	t.eq(e.sta[MAC1].attach, null, 'and the device is gone');
+}
+
+// Login frames from made-up addresses do not fill the memory
+{
+	let e = roam.engine_create({}), a = roam.agent_create('router');
+	roam.engine_ingest(e, { t: 1000, unit: 'router', mac: MAC1, kind: 'join', iface: 'phy0-ap0', band: '2g', src: 'log' }, 1000);
+	for (let i = 0; i < 6000; i++) {
+		let ev = { t: 2000 + i * 10, unit: 'router', mac: sprintf('02:00:5e:01:%02x:%02x', i >> 8, i & 255), kind: 'auth', auth: 'open', src: 'log' };
+		roam.agent_push(a, ev);
+		roam.engine_ingest(e, ev, ev.t);
+	}
+	t.ok(length(e.sta) <= 2049 && e.sta[MAC1]?.attach, 'engine: bounded, the joined device is kept: ' + length(e.sta));
+	t.ok(length(a.recent_ev) <= 800 && length(a.recent_auth) <= 800, 'agent: bounded: ' + length(a.recent_ev));
+}
+
 // Stop flushes roam-log to sync outbox
 inst.stop();
 t.ok(outbox_saved['roam-log'] && length(outbox_saved['roam-log'].events) >= 3, 'stop saves roam-log to sync outbox');

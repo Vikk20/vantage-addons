@@ -11,7 +11,7 @@
 //   touch(c, remote_ip, now)             a flow to it is open: keep it
 //   prune(c, now)
 //
-//   adguard_request(url, user, password) -> { host, port, request } | { error }
+//   adguard_request(url, user, password[, rows]) -> { host, port, request } | { error }
 //   http_response(raw) -> { status, body } | { error }
 //   adguard_items(c, obj, cursor, is_router) -> { added, cursor, gap } | { error }
 //   dnsmasq_line(c, st, line, now, is_router)
@@ -26,6 +26,9 @@ const MIN_KEEP_S = 900;        // entries live at least this long
 const OPEN_KEEP_S = 1800;      // ... and this much past a flow seen open
 const PENDING_S = 5;           // dnsmasq: a query waits this long for its reply
 const MAX_CLIENTS = 16;        // per address
+const PAGE = 300;              // rows of AdGuard's log read at most
+const PAGE_MIN = 50;
+const OLD_RUN = 20;            // that many known rows in a row: the rest is known too
 const ANSWER_MAX = 2 * 1024 * 1024;
 
 export function create(max) {
@@ -173,14 +176,14 @@ function printable(s, max) {
 	return true;
 }
 
-export function adguard_request(url, user, password) {
+export function adguard_request(url, user, password, rows) {
 	let u = parse_url(url);
 	if (!u || u.error)
 		return { error: u?.error ?? 'invalid' };
 	let hdr = (index(u.host, ':') >= 0) ? '[' + u.host + ']' : u.host;
 	if (u.port != 80)
 		hdr += ':' + u.port;
-	let req = 'GET ' + u.path + '/control/querylog?limit=300 HTTP/1.0\r\n' +
+	let req = 'GET ' + u.path + '/control/querylog?limit=' + (rows ?? PAGE) + ' HTTP/1.0\r\n' +
 		'Host: ' + hdr + '\r\n' +
 		'Accept: application/json\r\n';
 	if (user != null && length(user)) {
@@ -241,15 +244,22 @@ export function rfc3339(s) {
 	return ((days * 86400 + h * 3600 + mi * 60 + se - off * 60) * 1000) + frac;
 }
 
-// one page of /control/querylog. cursor = { t: ms, seen: { 'name client': true } }
+// rows to ask for next: most polls find a handful of new ones, and reading
+// 300 known ones again each time was most of the service's work
+export function adguard_rows(fresh) {
+	let n = (fresh ?? PAGE) * 3;
+	return (n < PAGE_MIN) ? PAGE_MIN : (n > PAGE) ? PAGE : n;
+}
+
+// one page of /control/querylog, the newest row first.
+// cursor = { t: ms, seen: { 'name client': true } }
 export function adguard_items(c, obj, cursor, is_router) {
 	if (type(obj) != 'object' || type(obj.data) != 'array')
 		return { error: 'not_json' };
 	cursor ??= { t: 0, seen: {} };
-	let added = 0, fresh = 0, newest = cursor.t, newest_seen = {}, total = 0;
+	let added = 0, fresh = 0, old = 0, newest = cursor.t, newest_seen = {}, total = length(obj.data);
 
 	for (let it in obj.data) {
-		total++;
 		if (type(it) != 'object')
 			continue;
 		let t = rfc3339(it.time);
@@ -257,8 +267,12 @@ export function adguard_items(c, obj, cursor, is_router) {
 		if (t == null || !name || !client)
 			continue;
 		let tag = name + ' ' + client;
-		if (t < cursor.t || (t == cursor.t && cursor.seen[tag]))
+		if (t < cursor.t || (t == cursor.t && cursor.seen[tag])) {
+			if (++old >= OLD_RUN)
+				break;
 			continue;
+		}
+		old = 0;
 		fresh++;
 		if (t > newest) {
 			newest = t;
@@ -294,9 +308,9 @@ export function adguard_items(c, obj, cursor, is_router) {
 			newest_seen[k] = true;
 
 	// a full page of new items: some may have been missed in between
-	let gap = (cursor.t > 0 && fresh >= total && total >= 300);
+	let full = (cursor.t > 0 && fresh >= total), gap = (full && total >= PAGE);
 	c.gap = gap;
-	return { added, items: total, fresh, gap, cursor: { t: newest, seen: newest_seen } };
+	return { added, items: total, fresh, full, gap, cursor: { t: newest, seen: newest_seen } };
 }
 
 // ---- dnsmasq log ----------------------------------------------------

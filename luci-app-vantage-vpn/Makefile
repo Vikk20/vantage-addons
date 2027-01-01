@@ -21,7 +21,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=luci-app-vantage-vpn
-PKG_VERSION:=0.2.1
+PKG_VERSION:=0.2.3
 PKG_RELEASE:=1
 PKG_LICENSE:=GPL-3.0-or-later
 # apk: a provided name is owned (name=version), so the two cannot be
@@ -39,7 +39,7 @@ LUCI_DESCRIPTION:=A VPN page for the Vantage dashboard: the WireGuard \
 LUCI_DEPENDS:=+luci-app-vantage +vantage-addons-common +wireguard-tools +pbr \
 	+ucode +ucode-mod-fs +ucode-mod-ubus +ucode-mod-uloop +ucode-mod-uci \
 	+ucode-mod-rtnl +ucode-mod-socket +ucode-mod-struct
-LUCI_EXTRA_DEPENDS:=luci-app-vantage (>=1.3.9)
+LUCI_EXTRA_DEPENDS:=luci-app-vantage (>=1.3.9), vantage-addons-common (>=0.2.14)
 LUCI_PKGARCH:=all
 LUCI_MINIFY_CSS:=0
 

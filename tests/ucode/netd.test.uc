@@ -133,7 +133,45 @@ for (let i = 0; i < 50; i++)
 	n._deliver_later([ { key: 'k' + i, closed: true } ]);
 t.eq(got_batches, [], 'close events wait');
 t.ok(n.st.ev_flush != null && length(n.st.ev_pending) == 50, 'one flush timer holds them');
+// uloop keeps a fired timer and its callback until cancel()
+let fl = n.st.ev_flush;
+fl.cb();
+t.ok(fl.ms == null && n.st.ev_flush == null, 'a fired flush timer is cancelled');
+t.eq(got_batches, [ 50 ], 'delivered together');
+n._deliver_later([ { key: 'last', closed: true } ]);
 n.shutdown();
-t.eq(got_batches, [ 50 ], 'delivered together, also at shutdown');
+t.eq(got_batches, [ 50, 1 ], 'delivered together, also at shutdown');
+
+
+// ---- AdGuard polls: one at a time, for good ------------------------------------
+{
+	let socks = [], tms = [], rows = 300;
+	let body = () => { let d = []; for (let i = 0; i < rows; i++) push(d, { time: sprintf('2026-12-17T10:%02d:%02dZ', 50 - int(i / 60), 59 - i % 60), client: '192.0.2.21', question: { name: 'a.example.com' }, answer: [] }); return sprintf('HTTP/1.0 200 OK\r\n\r\n%J', { data: d }); };
+	let sock_mod = { connect: () => { let k = { left: null, req: '' }; k.send = (r) => { k.req = r; }; k.close = () => null; k.recv = () => { let x = k.left ?? body(); k.left = ''; return x; }; push(socks, k); return k; } };
+	let ul = { ...uloop, timer: (ms, cb) => { let x = timer(ms, cb); push(tms, x); return x; }, handle: (k, cb) => { k.cb = cb; return { delete: () => null }; } };
+	let m = start({ ubus, uloop: ul, uci: cursor, rtnl, socket: sock_mod, paths: P, now: () => 1000, log: () => null });
+	let polls = () => filter(tms, (x) => x.ms != null && x === m.st.dns_timer);
+	let cfg = { source: 'adguard', url: 'http://192.0.2.11', user: '', poll: 10 };
+	let answer = (k) => { k.cb(); k.cb(); };
+	m.ctx.dns.want(cfg);
+	let first = m.st.dns_timer;
+	first.cb();
+	t.ok(first.ms == null, 'a fired poll timer is cancelled');
+	t.ok(index(socks[0].req, 'limit=300 ') > 0, 'the first poll asks for the longest page');
+	// settings saved while that answer is awaited
+	m.ctx.dns.want(cfg);
+	let second = m.st.dns_timer;
+	answer(socks[0]);
+	t.ok(m.st.dns_timer === second, 'the answer to the old settings arms nothing');
+	second.cb();
+	answer(socks[1]);
+	t.eq(length(polls()), 1, 'one poll timer');
+	t.eq(m.st.dns_timer.ms, 10000, 'the next poll in 10 s');
+	m.st.dns_timer.cb();
+	answer(socks[2]);
+	m.st.dns_timer.cb();
+	t.ok(index(socks[3].req, 'limit=50 ') > 0, 'nothing new: a short page');
+	t.eq(m.ctx.dns.status().rows, null, 'internals stay inside');
+}
 
 t.done();

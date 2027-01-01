@@ -127,12 +127,12 @@ export function start(D) {
 		let r = D.rtnl;
 		return r.request(r.const.RTM_GETNEIGH, r.const.NLM_F_DUMP, { family: r.const.AF_INET }) ?? [];
 	};
-	let later = D.later ?? ((ms, fn) => D.uloop.timer(ms, fn));
+	let later = D.later ?? ((ms, fn) => { let tm; tm = D.uloop.timer(ms, () => { tm.cancel(); fn(); }); });
 
 	let st = {
 		cfg: m.config(null), ifst: null, wg: null, mtu: 0, err: 'not read yet', at: null,
 		pbr: { on: false, found: false, enabled: false, macs: [], local: false },
-		busy: false, cc: null, cc_ip: null, geo: null, geo_at: null,
+		busy: false, cc: null, cc_ip: null, geo_at: null,
 		leases: {}, names: {},
 		ts: { at: null, status: null, prefs: null, error: null }
 	};
@@ -170,23 +170,21 @@ export function start(D) {
 	function country(host) {
 		if (!host || !iptoarr(host))
 			return null;
-		if (host == st.cc_ip)
+		if (host == st.cc_ip && (st.cc != null || now() - st.geo_at < GEO_RETRY_S))
 			return st.cc;
-		if (!st.geo && (st.geo_at == null || now() - st.geo_at >= GEO_RETRY_S)) {
-			st.geo_at = now();
-			for (let p in P.geo) {
-				let g = exists(p) ? geoip.open(p) : null;
-				if (g && !g.error) {
-					st.geo = g;
-					break;
-				}
-			}
-		}
-		if (!st.geo)
-			return null;
-		let r = null;
-		try { r = geoip.lookup(st.geo, host); } catch (e) { }
 		st.cc_ip = host;
+		st.geo_at = now();
+		let r = null;
+		for (let p in P.geo) {
+			let g = exists(p) ? geoip.open(p) : null;
+			if (!g || g.error)
+				continue;
+			try { r = geoip.lookup(g, host); } catch (e) { }
+			// closed at once: an open one would hold 13 MB of RAM after the
+			// database was replaced by a newer
+			geoip.close(g);
+			break;
+		}
 		st.cc = r?.cc ?? null;
 		return st.cc;
 	}

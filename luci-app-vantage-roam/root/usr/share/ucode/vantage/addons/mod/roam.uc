@@ -346,7 +346,7 @@ function init(ctx) {
 			if (ssh_backoff > 300)
 				ssh_backoff = 300;
 			if (!ssh_retry)
-				ssh_retry = uloop.timer(ssh_backoff * 1000, () => { ssh_retry = null; ssh_start(); });
+				ssh_retry = uloop.timer(ssh_backoff * 1000, () => { ssh_retry?.cancel(); ssh_retry = null; ssh_start(); });
 		});
 		rd.close();
 		if (!proc) {
@@ -484,7 +484,7 @@ function init(ctx) {
 			if (log_backoff > 300)
 				log_backoff = 300;
 			if (!log_retry)
-				log_retry = uloop.timer(log_backoff * 1000, () => { log_retry = null; log_start(); });
+				log_retry = uloop.timer(log_backoff * 1000, () => { log_retry?.cancel(); log_retry = null; log_start(); });
 		});
 		wr.close();
 		if (!proc) {
@@ -723,7 +723,9 @@ function init(ctx) {
 	}
 
 	function sync_restore() {
-		let raw = ctx.sync?.inbox ? ctx.sync.inbox('roam-log') : null;
+		// after a restart in the same boot the outbox copy is newer than the
+		// pulled one (latest picks it): the boot-time pull alone loses days
+		let raw = ctx.sync?.latest ? ctx.sync.latest('roam-log') : (ctx.sync?.inbox ? ctx.sync.inbox('roam-log') : null);
 		if (raw)
 			roam.restore_blob(eng, raw, now_ms());
 	}
@@ -886,7 +888,7 @@ function init(ctx) {
 
 	let tile_methods = {
 		status: {
-			call: (req) => roam.build_tile(eng, now_ms(), name_fn),
+			call: (req) => roam.build_tile(eng, now_ms(), name_fn, effective_role()),
 			args: SESSION
 		}
 	};

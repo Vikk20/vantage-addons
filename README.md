@@ -5,7 +5,8 @@ dashboard on OpenWrt 25.12. Each add-on is its own package; they share
 `vantage-addons-common`: one small daemon (`vantage-netd`: device
 identity, DNS names, connection sampler, GeoIP reader, off-router
 storage), the browser modules the pages use, a device page and the
-Off-router storage page. Requires luci-app-vantage 1.3.9 or later.
+Off-router storage page. Requires luci-app-vantage 1.3.9 or later; the
+linkpool roles on the dashboard's WAN cards need 1.5.2.
 
 Nothing here writes to flash on its own: runtime state lives in
 `/var/run`; history that should outlive a restart goes to a server on
@@ -26,9 +27,9 @@ has run on one home network: one router and two access points.
 | `luci-app-vantage-roam` | Joins, leaves, moves and ping-ponging across the router and access points |
 | `luci-app-vantage-perf` | Router processor and memory use by service group |
 | `luci-app-vantage-sqm` | SQM/cake rates, delay and drops, and a latency-under-load test |
-| `luci-app-vantage-actions` | Block a device, short packet capture, DHCP name |
+| `luci-app-vantage-actions` | Block a device (allowed ports can stay open), short packet capture, DHCP name |
 | `luci-app-vantage-vpn` | WireGuard routing per device (pbr) and Tailscale controls |
-| `luci-app-vantage-linkpool` | Status and controls for [linkpool](https://github.com/Vikk20/linkpool) multi-WAN |
+| `luci-app-vantage-linkpool` | Status and controls for [linkpool](https://github.com/Vikk20/linkpool) multi-WAN, and each line's role, share and health on the dashboard's WAN cards |
 | `luci-app-vantage-wan` | The router's WAN addresses, also on an access point's dashboard |
 | `vantage-addons-common` | Shared service (`vantage-netd`), browser modules, device page, Off-router storage page |
 | `vantage-addons-icons` | Brand logos for the app names (about 2.1 MB) |

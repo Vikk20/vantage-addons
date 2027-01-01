@@ -317,8 +317,8 @@ fs.chmod(bin_dir + '/ping', 0755);
 
 // Fake uclient-fetch: records argv and upload.bin presence, then hangs (sleep 30) so worker MUST kill it
 let hung_pid_file = wdir + '/hung.pids';
-fs.writefile(bin_dir + '/uclient-fetch', sprintf('#!/bin/sh\necho "fetch $*" >> "%s"\necho "$$" >> "%s"\nif [ -f "%s/upload.bin" ]; then echo "upload_present" >> "%s"; fi\nsleep 30\n', argv_log, hung_pid_file, wdir, argv_log));
-fs.writefile(bin_dir + '/curl', sprintf('#!/bin/sh\necho "curl $*" >> "%s"\necho "$$" >> "%s"\nif [ -f "%s/upload.bin" ]; then echo "upload_present" >> "%s"; fi\nsleep 30\n', argv_log, hung_pid_file, wdir, argv_log));
+fs.writefile(bin_dir + '/uclient-fetch', sprintf('#!/bin/sh\necho "fetch $*" >> "%s"\necho "$$" >> "%s"\nif [ -f "%s/upload.bin" ]; then echo "upload_present" >> "%s"; fi\nexec sleep 30\n', argv_log, hung_pid_file, wdir, argv_log));
+fs.writefile(bin_dir + '/curl', sprintf('#!/bin/sh\necho "curl $*" >> "%s"\necho "$$" >> "%s"\nif [ -f "%s/upload.bin" ]; then echo "upload_present" >> "%s"; fi\nexec sleep 30\n', argv_log, hung_pid_file, wdir, argv_log));
 fs.chmod(bin_dir + '/uclient-fetch', 0755);
 fs.chmod(bin_dir + '/curl', 0755);
 
@@ -347,7 +347,7 @@ let worker_uloop = {
 	end: () => { loop_done = true; },
 	timer: (ms, cb) => ({ ms, cb, cancel: () => {} }),
 	process: (cmd, args, env, cb) => {
-		if (index(cmd, 'uclient-fetch') >= 0) {
+		if (index(cmd, 'uclient-fetch') >= 0 || index(cmd, 'curl') >= 0) {
 			let pf = wdir + '/bg-' + (++seq_pid) + '.pid';
 			system([ '/bin/sh', '-c', 'pf="$1"; shift; "$@" </dev/null >/dev/null 2>&1 & echo $! > "$pf"', 'sh', pf, cmd, ...args ]);
 			let bpid = int(trim(fs.readfile(pf, 64) ?? '0'));

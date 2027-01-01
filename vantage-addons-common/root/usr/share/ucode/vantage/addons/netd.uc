@@ -298,7 +298,7 @@ export function start(D) {
 	function dns_poll_adguard(done) {
 		let cfg = st.dns_cfg;
 		let secret = trim(fs.readfile(P.etc + '/adguard.secret', 256) ?? '');
-		let rq = dn.adguard_request(cfg.url, cfg.user, secret);
+		let rq = dn.adguard_request(cfg.url, cfg.user, secret, st.dns_state.rows);
 		if (rq.error)
 			return done({ error: rq.error });
 		let sock = D.socket?.connect(rq.host, rq.port, null, 50);
@@ -356,21 +356,35 @@ export function start(D) {
 		done({ ok: true, items: n });
 	}
 
+	// uloop keeps a fired timer, and all its callback holds, until cancel():
+	// one left alone per poll grew the service by some 10 MB a day.
 	function dns_tick() {
+		st.dns_timer?.cancel();
 		st.dns_timer = null;
 		if (!st.dns_cfg || st.dns_cfg.source == 'none')
 			return;
 		let s = st.dns_state;
 		let poll = (st.dns_cfg.source == 'adguard') ? dns_poll_adguard : dns_poll_dnsmasq;
+		// new settings or poll_now() while an answer is awaited: that answer
+		// is dropped, or each would arm a timer and two polls run from then on
+		let turn = st.dns_turn = (st.dns_turn ?? 0) + 1;
 		poll((res) => {
-			let t = now();
+			if (turn != st.dns_turn)
+				return;
+			let t = now(), again = false;
 			if (res.ok && res.obj) {
 				let r = dn.adguard_items(names, res.obj, s.cursor, is_router);
 				if (r.error)
 					res = r;
+				else if (r.full && s.rows != null && r.items >= s.rows) {
+					// more new rows than asked for: at once again, all of them
+					s.rows = null;
+					again = true;
+				}
 				else {
 					s.cursor = r.cursor;
 					s.items = r.items;
+					s.rows = dn.adguard_rows(r.fresh);
 				}
 			}
 			if (res.error) {
@@ -389,7 +403,7 @@ export function start(D) {
 			dn.prune(names, t);
 			let every = s.backoff || (viewing() && !low_power() ? 3 : (st.dns_cfg.poll ?? 10));
 			if (st.dns_cfg)
-				st.dns_timer = uloop.timer(every * 1000, dns_tick);
+				st.dns_timer = uloop.timer(again ? 10 : every * 1000, dns_tick);
 		});
 	}
 
@@ -457,10 +471,8 @@ export function start(D) {
 		if (st.ev_flush || !length(st.ev_pending))
 			return;
 		let ms = int(st.deliver_ms * 20);
-		st.ev_flush = uloop.timer((ms < 1000) ? 1000 : (ms > 30000) ? 30000 : ms, () => {
-			st.ev_flush = null;
-			deliver(take_pending());
-		});
+		// take_pending() cancels the timer: a fired one is kept until then
+		st.ev_flush = uloop.timer((ms < 1000) ? 1000 : (ms > 30000) ? 30000 : ms, () => deliver(take_pending()));
 	}
 
 	function ct_tick() {
@@ -526,7 +538,7 @@ export function start(D) {
 			if (st.ev_backoff > 300)
 				st.ev_backoff = 300;
 			if (st.events != 'flood')
-				st.ev_retry = uloop.timer(st.ev_backoff * 1000, () => { st.ev_retry = null; events_start(); });
+				st.ev_retry = uloop.timer(st.ev_backoff * 1000, () => { st.ev_retry?.cancel(); st.ev_retry = null; events_start(); });
 		});
 		wr.close();
 		let h = uloop.handle(rd, () => {
@@ -557,7 +569,7 @@ export function start(D) {
 				if (busy / (s - win) > EV_BUSY_PCT * 10) {
 					st.events = 'flood';
 					events_stop();
-					st.ev_retry = uloop.timer(600000, () => { st.ev_retry = null; st.events = 'off'; events_start(); });
+					st.ev_retry = uloop.timer(600000, () => { st.ev_retry?.cancel(); st.ev_retry = null; st.events = 'off'; events_start(); });
 				}
 				busy = 0;
 				win = s;
@@ -748,6 +760,7 @@ export function start(D) {
 		dns: {
 			want: (cfg) => {
 				st.dns_cfg = cfg;
+				st.dns_turn = (st.dns_turn ?? 0) + 1;
 				st.dns_state = { state: (cfg?.source && cfg.source != 'none') ? 'starting' : 'off' };
 				st.dns_timer?.cancel();
 				st.dns_timer = null;
@@ -756,7 +769,7 @@ export function start(D) {
 			},
 			lookup: (dev_ip, ip, t) => dn.lookup(names, dev_ip, ip, t ?? now()),
 			touch: (ip, t) => dn.touch(names, ip, t ?? now()),
-			status: () => ({ source: st.dns_cfg?.source ?? 'none', names: dn.size(names), gap: names.gap, ...st.dns_state, seen: null, dm: null, cursor: null, backoff: null }),
+			status: () => ({ source: st.dns_cfg?.source ?? 'none', names: dn.size(names), gap: names.gap, ...st.dns_state, seen: null, dm: null, cursor: null, rows: null, backoff: null }),
 			poll_now: (done) => { st.dns_timer?.cancel(); st.dns_timer = null; dns_tick(); done?.(st.dns_state); }
 		},
 		sampler: {

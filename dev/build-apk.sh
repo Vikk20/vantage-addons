@@ -49,7 +49,7 @@ TITLE=$(long LUCI_TITLE)
 DESC=$(long LUCI_DESCRIPTION)
 # +foo -> foo; the extra (versioned) dependencies as apk writes them
 DEPENDS=$(long LUCI_DEPENDS | tr ' ' '\n' | sed -n 's/^+//p' | tr '\n' ' ')
-EXTRA=$(long LUCI_EXTRA_DEPENDS | sed 's/ *(\([<>=]*\) *\([^)]*\))/\1\2/g')
+EXTRA=$(long LUCI_EXTRA_DEPENDS | sed 's/ *(\([<>=]*\) *\([^)]*\))/\1\2/g; s/,/ /g')
 DEPENDS="$DEPENDS $EXTRA"
 DEPENDS=$(echo $DEPENDS)
 PROVIDES=$(long PKG_PROVIDES)

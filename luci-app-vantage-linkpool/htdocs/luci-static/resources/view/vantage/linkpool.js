@@ -210,6 +210,7 @@ return view.extend({
 			hints: hints,
 			busySet: false,
 			draftHosts: null,
+			macText: '',
 			macError: ''
 		};
 
@@ -270,6 +271,10 @@ return view.extend({
 		}
 
 		function renderControls(s) {
+			kit.redraw(ctlBox, function() { paintControls(s); });
+		}
+
+		function paintControls(s) {
 			while (ctlBox.firstChild) ctlBox.removeChild(ctlBox.firstChild);
 			if (!s) return;
 
@@ -365,7 +370,9 @@ return view.extend({
 					'type': 'text',
 					'class': 'cbi-input-text',
 					'placeholder': '00:00:5E:00:53:01',
-					'aria-label': _('Device MAC address')
+					'aria-label': _('Device MAC address'),
+					'value': state.macText,
+					'input': function() { state.macText = macInput.value; }
 				});
 				var addBtn = E('button', {
 					'type': 'button',
@@ -378,6 +385,7 @@ return view.extend({
 							return;
 						}
 						state.macError = '';
+						state.macText = '';
 						if ((state.draftHosts || []).indexOf(norm) < 0)
 							state.draftHosts = (state.draftHosts || []).concat([ norm ]);
 						renderControls(state.st);
@@ -474,10 +482,10 @@ return view.extend({
 			eventsBox.appendChild(kit.card(_('Recent events'), [ E('ul', { 'class': 'vx-lp-events' }, items) ]));
 		}
 
-		function paint() {
+		function paint(polled) {
 			var s = state.st;
 			renderWarnings(s);
-			renderControls(s);
+			if (!polled || !kit.heldOpen(ctlBox)) renderControls(s);
 			renderLines(s);
 			renderEvents(s);
 		}
@@ -491,7 +499,7 @@ return view.extend({
 				var wasDirty = state.st && state.draftHosts && !sameMacSet(state.draftHosts, state.st.hosts || []);
 				state.st = fresh;
 				if (fresh && !wasDirty) setDraftFromStatus(fresh);
-				paint();
+				paint(true);
 			});
 		}, kit.pollSeconds(POLL_S));
 
